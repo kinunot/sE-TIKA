@@ -1,10 +1,11 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { errorMessage } from '../lib/api'
+import AuthShell from '../components/AuthShell'
 
 const schema = z.object({
   name: z.string().min(1, 'Name is required').max(100),
@@ -33,9 +34,11 @@ export default function Register() {
   }
 
   return (
-    <div className="auth-wrap">
-      <form className="card" onSubmit={handleSubmit(onSubmit)} noValidate>
-        <h1>Create account</h1>
+    <AuthShell>
+      <form className="card auth" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <span className="eyebrow">Create account</span>
+        <h1>Register</h1>
+        <p className="lede small">Use a work-neutral name. Do not enter real incident details or personal data.</p>
         {error && <p className="error" role="alert">{error}</p>}
         <label>Full name<input autoComplete="name" {...register('name')} /></label>
         {errors.name && <span className="error">{errors.name.message}</span>}
@@ -45,9 +48,9 @@ export default function Register() {
         {errors.password && <span className="error">{errors.password.message}</span>}
         <label>Confirm password<input type="password" autoComplete="new-password" {...register('password_confirmation')} /></label>
         {errors.password_confirmation && <span className="error">{errors.password_confirmation.message}</span>}
-        <button disabled={isSubmitting}>{isSubmitting ? 'Creating…' : 'Create account'}</button>
+        <div><button disabled={isSubmitting}>{isSubmitting ? 'Creating...' : 'Create account'}</button></div>
         <p className="muted">Already registered? <Link to="/login">Sign in</Link></p>
       </form>
-    </div>
+    </AuthShell>
   )
 }

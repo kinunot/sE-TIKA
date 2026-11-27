@@ -2,10 +2,29 @@
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../lib/api'
 import type { Dashboard } from '../lib/types'
-import { useAuth } from '../auth/AuthContext'
+import Icon from '../components/Icon'
+
+function ago(iso: string | null) {
+  if (!iso) return ''
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000)
+  return d <= 0 ? 'today' : d === 1 ? '1 day ago' : `${d} days ago`
+}
+
+function Ring({ pct, done, total }: { pct: number; done: number; total: number }) {
+  const r = 52, c = 2 * Math.PI * r
+  return (
+    <div className="ring" aria-label={`${pct}% complete`}>
+      <svg width="132" height="132" viewBox="0 0 132 132">
+        <circle cx="66" cy="66" r={r} fill="none" stroke="rgba(255,255,255,.2)" strokeWidth="7" />
+        <circle cx="66" cy="66" r={r} fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round"
+          strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} transform="rotate(-90 66 66)" />
+      </svg>
+      <div className="ring-text"><strong>{pct}%</strong><span>{done} of {total}</span></div>
+    </div>
+  )
+}
 
 export default function Home() {
-  const { user } = useAuth()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['dashboard'],
     queryFn: async () => (await api.get<Dashboard>('/dashboard')).data,
@@ -14,67 +33,108 @@ export default function Home() {
   if (isLoading) return <p className="muted">Loading...</p>
   if (isError || !data) return <p className="error">Could not load your dashboard.</p>
 
-  const stats = [
-    { label: 'Scenarios completed', value: `${data.attempts_total} / ${data.scenario_total}` },
-    { label: 'Best-practice on first try', value: data.first_try_best },
-    { label: 'Reflections saved', value: data.reflections_saved },
-    { label: 'Waiting for reflection', value: data.waiting_for_reflection },
-  ]
+  const total = data.scenario_total
+  const done = data.attempts_total
+  const pct = total ? Math.round((done / total) * 100) : 0
+  const firstTryPct = done ? Math.round((data.first_try_best / done) * 100) : 0
+  const msPct = Math.min(100, Math.round((done / data.milestone.target) * 100))
 
   return (
     <>
-      <h1>Welcome back, {user?.name.split(' ')[0]}</h1>
-      <p className="muted">
-        {data.milestone.to_go > 0
-          ? `${data.milestone.to_go} more scenarios to reach your next milestone (${data.milestone.target}).`
-          : 'Milestone reached.'}
-      </p>
+      <h1>Welcome to E-TIKA</h1>
+      <p className="lede">Practice ethical judgment through realistic scenarios and reflect on professional decision-making.</p>
 
       <section className="stats">
-        {stats.map((s) => (
-          <div className="stat" key={s.label}>
-            <div className="stat-value">{s.value}</div>
-            <div className="stat-label">{s.label}</div>
-          </div>
-        ))}
-      </section>
-
-      {data.next && (
-        <section className="panel">
-          <h2>Continue training</h2>
-          <p>
-            <strong>{data.next.module}</strong> - Scenario {data.next.position}: {data.next.title}
-          </p>
-          <Link className="btn" to={`/training/${data.next.slug}`}>Start next scenario</Link>
-        </section>
-      )}
-
-      <section className="panel">
-        <h2>Modules</h2>
-        <div className="modules">
-          {data.modules.map((m) => {
-            const pct = m.total ? Math.round((m.completed / m.total) * 100) : 0
-            return (
-              <Link key={m.slug} to={`/training?module=${m.slug}`} className="module">
-                <strong>{m.title}</strong>
-                <span className="muted">{m.description}</span>
-                <div className="bar"><div style={{ width: `${pct}%` }} /></div>
-                <small>{m.completed} / {m.total} completed</small>
-              </Link>
-            )
-          })}
+        <div className="card">
+          <h3 className="stat-title">Training attempts</h3>
+          <div className="big">{done}</div>
+          <div className="meter"><div style={{ width: `${pct}%` }} /></div>
+          <p className="muted small">{done} of {total}{data.last_attempt_at ? ` \u00b7 last attempt ${ago(data.last_attempt_at)}` : ''}</p>
+        </div>
+        <div className="card">
+          <h3 className="stat-title">Best-practice choice, first try</h3>
+          <div className="big">{firstTryPct}%</div>
+          <p className="muted small">{data.first_try_best} of {done} scenarios</p>
+        </div>
+        <div className="card">
+          <h3 className="stat-title">Reflections saved</h3>
+          <div className="big">{data.reflections_saved}</div>
+          {data.waiting_for_reflection > 0 && <span className="chip orange">{data.waiting_for_reflection} waiting for a reflection</span>}
         </div>
       </section>
 
-      <section className="panel">
-        <h2>Knowledge check</h2>
-        <p className="muted">
-          {data.knowledge.last
-            ? `Last score: ${data.knowledge.last}`
-            : `${data.knowledge.questions} questions. Not taken yet.`}
-        </p>
-        <Link className="btn secondary" to="/knowledge">Open knowledge check</Link>
+      <section className="upnext">
+        <div>
+          <span className="small-label">{data.next ? 'Up next' : 'All done'}</span>
+          {data.next ? (
+            <>
+              <h2>Scenario {data.next.position}: {data.next.title}</h2>
+              <p className="tagline-row"><Icon name="tag" size={16} /> {data.next.module}</p>
+              <div className="btn-row">
+                <Link className="btn light" to={`/training/${data.next.slug}`}>Start scenario</Link>
+                <Link className="btn ghost" to="/knowledge">Knowledge check</Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <h2>You have completed every available scenario</h2>
+              <div className="btn-row"><Link className="btn light" to="/training">Review scenarios</Link></div>
+            </>
+          )}
+        </div>
+        <Ring pct={pct} done={done} total={total} />
       </section>
+
+      <section className="card milestone">
+        <span className="m-icon"><Icon name="trophy" size={24} /></span>
+        <strong className="m-title">Next milestone: {data.milestone.target} scenarios</strong>
+        <div className="m-bar"><div style={{ width: `${msPct}%` }} /></div>
+        <span className="m-togo">{data.milestone.to_go} to go</span>
+        <Link to="/achievements" className="m-link">View achievements</Link>
+      </section>
+
+      <h2 className="section">Your progress</h2>
+      <p className="muted">Continue with the next unanswered scenario in any module.</p>
+
+      <section className="modgrid">
+        {data.modules.map((m) => {
+          const p = m.total ? Math.round((m.completed / m.total) * 100) : 0
+          const label = m.total === 0 ? 'Coming soon' : m.completed >= m.total ? 'Review' : m.completed === 0 ? 'Start' : 'Continue'
+          return (
+            <div className="card modcard" key={m.slug}>
+              <h3>{m.title}</h3>
+              <p className="muted">{m.description}</p>
+              <div className="meter"><div style={{ width: `${p}%` }} /></div>
+              <p className="small">{m.completed} of {m.total}</p>
+              {m.total > 0
+                ? <Link className="pill" to={`/training?module=${m.slug}`}>{label}</Link>
+                : <span className="muted small">{label}</span>}
+            </div>
+          )
+        })}
+        <div className="card modcard">
+          <h3>Knowledge check</h3>
+          <p className="muted">{data.knowledge.questions} questions, no ranking</p>
+          <p className="small">{data.knowledge.last ? `Last result: ${data.knowledge.last}` : 'Not taken yet'}</p>
+          <Link className="pill" to="/knowledge">Open</Link>
+        </div>
+      </section>
+
+      <section className="linkgrid">
+        <Link to="/training" className="card linkcard">
+          <h3>Scenario training</h3>
+          <p className="muted">Work through ethical dilemmas with structured debriefs.</p>
+        </Link>
+        <Link to="/records" className="card linkcard">
+          <h3>My training records</h3>
+          <p className="muted">Review past decisions, feedback, and written reflections.</p>
+        </Link>
+      </section>
+
+      <p className="notice-box">
+        Not a disciplinary or individual ranking system. Do not enter names, real incident details,
+        confidential records, or personal data. Progress is saved to your account for training purposes only.
+      </p>
     </>
   )
 }
