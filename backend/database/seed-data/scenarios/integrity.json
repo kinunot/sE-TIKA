@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "int-01",
+    "number": 1,
+    "title": "The unrecorded find",
+    "level": "foundation",
+    "summary": "After a roadside assistance call, a motorist leaves a wallet in your patrol vehicle. No one else is in the car and the motorist has already driven away.",
+    "situation": "You helped a motorist with a flat tire. After they left, you notice a wallet on the back seat. No one saw it, and the motorist is no longer in sight.",
+    "recommended_summary": "Log it as found property, secure it, and report it to your supervisor so it can be returned.",
+    "options": [
+      {"label": "Keep it in the glove box until you happen to see the motorist again.", "best": false, "outcome": "Holding property without a record leaves you exposed if something goes missing, and the owner has no way to claim it.", "principle": "Property handling"},
+      {"label": "Log it as found property, secure it, and inform your supervisor.", "best": true, "outcome": "A written record and a second person aware of the item protect the owner, you and the service.", "principle": "Integrity"},
+      {"label": "Check the contents for an ID and return it privately after your shift.", "best": false, "outcome": "Good intentions do not replace the record. An unlogged handover cannot be verified later.", "principle": "Accountability"}
+    ]
+  },
+  {
+    "slug": "int-02",
+    "number": 2,
+    "title": "A small gratuity",
+    "level": "foundation",
+    "summary": "A shopkeeper offers your patrol a small cash thank-you after you help clear a tricycle from a blocked street.",
+    "situation": "The street was blocked and you helped clear it. The shopkeeper hands your team a small envelope as thanks and says it is just a token.",
+    "recommended_summary": "Politely decline, explain that you cannot accept gifts, and note the offer if your unit requires it.",
+    "options": [
+      {"label": "Accept it and share it with your team.", "best": false, "outcome": "Even small gifts create an expectation and can later be seen as influence on how the shop is treated.", "principle": "Conflict of interest"},
+      {"label": "Politely decline and thank them, and note the offer as required.", "best": true, "outcome": "Declining kindly keeps the relationship good and keeps your decisions free of obligation.", "principle": "Integrity"},
+      {"label": "Accept it and donate it to a charity later.", "best": false, "outcome": "Receiving the money is the problem, not what you do with it afterwards.", "principle": "Integrity"}
+    ]
+  },
+  {
+    "slug": "int-03",
+    "number": 3,
+    "title": "The overtime sheet",
+    "level": "foundation",
+    "summary": "Your team worked late, but the attendance sheet includes an extra hour for you that you did not work. The supervisor asks everyone to sign before leaving.",
+    "situation": "As the team leaves, the supervisor passes around the sheet. You notice it credits you with one more hour than you actually worked.",
+    "recommended_summary": "Do not sign until the entry is corrected, and tell the supervisor politely and factually.",
+    "options": [
+      {"label": "Sign it. It is a small difference and everyone is tired.", "best": false, "outcome": "Signing a record you know is wrong makes you part of the error, however small.", "principle": "Accurate records"},
+      {"label": "Ask the supervisor to correct the entry before you sign.", "best": true, "outcome": "Correcting it at the source keeps the record honest and shows how a clean trail should look.", "principle": "Integrity"},
+      {"label": "Sign it and mention it to a colleague later.", "best": false, "outcome": "A private remark does not fix the record, and the error stays on file.", "principle": "Accountability"}
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+<?php
+
+use App\Http\Controllers\Api\Admin\SummaryController;
+use App\Http\Controllers\Api\AchievementController;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CertificateController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\FeedbackController;
+use App\Http\Controllers\Api\KnowledgeController;
+use App\Http\Controllers\Api\ModuleController;
+use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\RecordController;
+use App\Http\Controllers\Api\ReflectionController;
+use App\Http\Controllers\Api\ScenarioController;
+use App\Http\Controllers\Api\SearchController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('v1')->group(function () {
+    Route::post('register', [AuthController::class, 'register'])->middleware('throttle:10,1');
+    Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login');
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('logout', [AuthController::class, 'logout']);
+        Route::get('me', [AuthController::class, 'me']);
+
+        Route::get('dashboard', DashboardController::class);
+
+        Route::get('modules', [ModuleController::class, 'index']);
+        Route::get('modules/{module:slug}/scenarios', [ModuleController::class, 'scenarios']);
+        Route::get('scenarios/{scenario:slug}', [ScenarioController::class, 'show']);
+        Route::post('scenarios/{scenario:slug}/answer', [ScenarioController::class, 'answer'])
+            ->middleware('throttle:answers');
+
+        Route::post('attempts/{attempt}/reflection', [ReflectionController::class, 'store']);
+        Route::patch('reflections/{reflection}', [ReflectionController::class, 'update']);
+        Route::delete('reflections/{reflection}', [ReflectionController::class, 'destroy']);
+
+        Route::get('records', [RecordController::class, 'index']);
+        Route::get('records/export', [RecordController::class, 'export']);
+
+        Route::get('search', SearchController::class);
+
+        Route::get('knowledge', [KnowledgeController::class, 'index']);
+        Route::post('knowledge/start', [KnowledgeController::class, 'start']);
+        Route::post('knowledge/{result}/answer', [KnowledgeController::class, 'answer'])
+            ->middleware('throttle:answers');
+        Route::post('knowledge/{result}/finish', [KnowledgeController::class, 'finish']);
+
+        Route::get('achievements', AchievementController::class);
+        Route::get('certificates/{module:slug}', CertificateController::class);
+
+        Route::get('notifications', [NotificationController::class, 'index']);
+        Route::post('notifications/read', [NotificationController::class, 'markRead']);
+
+        Route::post('feedback', [FeedbackController::class, 'store'])->middleware('throttle:5,1');
+
+        Route::get('admin/summary', SummaryController::class)->middleware('can:admin');
+    });
+});
