@@ -4,7 +4,6 @@ import Layout from './components/Layout'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Home from './pages/Home'
-import Placeholder from './pages/Placeholder'
 import ScenarioPlayer from './pages/ScenarioPlayer'
 import Training from './pages/Training'
 import Knowledge from './pages/Knowledge'
@@ -12,6 +11,7 @@ import Records from './pages/Records'
 import Achievements from './pages/Achievements'
 import Certificate from './pages/Certificate'
 import About from './pages/About'
+import Feedback from './pages/Feedback'
 
 export default function App() {
   return (
@@ -28,7 +28,7 @@ export default function App() {
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/certificates/:module" element={<Certificate />} />
           <Route path="/about" element={<About />} />
-          <Route path="/feedback" element={<Placeholder title="Send Feedback" />} />
+          <Route path="/feedback" element={<Feedback />} />
         </Route>
       </Route>
     </Routes>

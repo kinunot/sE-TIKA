@@ -14,7 +14,7 @@ export type Dashboard = {
   reflections_saved: number
   waiting_for_reflection: number
   next: { slug: string; position: number; title: string; module: string } | null
-  milestone: { target: number; to_go: number }
+  milestone: { target: number; to_go: number } | null
   modules: ModuleSummary[]
   knowledge: { questions: number; last: string | null }
 }

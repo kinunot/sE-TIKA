@@ -5,8 +5,9 @@ import type { Dashboard } from '../lib/types'
 import Icon from '../components/Icon'
 
 function ago(iso: string | null) {
-  if (!iso) return ''
+  if (!iso) return 'no attempts yet'
   const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000)
+  if (d < 0) return 'today'
   return d <= 0 ? 'today' : d === 1 ? '1 day ago' : `${d} days ago`
 }
 
@@ -15,8 +16,8 @@ function Ring({ pct, done, total }: { pct: number; done: number; total: number }
   return (
     <div className="ring" aria-label={`${pct}% complete`}>
       <svg width="132" height="132" viewBox="0 0 132 132">
-        <circle cx="66" cy="66" r={r} fill="none" stroke="rgba(255,255,255,.2)" strokeWidth="7" />
-        <circle cx="66" cy="66" r={r} fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round"
+        <circle cx="66" cy="66" r={r} fill="none" stroke="rgba(255,255,255,.2)" strokeWidth="5" />
+        <circle cx="66" cy="66" r={r} fill="none" stroke="#b7d1cb" strokeWidth="5" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} transform="rotate(-90 66 66)" />
       </svg>
       <div className="ring-text"><strong>{pct}%</strong><span>{done} of {total}</span></div>
@@ -37,10 +38,12 @@ export default function Home() {
   const done = data.attempts_total
   const pct = total ? Math.round((done / total) * 100) : 0
   const firstTryPct = done ? Math.round((data.first_try_best / done) * 100) : 0
-  const msPct = Math.min(100, Math.round((done / data.milestone.target) * 100))
+  const msPct = data.milestone
+    ? Math.min(100, Math.round((done / data.milestone.target) * 100))
+    : 100
 
   return (
-    <>
+    <div className="dashboard-page">
       <h1>Welcome to E-TIKA</h1>
       <p className="lede">Practice ethical judgment through realistic scenarios and reflect on professional decision-making.</p>
 
@@ -49,7 +52,9 @@ export default function Home() {
           <h3 className="stat-title">Training attempts</h3>
           <div className="big">{done}</div>
           <div className="meter"><div style={{ width: `${pct}%` }} /></div>
-          <p className="muted small">{done} of {total}{data.last_attempt_at ? ` \u00b7 last attempt ${ago(data.last_attempt_at)}` : ''}</p>
+          <p className="muted small">
+            {done} of {total}{data.last_attempt_at ? ` \u00b7 last attempt ${ago(data.last_attempt_at)}` : ' \u00b7 no attempts yet'}
+          </p>
         </div>
         <div className="card">
           <h3 className="stat-title">Best-practice choice, first try</h3>
@@ -77,21 +82,29 @@ export default function Home() {
             </>
           ) : (
             <>
-              <h2>You have completed every available scenario</h2>
-              <div className="btn-row"><Link className="btn light" to="/training">Review scenarios</Link></div>
+              <h2>You have completed every available scenario.</h2>
+              <div className="btn-row"><Link className="btn ghost" to="/knowledge">Knowledge check</Link></div>
             </>
           )}
         </div>
         <Ring pct={pct} done={done} total={total} />
       </section>
 
-      <section className="card milestone">
-        <span className="m-icon"><Icon name="trophy" size={24} /></span>
-        <strong className="m-title">Next milestone: {data.milestone.target} scenarios</strong>
-        <div className="m-bar"><div style={{ width: `${msPct}%` }} /></div>
-        <span className="m-togo">{data.milestone.to_go} to go</span>
-        <Link to="/achievements" className="m-link">View achievements</Link>
-      </section>
+      {data.milestone ? (
+        <section className="card milestone">
+          <span className="m-icon"><Icon name="trophy" size={24} /></span>
+          <strong className="m-title">Next milestone: {data.milestone.target} scenarios</strong>
+          <div className="m-bar"><div style={{ width: `${msPct}%` }} /></div>
+          <span className="m-togo">{data.milestone.to_go} to go</span>
+          <Link to="/achievements" className="m-link">View achievements</Link>
+        </section>
+      ) : (
+        <section className="card milestone">
+          <span className="m-icon"><Icon name="trophy" size={24} /></span>
+          <strong className="m-title">All milestones completed</strong>
+          <Link to="/achievements" className="m-link">View achievements</Link>
+        </section>
+      )}
 
       <h2 className="section">Your progress</h2>
       <p className="muted">Continue with the next unanswered scenario in any module.</p>
@@ -112,12 +125,6 @@ export default function Home() {
             </div>
           )
         })}
-        <div className="card modcard">
-          <h3>Knowledge check</h3>
-          <p className="muted">{data.knowledge.questions} questions, no ranking</p>
-          <p className="small">{data.knowledge.last ? `Last result: ${data.knowledge.last}` : 'Not taken yet'}</p>
-          <Link className="pill" to="/knowledge">Open</Link>
-        </div>
       </section>
 
       <section className="linkgrid">
@@ -135,6 +142,6 @@ export default function Home() {
         Not a disciplinary or individual ranking system. Do not enter names, real incident details,
         confidential records, or personal data. Progress is saved to your account for training purposes only.
       </p>
-    </>
+    </div>
   )
 }
