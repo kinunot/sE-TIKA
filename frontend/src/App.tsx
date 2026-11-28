@@ -7,6 +7,11 @@ import Home from './pages/Home'
 import Placeholder from './pages/Placeholder'
 import ScenarioPlayer from './pages/ScenarioPlayer'
 import Training from './pages/Training'
+import Knowledge from './pages/Knowledge'
+import Records from './pages/Records'
+import Achievements from './pages/Achievements'
+import Certificate from './pages/Certificate'
+import About from './pages/About'
 
 export default function App() {
   return (
@@ -18,10 +23,11 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/training" element={<Training />} />
           <Route path="/training/:slug" element={<ScenarioPlayer />} />
-          <Route path="/knowledge" element={<Placeholder title="Knowledge Check" />} />
-          <Route path="/records" element={<Placeholder title="My Training Records" />} />
-          <Route path="/achievements" element={<Placeholder title="Achievements" />} />
-          <Route path="/about" element={<Placeholder title="About & Safeguards" />} />
+          <Route path="/knowledge" element={<Knowledge />} />
+          <Route path="/records" element={<Records />} />
+          <Route path="/achievements" element={<Achievements />} />
+          <Route path="/certificates/:module" element={<Certificate />} />
+          <Route path="/about" element={<About />} />
           <Route path="/feedback" element={<Placeholder title="Send Feedback" />} />
         </Route>
       </Route>

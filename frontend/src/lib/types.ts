@@ -56,3 +56,91 @@ export type ScenarioListItem = {
   level: string
   attempted: boolean
 }
+
+export type AchievementData = {
+  stats: {
+    certificates_earned: number
+    certificates_total: number
+    scenarios_completed: number
+    scenarios_total: number
+    best_knowledge_percent: number | null
+  }
+  certificates: {
+    slug: string
+    title: string
+    completed: number
+    total: number
+    earned: boolean
+    earned_at: string | null
+  }[]
+  milestones: {
+    key: string
+    title: string
+    description: string
+    earned: boolean
+  }[]
+}
+
+export type KnowledgeQuestionItem = {
+  id: number
+  question: string
+  options: { id: number; label: string }[]
+}
+
+export type KnowledgeData = {
+  questions: number
+  results: {
+    id: number
+    score: number
+    total: number
+    completed_at: string
+  }[]
+}
+
+export type KnowledgeStart = {
+  result_id: number
+  questions: KnowledgeQuestionItem[]
+}
+
+export type KnowledgeAnswer = {
+  correct: boolean
+  correct_option_id: number
+  explanation: string
+}
+
+export type KnowledgeFinish = {
+  score: number
+  total: number
+  percent: number
+}
+
+export type RecordData = {
+  stats: {
+    completed: number
+    first_try_best: number
+    reflections: number
+    knowledge_average: number | null
+  }
+  attempts: {
+    id: number
+    slug: string
+    module: string
+    title: string
+    recommended_summary: string
+    first_try_best: boolean
+    date: string
+    reflection: { id: number; body: string } | null
+  }[]
+  knowledge: {
+    id: number
+    score: number
+    total: number
+    completed_at: string
+  }[]
+}
+
+export type CertificateData = {
+  module: string
+  name: string
+  date: string
+}

@@ -1,8 +1,9 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../lib/api'
-import type { ModuleInfo, ScenarioListItem } from '../lib/types'
+import type { AchievementData, Dashboard, ModuleInfo, ScenarioListItem } from '../lib/types'
+import Icon from '../components/Icon'
 
 export default function Training() {
   const [params, setParams] = useSearchParams()
@@ -13,6 +14,16 @@ export default function Training() {
     queryFn: async () => (await api.get<ModuleInfo[]>('/modules')).data,
   })
 
+  const dashboard = useQuery({
+    queryKey: ['dashboard'],
+    queryFn: async () => (await api.get<Dashboard>('/dashboard')).data,
+  })
+
+  const achievements = useQuery({
+    queryKey: ['achievements'],
+    queryFn: async () => (await api.get<AchievementData>('/achievements')).data,
+  })
+
   const current = params.get('module') ?? modules.data?.[0]?.slug
 
   const scenarios = useQuery({
@@ -21,67 +32,118 @@ export default function Training() {
     queryFn: async () => (await api.get<ScenarioListItem[]>(`/modules/${current}/scenarios`)).data,
   })
 
-  if (modules.isLoading) return <p className="muted">Loading...</p>
-  if (modules.isError || !modules.data) return <p className="error">Could not load the modules.</p>
+  if (modules.isLoading || dashboard.isLoading || achievements.isLoading) {
+    return <p className="muted">Loading training...</p>
+  }
+  if (modules.isError || !modules.data || dashboard.isError || !dashboard.data || achievements.isError) {
+    return <p className="error">Could not load scenario training.</p>
+  }
 
-  const active = modules.data.find((m) => m.slug === current)
-  const q = filter.trim().toLowerCase()
-  const list = (scenarios.data ?? []).filter(
-    (s) => !q || s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q),
+  const active = modules.data.find((module) => module.slug === current)
+  if (!active) return <p className="error">Could not find that training module.</p>
+
+  const query = filter.trim().toLowerCase()
+  const list = (scenarios.data ?? []).filter((scenario) =>
+    !query ||
+    scenario.title.toLowerCase().includes(query) ||
+    scenario.summary.toLowerCase().includes(query),
   )
+  const certificate = achievements.data?.certificates.find((item) => item.slug === active.slug)
+  const progress = active.total ? Math.round((active.completed / active.total) * 100) : 0
+  const moduleName = active.title.replace(/ module$/i, '')
 
   return (
-    <>
-      <h1>Scenario Training</h1>
-      <p className="muted">Choose a module, then a scenario. Scenarios can be repeated.</p>
+    <div className="training-page">
+      <span className="eyebrow">Scenario training</span>
+      <h1>Practice ethical judgment</h1>
+      <p className="lede">
+        Five modules, organised by the ethical domain each scenario exercises. Work through a module
+        in any order - completing every scenario in a domain earns its certificate.
+      </p>
 
-      <div className="tabs" role="tablist">
-        {modules.data.map((m) => (
+      <section className="training-strip card" aria-label="Overall scenario progress">
+        <strong>{dashboard.data.attempts_total}</strong>
+        <span>of {dashboard.data.scenario_total} scenarios completed across all modules</span>
+      </section>
+
+      <div className="module-tabs" role="tablist" aria-label="Training modules">
+        {modules.data.map((module) => (
           <button
-            key={m.slug}
+            key={module.slug}
+            type="button"
             role="tab"
-            aria-selected={m.slug === current}
-            className={`tab ${m.slug === current ? 'on' : ''}`}
-            onClick={() => { setParams({ module: m.slug }); setFilter('') }}
+            aria-selected={module.slug === active.slug}
+            className={`module-tab ${module.slug === active.slug ? 'on' : ''}`}
+            onClick={() => {
+              setParams({ module: module.slug })
+              setFilter('')
+            }}
           >
-            {m.title} <small>{m.completed}/{m.total}</small>
+            {module.title} <span>{module.completed}/{module.total}</span>
           </button>
         ))}
       </div>
 
-      {active && <p className="muted">{active.description}</p>}
+      <section className="module-header card">
+        <div>
+          <span className="eyebrow">{moduleName} module</span>
+          <h2>{moduleName} scenarios</h2>
+          <p className="muted">{active.description}</p>
+        </div>
+        {certificate?.earned && (
+          <Link className="btn" to={`/certificates/${active.slug}`}>
+            View certificate
+          </Link>
+        )}
+        <div className="module-progress">
+          <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={active.total} aria-valuenow={active.completed}>
+            <div style={{ width: `${progress}%` }} />
+          </div>
+          <span>{active.completed} of {active.total} completed</span>
+        </div>
+      </section>
 
-      <input
-        className="search"
-        type="search"
-        placeholder="Filter scenarios in this module"
-        value={filter}
-        onChange={(e) => setFilter(e.target.value)}
-        aria-label="Filter scenarios"
-      />
+      <div className="scenario-filter">
+        <label htmlFor="scenario-filter">Filter scenarios</label>
+        <div className="filter-input">
+          <Icon name="search" size={18} />
+          <input
+            id="scenario-filter"
+            type="search"
+            placeholder="Search this module"
+            value={filter}
+            onChange={(event) => setFilter(event.target.value)}
+          />
+        </div>
+      </div>
 
       {scenarios.isLoading && <p className="muted">Loading scenarios...</p>}
       {scenarios.isError && <p className="error">Could not load the scenarios.</p>}
       {scenarios.data && scenarios.data.length === 0 && (
-        <p className="panel muted">Scenarios for this module have not been added yet.</p>
+        <p className="empty-module card">Scenarios for this module have not been added yet.</p>
       )}
       {scenarios.data && scenarios.data.length > 0 && list.length === 0 && (
         <p className="muted">No scenarios match your filter.</p>
       )}
 
-      <div className="scenario-list">
-        {list.map((s) => (
-          <Link key={s.slug} to={`/training/${s.slug}`} className="scenario-row">
-            <span className="num">{s.number}</span>
-            <span className="grow">
-              <strong>{s.title}</strong>
-              <span className="muted">{s.summary}</span>
-            </span>
-            <span className="badge">{s.level}</span>
-            {s.attempted && <span className="badge done">Completed</span>}
-          </Link>
-        ))}
-      </div>
-    </>
+      {list.length > 0 && (
+        <div className="training-grid">
+          {list.map((scenario) => (
+            <article className="scenario-card card" key={scenario.slug}>
+              <div className="scenario-card-meta">
+                <span className="module-chip">{moduleName}</span>
+                <span className="level-label">{scenario.level}</span>
+                {scenario.attempted && <span className="attempted"><span aria-hidden="true">✓</span> Attempted</span>}
+              </div>
+              <h2>{scenario.title}</h2>
+              <p className="muted">{scenario.summary}</p>
+              <Link className="btn" to={`/training/${scenario.slug}`}>
+                {scenario.attempted ? 'Review again' : 'Start'} <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }

@@ -14,6 +14,10 @@ const PATHS: Record<string, ReactNode> = {
   trophy: <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" />,
   tag: <><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" /><path d="M7.5 7.5h.01" /></>,
   menu: <path d="M3 6h18M3 12h18M3 18h18" />,
+  check: <path d="m5 12 4 4L19 6" />,
+  medal: <><circle cx="12" cy="15" r="5" /><path d="m8 3-2 7 6 3 6-3-2-7M9 3h6M12 13v4" /></>,
+  diamond: <path d="m12 3 9 9-9 9-9-9z" />,
+  download: <><path d="M12 3v12M7 10l5 5 5-5" /><path d="M4 21h16" /></>,
 }
 
 export type IconName = keyof typeof PATHS

@@ -22,6 +22,7 @@ const CRUMBS: [string, string, string][] = [
   ['/knowledge', 'Training', 'Knowledge check'],
   ['/records', 'Progress', 'My training records'],
   ['/achievements', 'Progress', 'Achievements'],
+  ['/certificates', 'Progress', 'Certificate'],
   ['/about', 'About', 'About and safeguards'],
   ['/feedback', 'About', 'Send feedback'],
 ]
@@ -41,6 +42,15 @@ export default function Layout() {
     document.addEventListener('mousedown', close)
     return () => document.removeEventListener('mousedown', close)
   }, [])
+
+  useEffect(() => {
+    if (!menu) return
+    const closeWithEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenu(false)
+    }
+    document.addEventListener('keydown', closeWithEscape)
+    return () => document.removeEventListener('keydown', closeWithEscape)
+  }, [menu])
 
   const crumb = CRUMBS.find(([p]) => pathname.startsWith(p))
   const [parent, current] = crumb ? [crumb[1], crumb[2]] : ['Training', 'Dashboard']
