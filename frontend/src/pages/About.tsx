@@ -51,7 +51,7 @@ export default function About() {
         </article>
       </section>
 
-      <Link className="about-try btn" to="/training">Try training <span aria-hidden="true">→</span></Link>
+      <Link className="about-try btn" to="/training">Try training <span aria-hidden="true"> →</span></Link>
     </div>
   )
 }

@@ -69,7 +69,7 @@ export default function Home() {
       </section>
 
       <section className="upnext">
-        <div>
+        <div className="upnext-copy">
           <span className="small-label">{data.next ? 'Up next' : 'All done'}</span>
           {data.next ? (
             <>
@@ -117,11 +117,13 @@ export default function Home() {
             <div className="card modcard" key={m.slug}>
               <h3>{m.title}</h3>
               <p className="muted">{m.description}</p>
-              <div className="meter"><div style={{ width: `${p}%` }} /></div>
-              <p className="small">{m.completed} of {m.total}</p>
-              {m.total > 0
-                ? <Link className="pill" to={`/training?module=${m.slug}`}>{label}</Link>
-                : <span className="muted small">{label}</span>}
+              <div className="modcard-bottom">
+                <div className="meter"><div style={{ width: `${p}%` }} /></div>
+                <p className="small">{m.completed} of {m.total}</p>
+                {m.total > 0
+                  ? <Link className="pill" to={`/training?module=${m.slug}`}>{label}</Link>
+                  : <span className="muted small">{label}</span>}
+              </div>
             </div>
           )
         })}

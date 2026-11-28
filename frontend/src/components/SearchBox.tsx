@@ -36,7 +36,9 @@ export default function SearchBox() {
   return (
     <>
       <button className="search-btn" onClick={() => setOpen(true)}>
-        <Icon name="search" size={18} /><span className="hide-sm">Search scenarios</span>
+        <Icon name="search" size={18} />
+        <span className="search-label">Search</span>
+        <span className="search-scenarios"> scenarios</span>
       </button>
       {open && (
         <div className="overlay" onMouseDown={close}>

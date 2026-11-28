@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { useSidebar } from '../hooks/useSidebar'
 import Icon, { type IconName } from './Icon'
 import SearchBox from './SearchBox'
-
-type SidebarState = 'expanded' | 'collapsed' | 'hidden'
 
 const GROUPS: { label?: string; items: { to: string; label: string; icon: IconName; end?: boolean }[] }[] = [
   { items: [{ to: '/', label: 'Dashboard', icon: 'dashboard', end: true }] },
@@ -29,104 +28,136 @@ const CRUMBS: [string, string, string][] = [
   ['/feedback', 'Feedback', 'Send feedback'],
 ]
 
-function savedSidebarState(): SidebarState {
-  try {
-    const value = window.localStorage.getItem('etika.sidebar')
-    if (value === 'expanded' || value === 'collapsed' || value === 'hidden') return value
-  } catch {
-    // Storage can be unavailable; use the default state.
-  }
-  return 'expanded'
-}
-
 export default function Layout() {
   const { user, logout } = useAuth()
   const nav = useNavigate()
   const { pathname } = useLocation()
-  const [sidebarState, setSidebarState] = useState<SidebarState>(savedSidebarState)
-  const restoreSidebarState = useRef<Exclude<SidebarState, 'hidden'>>(
-    sidebarState === 'hidden' ? 'expanded' : sidebarState,
-  )
-  const [drawerOpen, setDrawerOpen] = useState(false)
+  const sidebar = useSidebar()
+  const { closeMobile } = sidebar
   const [menu, setMenu] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
+  const burgerRef = useRef<HTMLButtonElement>(null)
+  const mainRef = useRef<HTMLElement>(null)
+  const wasMobileOpen = useRef(false)
+  const [sidebarTooltip, setSidebarTooltip] = useState<{ label: string; top: number } | null>(null)
+  const [parent, current] = CRUMBS.find(([path]) => pathname.startsWith(path))?.slice(1) ?? ['Training', 'Dashboard']
+  const appClass = [
+    'app',
+    sidebar.hidden && !sidebar.isMobile ? 'sidebar-hidden' : '',
+    sidebar.compact && !sidebar.hidden && !sidebar.isMobile ? 'sidebar-compact' : '',
+    sidebar.isMobile ? 'is-mobile' : '',
+  ]
+    .filter(Boolean).join(' ')
+  const appStyle = { '--sb-current': `${sidebar.widthPx}px` } as CSSProperties
+  const visibleSidebarTooltip = sidebar.compact && !sidebar.isMobile ? sidebarTooltip : null
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem('etika.sidebar', sidebarState)
-    } catch {
-      // Keep the in-memory state if storage is unavailable.
-    }
-  }, [sidebarState])
-
-  useEffect(() => {
-    const close = (event: MouseEvent) => {
+    const closeOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) setMenu(false)
     }
-    document.addEventListener('mousedown', close)
-    return () => document.removeEventListener('mousedown', close)
+    document.addEventListener('mousedown', closeOutside)
+    return () => document.removeEventListener('mousedown', closeOutside)
   }, [])
 
   useEffect(() => {
-    const closeWithEscape = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenu(false)
-        setDrawerOpen(false)
+        closeMobile()
       }
     }
-    document.addEventListener('keydown', closeWithEscape)
-    return () => document.removeEventListener('keydown', closeWithEscape)
-  }, [])
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [closeMobile])
 
-  const crumb = CRUMBS.find(([path]) => pathname.startsWith(path))
-  const [parent, current] = crumb ? [crumb[1], crumb[2]] : ['Training', 'Dashboard']
+  useEffect(() => {
+    if (!sidebar.mobileOpen && wasMobileOpen.current) burgerRef.current?.focus()
+    wasMobileOpen.current = sidebar.mobileOpen
+  }, [sidebar.mobileOpen])
 
-  const go = (to: string) => { setMenu(false); setDrawerOpen(false); nav(to) }
-  const signOut = async () => { await logout(); nav('/login') }
-  const setState = (state: SidebarState) => {
-    if (state === 'hidden' && sidebarState !== 'hidden') {
-      restoreSidebarState.current = sidebarState
-    }
-    setSidebarState(state)
-    setDrawerOpen(false)
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 })
+  }, [pathname])
+
+  const showSidebarTooltip = (target: HTMLAnchorElement, label: string) => {
+    if (!sidebar.compact || sidebar.isMobile) return
+    const bounds = target.getBoundingClientRect()
+    setSidebarTooltip({ label, top: bounds.top + bounds.height / 2 })
   }
-  const restoreSidebar = () => setState(restoreSidebarState.current)
+
+  const go = (to: string) => {
+    setMenu(false)
+    closeMobile()
+    nav(to)
+  }
+  const signOut = async () => { await logout(); nav('/login') }
 
   return (
-    <div className={`app sidebar-${sidebarState}`}>
+    <div className={appClass} style={appStyle}>
       <header className="header">
-        <button className="burger" aria-label="Open menu" title="Open menu" onClick={() => setDrawerOpen((open) => !open)}>
-          <Icon name="menu" size={24} />
-        </button>
+        {sidebar.isMobile && (
+          <button
+            ref={burgerRef}
+            className="burger"
+            type="button"
+            aria-label={sidebar.mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={sidebar.mobileOpen}
+            title={sidebar.mobileOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => sidebar.mobileOpen ? closeMobile() : sidebar.openMobile()}
+          >
+            <Icon name="menu" size={24} />
+          </button>
+        )}
         <div className="logo-cell">
-          <span className="logo-mark"><Icon name="shield" size={22} /></span>
-          <span className="logo-text">E-TIKA POLICE</span>
-          <div className="header-sidebar-controls">
+          {sidebar.hidden && !sidebar.isMobile ? (
             <button
               type="button"
-              className="header-sidebar-control collapse-control"
-              aria-label={sidebarState === 'collapsed' ? 'Expand sidebar' : 'Collapse sidebar'}
-              title={sidebarState === 'collapsed' ? 'Expand sidebar' : 'Collapse sidebar'}
-              disabled={sidebarState === 'hidden'}
-              onClick={() => setState(sidebarState === 'collapsed' ? 'expanded' : 'collapsed')}
+              className="logo-mark logo-toggle"
+              aria-label="Show menu"
+              title="Show menu"
+              onClick={sidebar.show}
             >
-              <Icon name={sidebarState === 'collapsed' ? 'doubleRight' : 'doubleLeft'} size={18} />
+              <Icon name="shield" size={24} />
             </button>
-            <button
-              type="button"
-              className="header-sidebar-control"
-              aria-label={sidebarState === 'hidden' ? 'Show sidebar' : 'Hide sidebar'}
-              title={sidebarState === 'hidden' ? 'Show sidebar' : 'Hide sidebar'}
-              onClick={sidebarState === 'hidden' ? restoreSidebar : () => setState('hidden')}
-            >
-              <Icon name="panel" size={18} />
-            </button>
-          </div>
+          ) : (
+            <Link to="/" className="logo-mark" aria-label="E-TIKA Police dashboard">
+              <Icon name="shield" size={24} />
+            </Link>
+          )}
+          {(!sidebar.hidden || sidebar.isMobile) && (
+            <>
+              {(!sidebar.compact || sidebar.isMobile) && <span className="logo-text">E-TIKA POLICE</span>}
+              {!sidebar.isMobile && (
+                <div className="header-sidebar-controls">
+                  <button
+                    type="button"
+                    className="header-sidebar-control collapse-control"
+                    aria-label="Hide menu"
+                    aria-expanded="true"
+                    title="Hide menu"
+                    onClick={sidebar.toggle}
+                  >
+                    <span className="collapse-chevron" aria-hidden="true"><Icon name="doubleLeft" size={20} /></span>
+                  </button>
+                  <button
+                    type="button"
+                    className="header-sidebar-control compact-control"
+                    aria-label={sidebar.compact ? 'Full Menu' : 'Compact Mode'}
+                    aria-pressed={sidebar.compact}
+                    title={sidebar.compact ? 'Full Menu' : 'Compact Mode'}
+                    onClick={sidebar.toggleCompact}
+                  >
+                    <Icon name="panel" size={18} />
+                  </button>
+                </div>
+              )}
+            </>
+          )}
         </div>
-        <div className="crumbs"><span>{parent}</span><span>/</span><strong>{current}</strong></div>
+        <div className="crumbs" aria-label="Breadcrumb"><span>{parent}</span><span>/</span><strong>{current}</strong></div>
         <div className="spacer" />
         <SearchBox />
-        <button className="icon-btn" aria-label="Notifications" title="Notifications"><Icon name="bell" size={22} /></button>
+        <button className="icon-btn header-icon-btn" aria-label="Notifications" title="Notifications"><Icon name="bell" size={22} /></button>
         <div className="usermenu" ref={menuRef}>
           <button className="avatar-btn" onClick={() => setMenu((open) => !open)} aria-haspopup="menu" aria-expanded={menu}>
             <span className="uname">{user?.name}</span>
@@ -147,45 +178,69 @@ export default function Layout() {
         </div>
       </header>
 
-      <div className="body">
-        {drawerOpen && <button className="sidebar-overlay" type="button" aria-label="Close menu" onClick={() => setDrawerOpen(false)} />}
-        {(sidebarState !== 'hidden' || drawerOpen) && (
-          <aside className={`sidebar ${sidebarState === 'collapsed' ? 'collapsed' : ''} ${drawerOpen ? 'open' : ''}`}>
+      <div className="shell">
+        {sidebar.isMobile && sidebar.mobileOpen && (
+          <button className="sidebar-overlay" type="button" aria-label="Close menu" onClick={closeMobile} />
+        )}
+        <aside
+          className={`sidebar ${sidebar.hidden && !sidebar.isMobile ? 'hidden' : ''} ${sidebar.mobileOpen ? 'open' : ''}`}
+          aria-hidden={sidebar.isMobile ? !sidebar.mobileOpen : sidebar.hidden}
+        >
+          <nav className="sidebar-nav" aria-label="Main navigation">
             {GROUPS.map((group, index) => (
               <div className="side-group" key={index}>
                 {group.label && <div className="side-label">{group.label}</div>}
-                {group.items.map((item) => (
+                {group.items.map((item) => {
+                  return (
                   <NavLink
                     key={item.to}
                     to={item.to}
                     end={item.end}
-                    title={sidebarState === 'collapsed' ? item.label : undefined}
-                    onClick={() => setDrawerOpen(false)}
+                    onClick={closeMobile}
+                    aria-describedby="sidebar-tooltip"
                     className={({ isActive }) => (isActive ? 'active' : '')}
+                    onMouseEnter={(event) => showSidebarTooltip(event.currentTarget, item.label)}
+                    onMouseLeave={() => setSidebarTooltip(null)}
+                    onFocus={(event) => showSidebarTooltip(event.currentTarget, item.label)}
+                    onBlur={() => setSidebarTooltip(null)}
                   >
-                    <Icon name={item.icon} size={20} />
-                    <span>{item.label}</span>
+                    <span className="nav-icon"><Icon name={item.icon} size={24} /></span>
+                    <span className="nav-label">{item.label}</span>
                   </NavLink>
-                ))}
+                  )
+                })}
               </div>
             ))}
             <NavLink
               to="/feedback"
-              title={sidebarState === 'collapsed' ? 'Send Feedback' : undefined}
-              onClick={() => setDrawerOpen(false)}
+              onClick={closeMobile}
+              aria-describedby="sidebar-tooltip"
               className={({ isActive }) => `feedback-link ${isActive ? 'active' : ''}`}
+              onMouseEnter={(event) => showSidebarTooltip(event.currentTarget, 'Send Feedback')}
+              onMouseLeave={() => setSidebarTooltip(null)}
+              onFocus={(event) => showSidebarTooltip(event.currentTarget, 'Send Feedback')}
+              onBlur={() => setSidebarTooltip(null)}
             >
-              <Icon name="message" size={20} />
-              <span>Send Feedback</span>
+              <span className="nav-icon"><Icon name="message" size={24} /></span>
+              <span className="nav-label">Send Feedback</span>
             </NavLink>
-            <p className="side-note">Research prototype &middot; Not an official PNP system</p>
-          </aside>
-        )}
+          </nav>
+          <p className="side-note">Research prototype &middot; Not an official PNP system</p>
+        </aside>
+        <span
+          className="sidebar-tooltip"
+          id="sidebar-tooltip"
+          role="tooltip"
+          hidden={!visibleSidebarTooltip}
+          style={{ top: visibleSidebarTooltip?.top }}
+        >
+          {visibleSidebarTooltip?.label}
+        </span>
 
-        <div className="main">
-          <main className="content"><Outlet /></main>
+        <main className={`main ${sidebar.isMobile && sidebar.mobileOpen ? 'main-locked' : ''}`} ref={mainRef}>
+          <div className="content"><Outlet /></div>
           <footer className="foot">Research prototype &middot; Not an official PNP system</footer>
-        </div>
+        </main>
       </div>
     </div>
   )

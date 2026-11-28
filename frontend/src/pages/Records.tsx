@@ -58,7 +58,7 @@ export default function Records() {
           <h1>Your reflection history</h1>
           <p className="lede">Every attempt and knowledge check is stored against your account, visible only to you.</p>
         </div>
-        <Link className="btn" to="/training">New attempt <span aria-hidden="true">→</span></Link>
+        <Link className="btn" to="/training">New attempt <span aria-hidden="true"> →</span></Link>
       </div>
 
       <section className="record-stats">
