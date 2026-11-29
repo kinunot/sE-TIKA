@@ -8,6 +8,10 @@ class Scenario extends Model
 {
     protected $guarded = [];
 
+    protected $hidden = ['draft'];
+
+    protected $casts = ['draft' => 'boolean'];
+
     public function module()
     {
         return $this->belongsTo(Module::class);

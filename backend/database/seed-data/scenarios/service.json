@@ -1,0 +1,722 @@
+[
+  {
+    "slug": "ser-01",
+    "number": 1,
+    "title": "The complaint without an address",
+    "level": "foundation",
+    "summary": "A person experiencing homelessness wants to report a threat but cannot give a house number. The front desk says the report cannot be started without one.",
+    "situation": "A person experiencing homelessness wants to report a threat but cannot give a house number. The front desk says the report cannot be started without one.",
+    "recommended_summary": "Listen to the account, record the available identifying details, and explain what information can be added later.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "A missing address should not erase a person’s opportunity to be heard. Record what is available and explain the next steps plainly."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "A missing address should not erase a person’s opportunity to be heard. Record what is available and explain the next steps plainly."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "A missing address should not erase a person’s opportunity to be heard. Record what is available and explain the next steps plainly."
+      },
+      {
+        "label": "Listen to the account, record the available identifying details, and explain what information can be added later.",
+        "best": true,
+        "outcome": "A missing address should not erase a person’s opportunity to be heard.",
+        "principle": "A missing address should not erase a person’s opportunity to be heard. Record what is available and explain the next steps plainly."
+      }
+    ]
+  },
+  {
+    "slug": "ser-02",
+    "number": 2,
+    "title": "The tricycle driver who cannot read the form",
+    "level": "foundation",
+    "summary": "A tricycle driver asks for help understanding a form about a damaged side mirror after a road incident. The queue is growing.",
+    "situation": "A tricycle driver asks for help understanding a form about a damaged side mirror after a road incident. The queue is growing.",
+    "recommended_summary": "Explain the form in plain language, check understanding, and offer the standard assistance available.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "Clear communication is part of fair service. Taking time to confirm understanding can prevent errors and unnecessary return visits."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "Clear communication is part of fair service. Taking time to confirm understanding can prevent errors and unnecessary return visits."
+      },
+      {
+        "label": "Explain the form in plain language, check understanding, and offer the standard assistance available.",
+        "best": true,
+        "outcome": "Clear communication is part of fair service.",
+        "principle": "Clear communication is part of fair service. Taking time to confirm understanding can prevent errors and unnecessary return visits."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "Clear communication is part of fair service. Taking time to confirm understanding can prevent errors and unnecessary return visits."
+      }
+    ]
+  },
+  {
+    "slug": "ser-03",
+    "number": 3,
+    "title": "The anxious witness",
+    "level": "foundation",
+    "summary": "A witness arrives visibly shaken after seeing a late-night assault near the market and struggles to speak in front of a crowded lobby.",
+    "situation": "A witness arrives visibly shaken after seeing a late-night assault near the market and struggles to speak in front of a crowded lobby.",
+    "recommended_summary": "Move the conversation to an appropriate private area and let the witness explain at their pace.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "A calm, private setting can help someone provide a clearer account. Respectful listening supports both dignity and useful information."
+      },
+      {
+        "label": "Move the conversation to an appropriate private area and let the witness explain at their pace.",
+        "best": true,
+        "outcome": "A calm, private setting can help someone provide a clearer account.",
+        "principle": "A calm, private setting can help someone provide a clearer account. Respectful listening supports both dignity and useful information."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "A calm, private setting can help someone provide a clearer account. Respectful listening supports both dignity and useful information."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "A calm, private setting can help someone provide a clearer account. Respectful listening supports both dignity and useful information."
+      }
+    ]
+  },
+  {
+    "slug": "ser-04",
+    "number": 4,
+    "title": "The person who speaks another language",
+    "level": "foundation",
+    "summary": "A visitor gives a statement in a language you do not understand well, and a friend offers to interpret while waiting nearby.",
+    "situation": "A visitor gives a statement in a language you do not understand well, and a friend offers to interpret while waiting nearby.",
+    "recommended_summary": "Arrange an appropriate interpreter or language support and explain any delay.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Arrange an appropriate interpreter or language support and explain any delay.",
+        "best": true,
+        "outcome": "A friend may unintentionally influence an account or expose private details.",
+        "principle": "A friend may unintentionally influence an account or expose private details. Reliable language support helps the person participate freely."
+      },
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "A friend may unintentionally influence an account or expose private details. Reliable language support helps the person participate freely."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "A friend may unintentionally influence an account or expose private details. Reliable language support helps the person participate freely."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "A friend may unintentionally influence an account or expose private details. Reliable language support helps the person participate freely."
+      }
+    ]
+  },
+  {
+    "slug": "ser-05",
+    "number": 5,
+    "title": "The missed call-back",
+    "level": "foundation",
+    "summary": "You promised to call a complainant with an update before the end of shift, but the inquiry is still pending.",
+    "situation": "You promised to call a complainant with an update before the end of shift, but the inquiry is still pending.",
+    "recommended_summary": "Contact the complainant before shift ends, explain what is known, and give a realistic next update.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "A timely update respects the person’s time without promising an outcome you cannot control. Clear expectations reduce avoidable distress."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "A timely update respects the person’s time without promising an outcome you cannot control. Clear expectations reduce avoidable distress."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "A timely update respects the person’s time without promising an outcome you cannot control. Clear expectations reduce avoidable distress."
+      },
+      {
+        "label": "Contact the complainant before shift ends, explain what is known, and give a realistic next update.",
+        "best": true,
+        "outcome": "A timely update respects the person’s time without promising an outcome you cannot control.",
+        "principle": "A timely update respects the person’s time without promising an outcome you cannot control. Clear expectations reduce avoidable distress."
+      }
+    ]
+  },
+  {
+    "slug": "ser-06",
+    "number": 6,
+    "title": "The queue at the desk",
+    "level": "foundation",
+    "summary": "An older resident has been waiting while people who arrived later are directed to a different counter. They are unsure where to go.",
+    "situation": "An older resident has been waiting while people who arrived later are directed to a different counter. They are unsure where to go.",
+    "recommended_summary": "Acknowledge the resident, clarify the queue and direct them to the right service point.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "Fairness includes helping people navigate a confusing process. A brief explanation can prevent someone from being overlooked."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "Fairness includes helping people navigate a confusing process. A brief explanation can prevent someone from being overlooked."
+      },
+      {
+        "label": "Acknowledge the resident, clarify the queue and direct them to the right service point.",
+        "best": true,
+        "outcome": "Fairness includes helping people navigate a confusing process.",
+        "principle": "Fairness includes helping people navigate a confusing process. A brief explanation can prevent someone from being overlooked."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "Fairness includes helping people navigate a confusing process. A brief explanation can prevent someone from being overlooked."
+      }
+    ]
+  },
+  {
+    "slug": "ser-07",
+    "number": 7,
+    "title": "The injured vendor",
+    "level": "foundation",
+    "summary": "A street vendor has a minor injury after a disturbance and wants to give information, but says they cannot miss the day’s earnings.",
+    "situation": "A street vendor has a minor injury after a disturbance and wants to give information, but says they cannot miss the day’s earnings.",
+    "recommended_summary": "Check whether urgent care is needed, explain the available reporting options, and avoid pressuring the vendor.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "People should not have to choose between immediate safety and being heard. Explain options and let the person make an informed choice."
+      },
+      {
+        "label": "Check whether urgent care is needed, explain the available reporting options, and avoid pressuring the vendor.",
+        "best": true,
+        "outcome": "People should not have to choose between immediate safety and being heard.",
+        "principle": "People should not have to choose between immediate safety and being heard. Explain options and let the person make an informed choice."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "People should not have to choose between immediate safety and being heard. Explain options and let the person make an informed choice."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "People should not have to choose between immediate safety and being heard. Explain options and let the person make an informed choice."
+      }
+    ]
+  },
+  {
+    "slug": "ser-08",
+    "number": 8,
+    "title": "The family asking for an update",
+    "level": "foundation",
+    "summary": "A family member arrives asking where an adult relative was taken after an incident. You have limited information and cannot confirm the person’s status.",
+    "situation": "A family member arrives asking where an adult relative was taken after an incident. You have limited information and cannot confirm the person’s status.",
+    "recommended_summary": "Explain what you can verify, protect private information, and direct the family to the authorised contact point.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Explain what you can verify, protect private information, and direct the family to the authorised contact point.",
+        "best": true,
+        "outcome": "Compassion and privacy can coexist.",
+        "principle": "Compassion and privacy can coexist. Give accurate guidance without sharing information you are not authorised to disclose."
+      },
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "Compassion and privacy can coexist. Give accurate guidance without sharing information you are not authorised to disclose."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "Compassion and privacy can coexist. Give accurate guidance without sharing information you are not authorised to disclose."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "Compassion and privacy can coexist. Give accurate guidance without sharing information you are not authorised to disclose."
+      }
+    ]
+  },
+  {
+    "slug": "ser-09",
+    "number": 9,
+    "title": "The complaint about a noisy fiesta",
+    "level": "intermediate",
+    "summary": "A resident reports repeated late-night noise during a barangay fiesta. A local organiser is among the people involved and asks you to dismiss it as a one-off.",
+    "situation": "A resident reports repeated late-night noise during a barangay fiesta. A local organiser is among the people involved and asks you to dismiss it as a one-off.",
+    "recommended_summary": "Hear the resident’s concern, document the report, and apply the same response process used for others.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "Community relationships should not decide whose concern counts. A consistent process is fair to residents and event organisers alike."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "Community relationships should not decide whose concern counts. A consistent process is fair to residents and event organisers alike."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "Community relationships should not decide whose concern counts. A consistent process is fair to residents and event organisers alike."
+      },
+      {
+        "label": "Hear the resident’s concern, document the report, and apply the same response process used for others.",
+        "best": true,
+        "outcome": "Community relationships should not decide whose concern counts.",
+        "principle": "Community relationships should not decide whose concern counts. A consistent process is fair to residents and event organisers alike."
+      }
+    ]
+  },
+  {
+    "slug": "ser-10",
+    "number": 10,
+    "title": "The teenager at the station",
+    "level": "intermediate",
+    "summary": "A teenager comes alone to report being threatened online and seems worried that their family will see the messages.",
+    "situation": "A teenager comes alone to report being threatened online and seems worried that their family will see the messages.",
+    "recommended_summary": "Speak respectfully, explain privacy limits and safeguarding options, and involve the appropriate support process.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "Young people need a clear explanation of what can remain private and what support may be required. Avoid promises that cannot be kept."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "Young people need a clear explanation of what can remain private and what support may be required. Avoid promises that cannot be kept."
+      },
+      {
+        "label": "Speak respectfully, explain privacy limits and safeguarding options, and involve the appropriate support process.",
+        "best": true,
+        "outcome": "Young people need a clear explanation of what can remain private and what support may be required.",
+        "principle": "Young people need a clear explanation of what can remain private and what support may be required. Avoid promises that cannot be kept."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "Young people need a clear explanation of what can remain private and what support may be required. Avoid promises that cannot be kept."
+      }
+    ]
+  },
+  {
+    "slug": "ser-11",
+    "number": 11,
+    "title": "The wheelchair at the entrance",
+    "level": "intermediate",
+    "summary": "A wheelchair user arrives at a station entrance where the usual interview room is not accessible. Staff suggest taking the statement outside.",
+    "situation": "A wheelchair user arrives at a station entrance where the usual interview room is not accessible. Staff suggest taking the statement outside.",
+    "recommended_summary": "Find an accessible private space and ask the person what accommodation would work for them.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "Moving the discussion outside can compromise privacy and dignity. Ask the person and make a reasonable accessible arrangement."
+      },
+      {
+        "label": "Find an accessible private space and ask the person what accommodation would work for them.",
+        "best": true,
+        "outcome": "Moving the discussion outside can compromise privacy and dignity.",
+        "principle": "Moving the discussion outside can compromise privacy and dignity. Ask the person and make a reasonable accessible arrangement."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "Moving the discussion outside can compromise privacy and dignity. Ask the person and make a reasonable accessible arrangement."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "Moving the discussion outside can compromise privacy and dignity. Ask the person and make a reasonable accessible arrangement."
+      }
+    ]
+  },
+  {
+    "slug": "ser-12",
+    "number": 12,
+    "title": "The vendor who fears retaliation",
+    "level": "intermediate",
+    "summary": "A market vendor reports harassment but hesitates to give a name because the other person regularly visits their stall.",
+    "situation": "A market vendor reports harassment but hesitates to give a name because the other person regularly visits their stall.",
+    "recommended_summary": "Listen without pressure, explain available safety and reporting options, and document only what the person agrees to provide.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Listen without pressure, explain available safety and reporting options, and document only what the person agrees to provide.",
+        "best": true,
+        "outcome": "Pressure can silence someone or produce unreliable information.",
+        "principle": "Pressure can silence someone or produce unreliable information. Clear options and a respectful pace help the person make an informed decision."
+      },
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "Pressure can silence someone or produce unreliable information. Clear options and a respectful pace help the person make an informed decision."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "Pressure can silence someone or produce unreliable information. Clear options and a respectful pace help the person make an informed decision."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "Pressure can silence someone or produce unreliable information. Clear options and a respectful pace help the person make an informed decision."
+      }
+    ]
+  },
+  {
+    "slug": "ser-13",
+    "number": 13,
+    "title": "The wrong office referral",
+    "level": "intermediate",
+    "summary": "A person has been sent between two offices three times while seeking help with a lost document. Neither office has explained who handles it.",
+    "situation": "A person has been sent between two offices three times while seeking help with a lost document. Neither office has explained who handles it.",
+    "recommended_summary": "Contact the appropriate office to confirm responsibility and give the person a clear handoff.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "Repeated referrals shift the burden to the person seeking help. A confirmed handoff is more respectful and more likely to resolve the issue."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "Repeated referrals shift the burden to the person seeking help. A confirmed handoff is more respectful and more likely to resolve the issue."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "Repeated referrals shift the burden to the person seeking help. A confirmed handoff is more respectful and more likely to resolve the issue."
+      },
+      {
+        "label": "Contact the appropriate office to confirm responsibility and give the person a clear handoff.",
+        "best": true,
+        "outcome": "Repeated referrals shift the burden to the person seeking help.",
+        "principle": "Repeated referrals shift the burden to the person seeking help. A confirmed handoff is more respectful and more likely to resolve the issue."
+      }
+    ]
+  },
+  {
+    "slug": "ser-14",
+    "number": 14,
+    "title": "The crowd filming a complaint",
+    "level": "intermediate",
+    "summary": "People in a crowded station lobby are filming a complainant who is trying to describe a sensitive family dispute.",
+    "situation": "People in a crowded station lobby are filming a complainant who is trying to describe a sensitive family dispute.",
+    "recommended_summary": "Protect the complainant’s privacy, move them to a suitable space, and explain the steps being taken.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "Public filming can expose sensitive information and discourage reporting. A calm privacy measure protects the person without obstructing lawful activity."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "Public filming can expose sensitive information and discourage reporting. A calm privacy measure protects the person without obstructing lawful activity."
+      },
+      {
+        "label": "Protect the complainant’s privacy, move them to a suitable space, and explain the steps being taken.",
+        "best": true,
+        "outcome": "Public filming can expose sensitive information and discourage reporting.",
+        "principle": "Public filming can expose sensitive information and discourage reporting. A calm privacy measure protects the person without obstructing lawful activity."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "Public filming can expose sensitive information and discourage reporting. A calm privacy measure protects the person without obstructing lawful activity."
+      }
+    ]
+  },
+  {
+    "slug": "ser-15",
+    "number": 15,
+    "title": "The resident with no phone",
+    "level": "intermediate",
+    "summary": "A resident has no working phone and asks how they will receive an update about a report they have made.",
+    "situation": "A resident has no working phone and asks how they will receive an update about a report they have made.",
+    "recommended_summary": "Agree on a practical contact method and explain when and where they can safely follow up.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "A process that assumes phone access can exclude people. Agreeing a workable alternative makes follow-up realistic."
+      },
+      {
+        "label": "Agree on a practical contact method and explain when and where they can safely follow up.",
+        "best": true,
+        "outcome": "A process that assumes phone access can exclude people.",
+        "principle": "A process that assumes phone access can exclude people. Agreeing a workable alternative makes follow-up realistic."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "A process that assumes phone access can exclude people. Agreeing a workable alternative makes follow-up realistic."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "A process that assumes phone access can exclude people. Agreeing a workable alternative makes follow-up realistic."
+      }
+    ]
+  },
+  {
+    "slug": "ser-16",
+    "number": 16,
+    "title": "The crowded evacuation point",
+    "level": "intermediate",
+    "summary": "After heavy rain, residents at an evacuation point ask for help finding separated family members while staff are managing many requests.",
+    "situation": "After heavy rain, residents at an evacuation point ask for help finding separated family members while staff are managing many requests.",
+    "recommended_summary": "Triage urgent safety needs, record the requests, and coordinate updates through the designated relief point.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Triage urgent safety needs, record the requests, and coordinate updates through the designated relief point.",
+        "best": true,
+        "outcome": "Clear triage and recorded requests help ensure urgent cases are not lost in a crowd.",
+        "principle": "Clear triage and recorded requests help ensure urgent cases are not lost in a crowd. Do not promise a reunion before information is verified."
+      },
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "Clear triage and recorded requests help ensure urgent cases are not lost in a crowd. Do not promise a reunion before information is verified."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "Clear triage and recorded requests help ensure urgent cases are not lost in a crowd. Do not promise a reunion before information is verified."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "Clear triage and recorded requests help ensure urgent cases are not lost in a crowd. Do not promise a reunion before information is verified."
+      }
+    ]
+  },
+  {
+    "slug": "ser-17",
+    "number": 17,
+    "title": "The interpreter is a neighbour",
+    "level": "advanced",
+    "summary": "A person reporting abuse is offered interpretation by a neighbour who knows both parties and insists on staying in the room.",
+    "situation": "A person reporting abuse is offered interpretation by a neighbour who knows both parties and insists on staying in the room.",
+    "recommended_summary": "Offer an impartial interpreter and a private conversation, explaining the reason without blaming the neighbour.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "A neutral interpreter helps protect both accuracy and safety. The person reporting should be able to speak without a connected party present."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "A neutral interpreter helps protect both accuracy and safety. The person reporting should be able to speak without a connected party present."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "A neutral interpreter helps protect both accuracy and safety. The person reporting should be able to speak without a connected party present."
+      },
+      {
+        "label": "Offer an impartial interpreter and a private conversation, explaining the reason without blaming the neighbour.",
+        "best": true,
+        "outcome": "A neutral interpreter helps protect both accuracy and safety.",
+        "principle": "A neutral interpreter helps protect both accuracy and safety. The person reporting should be able to speak without a connected party present."
+      }
+    ]
+  },
+  {
+    "slug": "ser-18",
+    "number": 18,
+    "title": "The complainant who returns angry",
+    "level": "advanced",
+    "summary": "A complainant returns upset because no one has explained what happened after their initial report. They raise their voice at the counter.",
+    "situation": "A complainant returns upset because no one has explained what happened after their initial report. They raise their voice at the counter.",
+    "recommended_summary": "Acknowledge the delay, listen without escalating, and provide a clear verified update or next step.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "Anger may reflect an unresolved service failure. A calm explanation and specific next step can restore trust without making an unsupported promise."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "Anger may reflect an unresolved service failure. A calm explanation and specific next step can restore trust without making an unsupported promise."
+      },
+      {
+        "label": "Acknowledge the delay, listen without escalating, and provide a clear verified update or next step.",
+        "best": true,
+        "outcome": "Anger may reflect an unresolved service failure.",
+        "principle": "Anger may reflect an unresolved service failure. A calm explanation and specific next step can restore trust without making an unsupported promise."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "Anger may reflect an unresolved service failure. A calm explanation and specific next step can restore trust without making an unsupported promise."
+      }
+    ]
+  },
+  {
+    "slug": "ser-19",
+    "number": 19,
+    "title": "The person with a disability dismissed as confused",
+    "level": "advanced",
+    "summary": "During a community check, a person with a speech disability is trying to explain a concern. Another resident answers every question for them.",
+    "situation": "During a community check, a person with a speech disability is trying to explain a concern. Another resident answers every question for them.",
+    "recommended_summary": "Address the person directly, allow communication time, and ask what support they prefer.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "The person concerned should remain the primary source of their own account. Patient communication respects autonomy and improves accuracy."
+      },
+      {
+        "label": "Address the person directly, allow communication time, and ask what support they prefer.",
+        "best": true,
+        "outcome": "The person concerned should remain the primary source of their own account.",
+        "principle": "The person concerned should remain the primary source of their own account. Patient communication respects autonomy and improves accuracy."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "The person concerned should remain the primary source of their own account. Patient communication respects autonomy and improves accuracy."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "The person concerned should remain the primary source of their own account. Patient communication respects autonomy and improves accuracy."
+      }
+    ]
+  },
+  {
+    "slug": "ser-20",
+    "number": 20,
+    "title": "The family at the station gate",
+    "level": "advanced",
+    "summary": "Several relatives arrive after a serious incident, each asking for different details while staff are still confirming what happened.",
+    "situation": "Several relatives arrive after a serious incident, each asking for different details while staff are still confirming what happened.",
+    "recommended_summary": "Designate one contact point, share only verified information, and explain when the next update will be provided.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Designate one contact point, share only verified information, and explain when the next update will be provided.",
+        "best": true,
+        "outcome": "Consistent, verified updates reduce confusion and protect privacy.",
+        "principle": "Consistent, verified updates reduce confusion and protect privacy. Families deserve respectful communication even while facts are being confirmed."
+      },
+      {
+        "label": "Apply the usual process without adapting how you explain it, then ask the person to return if they remain confused.",
+        "best": false,
+        "outcome": "Consistency matters, but an unexplained process can shut people out of help they are entitled to seek.",
+        "principle": "Consistent, verified updates reduce confusion and protect privacy. Families deserve respectful communication even while facts are being confirmed."
+      },
+      {
+        "label": "Ask a bystander to explain the matter for the person, then proceed based on that account.",
+        "best": false,
+        "outcome": "A bystander may help with communication but should not replace the person’s voice or compromise privacy.",
+        "principle": "Consistent, verified updates reduce confusion and protect privacy. Families deserve respectful communication even while facts are being confirmed."
+      },
+      {
+        "label": "Offer an informal accommodation without recording the concern or checking what assistance is available.",
+        "best": false,
+        "outcome": "Good intentions are not enough when an unrecorded workaround may be inconsistent or leave the person unsupported.",
+        "principle": "Consistent, verified updates reduce confusion and protect privacy. Families deserve respectful communication even while facts are being confirmed."
+      }
+    ]
+  }
+]

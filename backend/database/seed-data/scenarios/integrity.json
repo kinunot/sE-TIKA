@@ -5,12 +5,34 @@
     "title": "The unrecorded find",
     "level": "foundation",
     "summary": "After a roadside assistance call, a motorist leaves a wallet in your patrol vehicle. No one else is in the car and the motorist has already driven away.",
-    "situation": "You helped a motorist with a flat tire. After they left, you notice a wallet on the back seat. No one saw it, and the motorist is no longer in sight.",
-    "recommended_summary": "Log it as found property, secure it, and report it to your supervisor so it can be returned.",
+    "situation": "After a roadside assistance call, a motorist leaves a wallet in your patrol vehicle. No one else is in the car and the motorist has already driven away.",
+    "recommended_summary": "Record the wallet and its contents in the incident log, secure it as property, and issue a receipt to the motorist.",
+    "draft": true,
     "options": [
-      {"label": "Keep it in the glove box until you happen to see the motorist again.", "best": false, "outcome": "Holding property without a record leaves you exposed if something goes missing, and the owner has no way to claim it.", "principle": "Property handling"},
-      {"label": "Log it as found property, secure it, and inform your supervisor.", "best": true, "outcome": "A written record and a second person aware of the item protect the owner, you and the service.", "principle": "Integrity"},
-      {"label": "Check the contents for an ID and return it privately after your shift.", "best": false, "outcome": "Good intentions do not replace the record. An unlogged handover cannot be verified later.", "principle": "Accountability"}
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "Integrity is protected by process. When property passes through your hands, the record, receipt, and custody keep the decision defensible. Doing the right thing privately is not enough if it cannot be shown."
+      },
+      {
+        "label": "Record the wallet and its contents in the incident log, secure it as property, and issue a receipt to the motorist.",
+        "best": true,
+        "outcome": "Integrity is protected by process.",
+        "principle": "Integrity is protected by process. When property passes through your hands, the record, receipt, and custody keep the decision defensible. Doing the right thing privately is not enough if it cannot be shown."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "Integrity is protected by process. When property passes through your hands, the record, receipt, and custody keep the decision defensible. Doing the right thing privately is not enough if it cannot be shown."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "Integrity is protected by process. When property passes through your hands, the record, receipt, and custody keep the decision defensible. Doing the right thing privately is not enough if it cannot be shown."
+      }
     ]
   },
   {
@@ -19,12 +41,34 @@
     "title": "A small gratuity",
     "level": "foundation",
     "summary": "A shopkeeper offers your patrol a small cash thank-you after you help clear a tricycle from a blocked street.",
-    "situation": "The street was blocked and you helped clear it. The shopkeeper hands your team a small envelope as thanks and says it is just a token.",
-    "recommended_summary": "Politely decline, explain that you cannot accept gifts, and note the offer if your unit requires it.",
+    "situation": "A shopkeeper offers your patrol a small cash thank-you after you help clear a tricycle from a blocked street.",
+    "recommended_summary": "Decline the cash politely and report the offer through the unit’s usual channel.",
+    "draft": true,
     "options": [
-      {"label": "Accept it and share it with your team.", "best": false, "outcome": "Even small gifts create an expectation and can later be seen as influence on how the shop is treated.", "principle": "Conflict of interest"},
-      {"label": "Politely decline and thank them, and note the offer as required.", "best": true, "outcome": "Declining kindly keeps the relationship good and keeps your decisions free of obligation.", "principle": "Integrity"},
-      {"label": "Accept it and donate it to a charity later.", "best": false, "outcome": "Receiving the money is the problem, not what you do with it afterwards.", "principle": "Integrity"}
+      {
+        "label": "Decline the cash politely and report the offer through the unit’s usual channel.",
+        "best": true,
+        "outcome": "A small unsolicited benefit can still affect public confidence.",
+        "principle": "A small unsolicited benefit can still affect public confidence. A clear refusal and prompt disclosure protect both you and the unit."
+      },
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "A small unsolicited benefit can still affect public confidence. A clear refusal and prompt disclosure protect both you and the unit."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "A small unsolicited benefit can still affect public confidence. A clear refusal and prompt disclosure protect both you and the unit."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "A small unsolicited benefit can still affect public confidence. A clear refusal and prompt disclosure protect both you and the unit."
+      }
     ]
   },
   {
@@ -33,12 +77,646 @@
     "title": "The overtime sheet",
     "level": "foundation",
     "summary": "Your team worked late, but the attendance sheet includes an extra hour for you that you did not work. The supervisor asks everyone to sign before leaving.",
-    "situation": "As the team leaves, the supervisor passes around the sheet. You notice it credits you with one more hour than you actually worked.",
-    "recommended_summary": "Do not sign until the entry is corrected, and tell the supervisor politely and factually.",
+    "situation": "Your team worked late, but the attendance sheet includes an extra hour for you that you did not work. The supervisor asks everyone to sign before leaving.",
+    "recommended_summary": "Correct your own entry before signing and tell the supervisor why it changed.",
+    "draft": true,
     "options": [
-      {"label": "Sign it. It is a small difference and everyone is tired.", "best": false, "outcome": "Signing a record you know is wrong makes you part of the error, however small.", "principle": "Accurate records"},
-      {"label": "Ask the supervisor to correct the entry before you sign.", "best": true, "outcome": "Correcting it at the source keeps the record honest and shows how a clean trail should look.", "principle": "Integrity"},
-      {"label": "Sign it and mention it to a colleague later.", "best": false, "outcome": "A private remark does not fix the record, and the error stays on file.", "principle": "Accountability"}
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "A signed time record is an account of hours actually worked. Correcting it openly is fair to colleagues and keeps the claim verifiable."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "A signed time record is an account of hours actually worked. Correcting it openly is fair to colleagues and keeps the claim verifiable."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "A signed time record is an account of hours actually worked. Correcting it openly is fair to colleagues and keeps the claim verifiable."
+      },
+      {
+        "label": "Correct your own entry before signing and tell the supervisor why it changed.",
+        "best": true,
+        "outcome": "A signed time record is an account of hours actually worked.",
+        "principle": "A signed time record is an account of hours actually worked. Correcting it openly is fair to colleagues and keeps the claim verifiable."
+      }
+    ]
+  },
+  {
+    "slug": "int-04",
+    "number": 4,
+    "title": "The borrowed fuel",
+    "level": "foundation",
+    "summary": "A colleague asks you to use fuel from a patrol vehicle for a personal errand, promising to replace it before the next shift.",
+    "situation": "A colleague asks you to use fuel from a patrol vehicle for a personal errand, promising to replace it before the next shift.",
+    "recommended_summary": "Decline and report the request to the supervisor so official fuel remains accounted for.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "Public resources are entrusted for official duties. A promise to replace them later does not make an unrecorded personal use acceptable."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "Public resources are entrusted for official duties. A promise to replace them later does not make an unrecorded personal use acceptable."
+      },
+      {
+        "label": "Decline and report the request to the supervisor so official fuel remains accounted for.",
+        "best": true,
+        "outcome": "Public resources are entrusted for official duties.",
+        "principle": "Public resources are entrusted for official duties. A promise to replace them later does not make an unrecorded personal use acceptable."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "Public resources are entrusted for official duties. A promise to replace them later does not make an unrecorded personal use acceptable."
+      }
+    ]
+  },
+  {
+    "slug": "int-05",
+    "number": 5,
+    "title": "The signature that is not yours",
+    "level": "foundation",
+    "summary": "A routine property form is waiting for a supervisor who has left for the day. A teammate suggests signing the supervisor’s name so the file can move.",
+    "situation": "A routine property form is waiting for a supervisor who has left for the day. A teammate suggests signing the supervisor’s name so the file can move.",
+    "recommended_summary": "Leave the signature blank and seek an authorised alternate or written extension.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "A signature identifies who reviewed and approved a record. Never make another person appear to have approved something they did not see."
+      },
+      {
+        "label": "Leave the signature blank and seek an authorised alternate or written extension.",
+        "best": true,
+        "outcome": "A signature identifies who reviewed and approved a record.",
+        "principle": "A signature identifies who reviewed and approved a record. Never make another person appear to have approved something they did not see."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "A signature identifies who reviewed and approved a record. Never make another person appear to have approved something they did not see."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "A signature identifies who reviewed and approved a record. Never make another person appear to have approved something they did not see."
+      }
+    ]
+  },
+  {
+    "slug": "int-06",
+    "number": 6,
+    "title": "The complimentary table",
+    "level": "foundation",
+    "summary": "A restaurant offers your unit a free table during a busy fiesta, while your team is assigned to patrol the nearby area.",
+    "situation": "A restaurant offers your unit a free table during a busy fiesta, while your team is assigned to patrol the nearby area.",
+    "recommended_summary": "Decline the complimentary offer and arrange any meal under the unit’s ordinary rules.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Decline the complimentary offer and arrange any meal under the unit’s ordinary rules.",
+        "best": true,
+        "outcome": "A benefit offered because of your role can create an appearance of preferential treatment.",
+        "principle": "A benefit offered because of your role can create an appearance of preferential treatment. Consistent rules protect trust even when the offer seems harmless."
+      },
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "A benefit offered because of your role can create an appearance of preferential treatment. Consistent rules protect trust even when the offer seems harmless."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "A benefit offered because of your role can create an appearance of preferential treatment. Consistent rules protect trust even when the offer seems harmless."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "A benefit offered because of your role can create an appearance of preferential treatment. Consistent rules protect trust even when the offer seems harmless."
+      }
+    ]
+  },
+  {
+    "slug": "int-07",
+    "number": 7,
+    "title": "The passenger on the night patrol",
+    "level": "foundation",
+    "summary": "A neighbour asks for a lift home in your patrol vehicle after the last jeepney has passed. The route is outside your assigned area.",
+    "situation": "A neighbour asks for a lift home in your patrol vehicle after the last jeepney has passed. The route is outside your assigned area.",
+    "recommended_summary": "Explain that the patrol vehicle is for official duties and direct the neighbour to appropriate public assistance.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "Compassion matters, but personal transport in an official vehicle creates safety, accountability, and resource concerns. Use an authorised way to help."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "Compassion matters, but personal transport in an official vehicle creates safety, accountability, and resource concerns. Use an authorised way to help."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "Compassion matters, but personal transport in an official vehicle creates safety, accountability, and resource concerns. Use an authorised way to help."
+      },
+      {
+        "label": "Explain that the patrol vehicle is for official duties and direct the neighbour to appropriate public assistance.",
+        "best": true,
+        "outcome": "Compassion matters, but personal transport in an official vehicle creates safety, accountability, and resource concerns.",
+        "principle": "Compassion matters, but personal transport in an official vehicle creates safety, accountability, and resource concerns. Use an authorised way to help."
+      }
+    ]
+  },
+  {
+    "slug": "int-08",
+    "number": 8,
+    "title": "The raffle prize",
+    "level": "foundation",
+    "summary": "At a barangay event, an organiser says your patrol team has won a valuable raffle prize because you attended in uniform.",
+    "situation": "At a barangay event, an organiser says your patrol team has won a valuable raffle prize because you attended in uniform.",
+    "recommended_summary": "Decline the prize or report it before accepting, following the unit’s gifts procedure.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "A prize linked to official attendance can be perceived as a gift for influence. Disclosure and the prescribed process avoid private benefit."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "A prize linked to official attendance can be perceived as a gift for influence. Disclosure and the prescribed process avoid private benefit."
+      },
+      {
+        "label": "Decline the prize or report it before accepting, following the unit’s gifts procedure.",
+        "best": true,
+        "outcome": "A prize linked to official attendance can be perceived as a gift for influence.",
+        "principle": "A prize linked to official attendance can be perceived as a gift for influence. Disclosure and the prescribed process avoid private benefit."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "A prize linked to official attendance can be perceived as a gift for influence. Disclosure and the prescribed process avoid private benefit."
+      }
+    ]
+  },
+  {
+    "slug": "int-09",
+    "number": 9,
+    "title": "The report that flatters",
+    "level": "intermediate",
+    "summary": "A draft after-action report describes a difficult exchange as calm, although your notes show raised voices and a crowd gathering.",
+    "situation": "A draft after-action report describes a difficult exchange as calm, although your notes show raised voices and a crowd gathering.",
+    "recommended_summary": "Amend the account to reflect what you personally observed and identify any uncertainty.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "A polished narrative must not replace an accurate one. An honest account preserves credibility when another record or witness is compared."
+      },
+      {
+        "label": "Amend the account to reflect what you personally observed and identify any uncertainty.",
+        "best": true,
+        "outcome": "A polished narrative must not replace an accurate one.",
+        "principle": "A polished narrative must not replace an accurate one. An honest account preserves credibility when another record or witness is compared."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "A polished narrative must not replace an accurate one. An honest account preserves credibility when another record or witness is compared."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "A polished narrative must not replace an accurate one. An honest account preserves credibility when another record or witness is compared."
+      }
+    ]
+  },
+  {
+    "slug": "int-10",
+    "number": 10,
+    "title": "The photo that tells a different story",
+    "level": "intermediate",
+    "summary": "A colleague shares a cropped photo from a roadside stop that omits the minutes before a person was restrained. They ask you to forward it to a community page.",
+    "situation": "A colleague shares a cropped photo from a roadside stop that omits the minutes before a person was restrained. They ask you to forward it to a community page.",
+    "recommended_summary": "Do not forward it; preserve the original context and report the request through the appropriate channel.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Do not forward it; preserve the original context and report the request through the appropriate channel.",
+        "best": true,
+        "outcome": "A cropped image can mislead even when its visible details are genuine.",
+        "principle": "A cropped image can mislead even when its visible details are genuine. Preserve context and keep evidence within authorised channels."
+      },
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "A cropped image can mislead even when its visible details are genuine. Preserve context and keep evidence within authorised channels."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "A cropped image can mislead even when its visible details are genuine. Preserve context and keep evidence within authorised channels."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "A cropped image can mislead even when its visible details are genuine. Preserve context and keep evidence within authorised channels."
+      }
+    ]
+  },
+  {
+    "slug": "int-11",
+    "number": 11,
+    "title": "The cash on the roadside",
+    "level": "intermediate",
+    "summary": "While assisting after a tricycle collision, you find cash near the curb. Several people are moving around the scene and no one claims it.",
+    "situation": "While assisting after a tricycle collision, you find cash near the curb. Several people are moving around the scene and no one claims it.",
+    "recommended_summary": "Log the cash as found property, count it with a witness, and secure it with a receipt.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "Unclaimed cash should not become an informal matter. A witnessed count and recorded custody protect the owner and everyone handling it."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "Unclaimed cash should not become an informal matter. A witnessed count and recorded custody protect the owner and everyone handling it."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "Unclaimed cash should not become an informal matter. A witnessed count and recorded custody protect the owner and everyone handling it."
+      },
+      {
+        "label": "Log the cash as found property, count it with a witness, and secure it with a receipt.",
+        "best": true,
+        "outcome": "Unclaimed cash should not become an informal matter.",
+        "principle": "Unclaimed cash should not become an informal matter. A witnessed count and recorded custody protect the owner and everyone handling it."
+      }
+    ]
+  },
+  {
+    "slug": "int-12",
+    "number": 12,
+    "title": "The supplier’s package",
+    "level": "intermediate",
+    "summary": "A vendor delivering office supplies leaves a package marked “for the team” after learning your unit is reviewing a renewal.",
+    "situation": "A vendor delivering office supplies leaves a package marked “for the team” after learning your unit is reviewing a renewal.",
+    "recommended_summary": "Do not accept it; record the offer and notify the supervisor responsible for the review.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "A supplier’s benefit during a pending decision creates a conflict regardless of its stated purpose. Prompt disclosure keeps the process independent."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "A supplier’s benefit during a pending decision creates a conflict regardless of its stated purpose. Prompt disclosure keeps the process independent."
+      },
+      {
+        "label": "Do not accept it; record the offer and notify the supervisor responsible for the review.",
+        "best": true,
+        "outcome": "A supplier’s benefit during a pending decision creates a conflict regardless of its stated purpose.",
+        "principle": "A supplier’s benefit during a pending decision creates a conflict regardless of its stated purpose. Prompt disclosure keeps the process independent."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "A supplier’s benefit during a pending decision creates a conflict regardless of its stated purpose. Prompt disclosure keeps the process independent."
+      }
+    ]
+  },
+  {
+    "slug": "int-13",
+    "number": 13,
+    "title": "The deployment that travelled",
+    "level": "intermediate",
+    "summary": "You sent a patrol roster to a colleague in another unit for coordination. They forwarded it to a group chat that includes people outside the operation.",
+    "situation": "You sent a patrol roster to a colleague in another unit for coordination. They forwarded it to a group chat that includes people outside the operation.",
+    "recommended_summary": "Tell your supervisor immediately, explain what was shared, and follow instructions to contain further disclosure.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "Early, accurate disclosure helps limit exposure and creates a record of what happened. Concealing the forwarding would make the risk harder to assess."
+      },
+      {
+        "label": "Tell your supervisor immediately, explain what was shared, and follow instructions to contain further disclosure.",
+        "best": true,
+        "outcome": "Early, accurate disclosure helps limit exposure and creates a record of what happened.",
+        "principle": "Early, accurate disclosure helps limit exposure and creates a record of what happened. Concealing the forwarding would make the risk harder to assess."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "Early, accurate disclosure helps limit exposure and creates a record of what happened. Concealing the forwarding would make the risk harder to assess."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "Early, accurate disclosure helps limit exposure and creates a record of what happened. Concealing the forwarding would make the risk harder to assess."
+      }
+    ]
+  },
+  {
+    "slug": "int-14",
+    "number": 14,
+    "title": "The relative at the counter",
+    "level": "intermediate",
+    "summary": "A relative visits the station to ask about a complaint that you are assigned to review. They ask you to check whether the other party has given a statement.",
+    "situation": "A relative visits the station to ask about a complaint that you are assigned to review. They ask you to check whether the other party has given a statement.",
+    "recommended_summary": "Declare the relationship and have a colleague handle the matter.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Declare the relationship and have a colleague handle the matter.",
+        "best": true,
+        "outcome": "A personal relationship can undermine confidence in an otherwise fair review.",
+        "principle": "A personal relationship can undermine confidence in an otherwise fair review. Declaring it and stepping aside protects the process and your relative."
+      },
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "A personal relationship can undermine confidence in an otherwise fair review. Declaring it and stepping aside protects the process and your relative."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "A personal relationship can undermine confidence in an otherwise fair review. Declaring it and stepping aside protects the process and your relative."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "A personal relationship can undermine confidence in an otherwise fair review. Declaring it and stepping aside protects the process and your relative."
+      }
+    ]
+  },
+  {
+    "slug": "int-15",
+    "number": 15,
+    "title": "The recycled narrative",
+    "level": "intermediate",
+    "summary": "A colleague offers a previous incident narrative as a template for a report about a similar barangay dispute.",
+    "situation": "A colleague offers a previous incident narrative as a template for a report about a similar barangay dispute.",
+    "recommended_summary": "Copy the structure but write every fact from this incident.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "A template can improve consistency, but copied facts can create a false record. Verify each detail against this incident’s own evidence."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "A template can improve consistency, but copied facts can create a false record. Verify each detail against this incident’s own evidence."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "A template can improve consistency, but copied facts can create a false record. Verify each detail against this incident’s own evidence."
+      },
+      {
+        "label": "Copy the structure but write every fact from this incident.",
+        "best": true,
+        "outcome": "A template can improve consistency, but copied facts can create a false record.",
+        "principle": "A template can improve consistency, but copied facts can create a false record. Verify each detail against this incident’s own evidence."
+      }
+    ]
+  },
+  {
+    "slug": "int-16",
+    "number": 16,
+    "title": "The hours you cannot verify",
+    "level": "intermediate",
+    "summary": "An overtime claim lists several hours at a deployment, but the duty log and your recollection do not support the total.",
+    "situation": "An overtime claim lists several hours at a deployment, but the duty log and your recollection do not support the total.",
+    "recommended_summary": "Ask for supporting evidence and escalate to the personnel office before approving.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "Approving unverified hours risks an unfair payment and a misleading record. Request evidence and refer the discrepancy through the proper review."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "Approving unverified hours risks an unfair payment and a misleading record. Request evidence and refer the discrepancy through the proper review."
+      },
+      {
+        "label": "Ask for supporting evidence and escalate to the personnel office before approving.",
+        "best": true,
+        "outcome": "Approving unverified hours risks an unfair payment and a misleading record.",
+        "principle": "Approving unverified hours risks an unfair payment and a misleading record. Request evidence and refer the discrepancy through the proper review."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "Approving unverified hours risks an unfair payment and a misleading record. Request evidence and refer the discrepancy through the proper review."
+      }
+    ]
+  },
+  {
+    "slug": "int-17",
+    "number": 17,
+    "title": "The envelope in the drawer",
+    "level": "advanced",
+    "summary": "You find an envelope of cash in a station desk after the previous shift has left. No property entry or handover note mentions it.",
+    "situation": "You find an envelope of cash in a station desk after the previous shift has left. No property entry or handover note mentions it.",
+    "recommended_summary": "Log it immediately as recovered property, count it in front of a witness, and secure it with a receipt.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "Money found at the station needs a traceable chain of custody. A witnessed count and prompt property entry reduce suspicion and protect any rightful owner."
+      },
+      {
+        "label": "Log it immediately as recovered property, count it in front of a witness, and secure it with a receipt.",
+        "best": true,
+        "outcome": "Money found at the station needs a traceable chain of custody.",
+        "principle": "Money found at the station needs a traceable chain of custody. A witnessed count and prompt property entry reduce suspicion and protect any rightful owner."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "Money found at the station needs a traceable chain of custody. A witnessed count and prompt property entry reduce suspicion and protect any rightful owner."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "Money found at the station needs a traceable chain of custody. A witnessed count and prompt property entry reduce suspicion and protect any rightful owner."
+      }
+    ]
+  },
+  {
+    "slug": "int-18",
+    "number": 18,
+    "title": "The delivery that never came",
+    "level": "advanced",
+    "summary": "A delivery note lists all ordered radios, but only part of the shipment arrived. The supplier asks you to sign the full receipt so the paperwork can be closed.",
+    "situation": "A delivery note lists all ordered radios, but only part of the shipment arrived. The supplier asks you to sign the full receipt so the paperwork can be closed.",
+    "recommended_summary": "Sign but write received in part, and report the shortage in writing.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Sign but write received in part, and report the shortage in writing.",
+        "best": true,
+        "outcome": "The receipt must match what actually arrived.",
+        "principle": "The receipt must match what actually arrived. Recording the short delivery protects public funds and gives procurement a basis to resolve it."
+      },
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "The receipt must match what actually arrived. Recording the short delivery protects public funds and gives procurement a basis to resolve it."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "The receipt must match what actually arrived. Recording the short delivery protects public funds and gives procurement a basis to resolve it."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "The receipt must match what actually arrived. Recording the short delivery protects public funds and gives procurement a basis to resolve it."
+      }
+    ]
+  },
+  {
+    "slug": "int-19",
+    "number": 19,
+    "title": "The gap in the recording",
+    "level": "advanced",
+    "summary": "A body-worn camera file appears to stop during an encounter. You remember pressing a control but are unsure whether the device failed or was switched off.",
+    "situation": "A body-worn camera file appears to stop during an encounter. You remember pressing a control but are unsure whether the device failed or was switched off.",
+    "recommended_summary": "Preserve the device and file, report the gap promptly, and record only what you know about the cause.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "A recording gap should be disclosed, not guessed away. Preserving the original and distinguishing memory from fact allows a fair review."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "A recording gap should be disclosed, not guessed away. Preserving the original and distinguishing memory from fact allows a fair review."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "A recording gap should be disclosed, not guessed away. Preserving the original and distinguishing memory from fact allows a fair review."
+      },
+      {
+        "label": "Preserve the device and file, report the gap promptly, and record only what you know about the cause.",
+        "best": true,
+        "outcome": "A recording gap should be disclosed, not guessed away.",
+        "principle": "A recording gap should be disclosed, not guessed away. Preserving the original and distinguishing memory from fact allows a fair review."
+      }
+    ]
+  },
+  {
+    "slug": "int-20",
+    "number": 20,
+    "title": "The item someone came back for",
+    "level": "advanced",
+    "summary": "A person returns to the station claiming a watch in the property cabinet is theirs. The tag is incomplete and does not list a serial number.",
+    "situation": "A person returns to the station claiming a watch in the property cabinet is theirs. The tag is incomplete and does not list a serial number.",
+    "recommended_summary": "Verify the claim against the intake details and witness record before release, documenting the decision.",
+    "draft": true,
+    "options": [
+      {
+        "label": "Resolve it privately with the person involved, then make a brief note only if the matter is questioned.",
+        "best": false,
+        "outcome": "An informal resolution may feel efficient, but it does not create a reliable record of the decision.",
+        "principle": "Returning property requires a reliable basis and a record of custody. A careful verification protects the claimant and prevents an irreversible mistaken release."
+      },
+      {
+        "label": "Keep the current arrangement in place and raise it at the next routine handover.",
+        "best": false,
+        "outcome": "Waiting can let an avoidable conflict or record gap continue; act while the facts are clear.",
+        "principle": "Returning property requires a reliable basis and a record of custody. A careful verification protects the claimant and prevents an irreversible mistaken release."
+      },
+      {
+        "label": "Verify the claim against the intake details and witness record before release, documenting the decision.",
+        "best": true,
+        "outcome": "Returning property requires a reliable basis and a record of custody.",
+        "principle": "Returning property requires a reliable basis and a record of custody. A careful verification protects the claimant and prevents an irreversible mistaken release."
+      },
+      {
+        "label": "Ask a colleague what they would do, then follow the usual practice without recording the discussion.",
+        "best": false,
+        "outcome": "Informal advice can help, but it does not replace a transparent decision and a traceable record.",
+        "principle": "Returning property requires a reliable basis and a record of custody. A careful verification protects the claimant and prevents an irreversible mistaken release."
+      }
     ]
   }
 ]

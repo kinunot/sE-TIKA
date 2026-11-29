@@ -18,3 +18,15 @@ Artisan::command('email-verifications:cleanup', function () {
 })->purpose('Delete expired email verification records');
 
 Schedule::command('email-verifications:cleanup')->hourly();
+
+Artisan::command('scenarios:report', function () {
+    $modules = DB::table('modules')->orderBy('sort')->get(['id', 'slug']);
+
+    foreach ($modules as $module) {
+        $scenarios = DB::table('scenarios')->where('module_id', $module->id);
+        $drafts = (clone $scenarios)->where('draft', true)->count();
+        $original = (clone $scenarios)->where('draft', false)->count();
+
+        $this->line("{$module->slug}: {$drafts} draft, {$original} original, ".($drafts + $original).' total');
+    }
+})->purpose('Report original and draft scenario counts by module');

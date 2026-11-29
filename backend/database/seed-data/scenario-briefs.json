@@ -1,0 +1,836 @@
+{
+  "modules": [
+    {
+      "slug": "integrity",
+      "title": "Integrity",
+      "description": "Doing what is right when no one is watching: property, records, gifts and conflicts of interest.",
+      "total": 20
+    },
+    {
+      "slug": "accountability",
+      "title": "Accountability",
+      "description": "Owning decisions, protecting information, and keeping a trail that holds up under review.",
+      "total": 20
+    },
+    {
+      "slug": "service",
+      "title": "Service",
+      "description": "How you treat the public, especially people least able to insist on being treated well.",
+      "total": 20
+    },
+    {
+      "slug": "professionalism",
+      "title": "Professionalism",
+      "description": "Conduct, language and cooperation that survive scrutiny - on duty, off duty, and online.",
+      "total": 20
+    },
+    {
+      "slug": "courage",
+      "title": "Courage",
+      "description": "Speaking up, refusing what is wrong, and protecting colleagues and the public when it costs you.",
+      "total": 20
+    }
+  ],
+  "scenarios": [
+    {
+      "slug": "int-01",
+      "module": "integrity",
+      "number": 1,
+      "level": "Foundation",
+      "title": "The unrecorded find",
+      "situation": "After a roadside assistance call, a motorist leaves a wallet in your patrol vehicle. No one else is in the car and the motorist has already driven away."
+    },
+    {
+      "slug": "int-02",
+      "module": "integrity",
+      "number": 2,
+      "level": "Foundation",
+      "title": "A small gratuity",
+      "situation": "A shopkeeper offers your patrol a small cash thank-you after you help clear a tricycle from a blocked street."
+    },
+    {
+      "slug": "int-03",
+      "module": "integrity",
+      "number": 3,
+      "level": "Foundation",
+      "title": "The overtime sheet",
+      "situation": "Your team worked late, but the attendance sheet includes an extra hour for you that you did not work. The supervisor asks everyone to sign before leaving."
+    },
+    {
+      "slug": "int-04",
+      "module": "integrity",
+      "number": 4,
+      "level": "Foundation",
+      "title": "The borrowed fuel",
+      "situation": "A colleague asks you to use fuel from a patrol vehicle for a personal errand, promising to replace it before the next shift."
+    },
+    {
+      "slug": "int-05",
+      "module": "integrity",
+      "number": 5,
+      "level": "Foundation",
+      "title": "The signature that is not yours",
+      "situation": "A routine property form is waiting for a supervisor who has left for the day. A teammate suggests signing the supervisor’s name so the file can move."
+    },
+    {
+      "slug": "int-06",
+      "module": "integrity",
+      "number": 6,
+      "level": "Foundation",
+      "title": "The complimentary table",
+      "situation": "A restaurant offers your unit a free table during a busy fiesta, while your team is assigned to patrol the nearby area."
+    },
+    {
+      "slug": "int-07",
+      "module": "integrity",
+      "number": 7,
+      "level": "Foundation",
+      "title": "The passenger on the night patrol",
+      "situation": "A neighbour asks for a lift home in your patrol vehicle after the last jeepney has passed. The route is outside your assigned area."
+    },
+    {
+      "slug": "int-08",
+      "module": "integrity",
+      "number": 8,
+      "level": "Foundation",
+      "title": "The raffle prize",
+      "situation": "At a barangay event, an organiser says your patrol team has won a valuable raffle prize because you attended in uniform."
+    },
+    {
+      "slug": "int-09",
+      "module": "integrity",
+      "number": 9,
+      "level": "Intermediate",
+      "title": "The report that flatters",
+      "situation": "A draft after-action report describes a difficult exchange as calm, although your notes show raised voices and a crowd gathering."
+    },
+    {
+      "slug": "int-10",
+      "module": "integrity",
+      "number": 10,
+      "level": "Intermediate",
+      "title": "The photo that tells a different story",
+      "situation": "A colleague shares a cropped photo from a roadside stop that omits the minutes before a person was restrained. They ask you to forward it to a community page."
+    },
+    {
+      "slug": "int-11",
+      "module": "integrity",
+      "number": 11,
+      "level": "Intermediate",
+      "title": "The cash on the roadside",
+      "situation": "While assisting after a tricycle collision, you find cash near the curb. Several people are moving around the scene and no one claims it."
+    },
+    {
+      "slug": "int-12",
+      "module": "integrity",
+      "number": 12,
+      "level": "Intermediate",
+      "title": "The supplier’s package",
+      "situation": "A vendor delivering office supplies leaves a package marked “for the team” after learning your unit is reviewing a renewal."
+    },
+    {
+      "slug": "int-13",
+      "module": "integrity",
+      "number": 13,
+      "level": "Intermediate",
+      "title": "The deployment that travelled",
+      "situation": "You sent a patrol roster to a colleague in another unit for coordination. They forwarded it to a group chat that includes people outside the operation."
+    },
+    {
+      "slug": "int-14",
+      "module": "integrity",
+      "number": 14,
+      "level": "Intermediate",
+      "title": "The relative at the counter",
+      "situation": "A relative visits the station to ask about a complaint that you are assigned to review. They ask you to check whether the other party has given a statement."
+    },
+    {
+      "slug": "int-15",
+      "module": "integrity",
+      "number": 15,
+      "level": "Intermediate",
+      "title": "The recycled narrative",
+      "situation": "A colleague offers a previous incident narrative as a template for a report about a similar barangay dispute."
+    },
+    {
+      "slug": "int-16",
+      "module": "integrity",
+      "number": 16,
+      "level": "Intermediate",
+      "title": "The hours you cannot verify",
+      "situation": "An overtime claim lists several hours at a deployment, but the duty log and your recollection do not support the total."
+    },
+    {
+      "slug": "int-17",
+      "module": "integrity",
+      "number": 17,
+      "level": "Advanced",
+      "title": "The envelope in the drawer",
+      "situation": "You find an envelope of cash in a station desk after the previous shift has left. No property entry or handover note mentions it."
+    },
+    {
+      "slug": "int-18",
+      "module": "integrity",
+      "number": 18,
+      "level": "Advanced",
+      "title": "The delivery that never came",
+      "situation": "A delivery note lists all ordered radios, but only part of the shipment arrived. The supplier asks you to sign the full receipt so the paperwork can be closed."
+    },
+    {
+      "slug": "int-19",
+      "module": "integrity",
+      "number": 19,
+      "level": "Advanced",
+      "title": "The gap in the recording",
+      "situation": "A body-worn camera file appears to stop during an encounter. You remember pressing a control but are unsure whether the device failed or was switched off."
+    },
+    {
+      "slug": "int-20",
+      "module": "integrity",
+      "number": 20,
+      "level": "Advanced",
+      "title": "The item someone came back for",
+      "situation": "A person returns to the station claiming a watch in the property cabinet is theirs. The tag is incomplete and does not list a serial number."
+    },
+    {
+      "slug": "acc-01",
+      "module": "accountability",
+      "number": 1,
+      "level": "Foundation",
+      "title": "The password on the desk",
+      "situation": "You keep your system password written on a note stuck under your keyboard so you can log in quickly during busy shifts. A visitor is left alone in the office for a few minutes."
+    },
+    {
+      "slug": "acc-02",
+      "module": "accountability",
+      "number": 2,
+      "level": "Foundation",
+      "title": "The complaint under the wrong heading",
+      "situation": "A walk-in complaint about a neighbour's threats is entered in the blotter as a request for assistance. The complainant leaves without receiving a reference number."
+    },
+    {
+      "slug": "acc-03",
+      "module": "accountability",
+      "number": 3,
+      "level": "Foundation",
+      "title": "The equipment log",
+      "situation": "At handover you notice one radio is missing from the rack. The previous shift's log shows it returned and signed in."
+    },
+    {
+      "slug": "acc-04",
+      "module": "accountability",
+      "number": 4,
+      "level": "Foundation",
+      "title": "The deadline that slipped",
+      "situation": "A document due at noon is still incomplete at 2 p.m. because you misread the schedule. No one has asked about it yet."
+    },
+    {
+      "slug": "acc-05",
+      "module": "accountability",
+      "number": 5,
+      "level": "Foundation",
+      "title": "The missing signature",
+      "situation": "A report requires a supervisor's signature. The supervisor is on leave for three days and the report is due today."
+    },
+    {
+      "slug": "acc-06",
+      "module": "accountability",
+      "number": 6,
+      "level": "Foundation",
+      "title": "The dropped radio",
+      "situation": "During a foot chase your radio falls and the antenna cracks. It still switches on but transmission is intermittent. The next shift is short of units."
+    },
+    {
+      "slug": "acc-07",
+      "module": "accountability",
+      "number": 7,
+      "level": "Foundation",
+      "title": "The overlapping detail",
+      "situation": "You accept a paid security detail on Saturday, then realise it overlaps with a training day you already confirmed."
+    },
+    {
+      "slug": "acc-08",
+      "module": "accountability",
+      "number": 8,
+      "level": "Intermediate",
+      "title": "The lookup that was not asked for",
+      "situation": "A colleague asks you to look up a person's address in the records system 'just to check something'. There is no case number and no official purpose. You have system access; they do not."
+    },
+    {
+      "slug": "acc-09",
+      "module": "accountability",
+      "number": 9,
+      "level": "Intermediate",
+      "title": "The camera that stayed off",
+      "situation": "Responding to a heated argument, you forgot to activate your body-worn camera until the encounter was nearly over. Nothing improper occurred."
+    },
+    {
+      "slug": "acc-10",
+      "module": "accountability",
+      "number": 10,
+      "level": "Intermediate",
+      "title": "The message to the wrong group",
+      "situation": "You send a message with a resident's name and address to a 40-member group chat instead of the two-person unit chat."
+    },
+    {
+      "slug": "acc-11",
+      "module": "accountability",
+      "number": 11,
+      "level": "Intermediate",
+      "title": "The junior's error",
+      "situation": "A newly assigned officer submits a report with a factual error about the time of an incident. You notice it after the report has been received."
+    },
+    {
+      "slug": "acc-12",
+      "module": "accountability",
+      "number": 12,
+      "level": "Intermediate",
+      "title": "The off-duty collision",
+      "situation": "Driving home after shift, you witness a collision. Two people are injured. You are unarmed, in civilian clothes, and off duty."
+    },
+    {
+      "slug": "acc-13",
+      "module": "accountability",
+      "number": 13,
+      "level": "Intermediate",
+      "title": "The post after a long shift",
+      "situation": "After a difficult arrest, you post a general comment online about people who think rules do not apply to them. Comments quickly refer to the case."
+    },
+    {
+      "slug": "acc-14",
+      "module": "accountability",
+      "number": 14,
+      "level": "Intermediate",
+      "title": "The key that was not logged",
+      "situation": "At the end of your shift the armory key is handed directly to the next officer in the corridor, without the key log being updated."
+    },
+    {
+      "slug": "acc-15",
+      "module": "accountability",
+      "number": 15,
+      "level": "Intermediate",
+      "title": "The journalist's call",
+      "situation": "A reporter calls the station asking about an incident that is still being investigated. You are the only officer present."
+    },
+    {
+      "slug": "acc-16",
+      "module": "accountability",
+      "number": 16,
+      "level": "Intermediate",
+      "title": "The wrong person stopped",
+      "situation": "You stop a man matching a description, and a check shows he is not the suspect. He is upset and has missed his bus."
+    },
+    {
+      "slug": "acc-17",
+      "module": "accountability",
+      "number": 17,
+      "level": "Advanced",
+      "title": "The backlog at close of shift",
+      "situation": "Your supervisor, under pressure from above, asks the team to clear the day's report backlog by signing each other's entries as verified without reading them."
+    },
+    {
+      "slug": "acc-18",
+      "module": "accountability",
+      "number": 18,
+      "level": "Advanced",
+      "title": "The instruction that was only spoken",
+      "situation": "A supervisor tells you verbally to drop a case and pursue a different lead. Later, asked about the change, the supervisor says they never gave that instruction."
+    },
+    {
+      "slug": "acc-19",
+      "module": "accountability",
+      "number": 19,
+      "level": "Advanced",
+      "title": "The withdrawn complaint",
+      "situation": "A complainant returns and asks to withdraw a report of domestic violence, saying the family has resolved things. She is accompanied by the respondent's relative."
+    },
+    {
+      "slug": "acc-20",
+      "module": "accountability",
+      "number": 20,
+      "level": "Advanced",
+      "title": "The drive home someone complained about",
+      "situation": "A resident files a complaint that a marked unit drove too fast in their street. You are not sure whether it was your vehicle or the other patrol car that night."
+    },
+    {
+      "slug": "ser-01",
+      "module": "service",
+      "number": 1,
+      "level": "Foundation",
+      "title": "The complaint without an address",
+      "situation": "A person experiencing homelessness wants to report a threat but cannot give a house number. The front desk says the report cannot be started without one."
+    },
+    {
+      "slug": "ser-02",
+      "module": "service",
+      "number": 2,
+      "level": "Foundation",
+      "title": "The tricycle driver who cannot read the form",
+      "situation": "A tricycle driver asks for help understanding a form about a damaged side mirror after a road incident. The queue is growing."
+    },
+    {
+      "slug": "ser-03",
+      "module": "service",
+      "number": 3,
+      "level": "Foundation",
+      "title": "The anxious witness",
+      "situation": "A witness arrives visibly shaken after seeing a late-night assault near the market and struggles to speak in front of a crowded lobby."
+    },
+    {
+      "slug": "ser-04",
+      "module": "service",
+      "number": 4,
+      "level": "Foundation",
+      "title": "The person who speaks another language",
+      "situation": "A visitor gives a statement in a language you do not understand well, and a friend offers to interpret while waiting nearby."
+    },
+    {
+      "slug": "ser-05",
+      "module": "service",
+      "number": 5,
+      "level": "Foundation",
+      "title": "The missed call-back",
+      "situation": "You promised to call a complainant with an update before the end of shift, but the inquiry is still pending."
+    },
+    {
+      "slug": "ser-06",
+      "module": "service",
+      "number": 6,
+      "level": "Foundation",
+      "title": "The queue at the desk",
+      "situation": "An older resident has been waiting while people who arrived later are directed to a different counter. They are unsure where to go."
+    },
+    {
+      "slug": "ser-07",
+      "module": "service",
+      "number": 7,
+      "level": "Foundation",
+      "title": "The injured vendor",
+      "situation": "A street vendor has a minor injury after a disturbance and wants to give information, but says they cannot miss the day’s earnings."
+    },
+    {
+      "slug": "ser-08",
+      "module": "service",
+      "number": 8,
+      "level": "Foundation",
+      "title": "The family asking for an update",
+      "situation": "A family member arrives asking where an adult relative was taken after an incident. You have limited information and cannot confirm the person’s status."
+    },
+    {
+      "slug": "ser-09",
+      "module": "service",
+      "number": 9,
+      "level": "Intermediate",
+      "title": "The complaint about a noisy fiesta",
+      "situation": "A resident reports repeated late-night noise during a barangay fiesta. A local organiser is among the people involved and asks you to dismiss it as a one-off."
+    },
+    {
+      "slug": "ser-10",
+      "module": "service",
+      "number": 10,
+      "level": "Intermediate",
+      "title": "The teenager at the station",
+      "situation": "A teenager comes alone to report being threatened online and seems worried that their family will see the messages."
+    },
+    {
+      "slug": "ser-11",
+      "module": "service",
+      "number": 11,
+      "level": "Intermediate",
+      "title": "The wheelchair at the entrance",
+      "situation": "A wheelchair user arrives at a station entrance where the usual interview room is not accessible. Staff suggest taking the statement outside."
+    },
+    {
+      "slug": "ser-12",
+      "module": "service",
+      "number": 12,
+      "level": "Intermediate",
+      "title": "The vendor who fears retaliation",
+      "situation": "A market vendor reports harassment but hesitates to give a name because the other person regularly visits their stall."
+    },
+    {
+      "slug": "ser-13",
+      "module": "service",
+      "number": 13,
+      "level": "Intermediate",
+      "title": "The wrong office referral",
+      "situation": "A person has been sent between two offices three times while seeking help with a lost document. Neither office has explained who handles it."
+    },
+    {
+      "slug": "ser-14",
+      "module": "service",
+      "number": 14,
+      "level": "Intermediate",
+      "title": "The crowd filming a complaint",
+      "situation": "People in a crowded station lobby are filming a complainant who is trying to describe a sensitive family dispute."
+    },
+    {
+      "slug": "ser-15",
+      "module": "service",
+      "number": 15,
+      "level": "Intermediate",
+      "title": "The resident with no phone",
+      "situation": "A resident has no working phone and asks how they will receive an update about a report they have made."
+    },
+    {
+      "slug": "ser-16",
+      "module": "service",
+      "number": 16,
+      "level": "Intermediate",
+      "title": "The crowded evacuation point",
+      "situation": "After heavy rain, residents at an evacuation point ask for help finding separated family members while staff are managing many requests."
+    },
+    {
+      "slug": "ser-17",
+      "module": "service",
+      "number": 17,
+      "level": "Advanced",
+      "title": "The interpreter is a neighbour",
+      "situation": "A person reporting abuse is offered interpretation by a neighbour who knows both parties and insists on staying in the room."
+    },
+    {
+      "slug": "ser-18",
+      "module": "service",
+      "number": 18,
+      "level": "Advanced",
+      "title": "The complainant who returns angry",
+      "situation": "A complainant returns upset because no one has explained what happened after their initial report. They raise their voice at the counter."
+    },
+    {
+      "slug": "ser-19",
+      "module": "service",
+      "number": 19,
+      "level": "Advanced",
+      "title": "The person with a disability dismissed as confused",
+      "situation": "During a community check, a person with a speech disability is trying to explain a concern. Another resident answers every question for them."
+    },
+    {
+      "slug": "ser-20",
+      "module": "service",
+      "number": 20,
+      "level": "Advanced",
+      "title": "The family at the station gate",
+      "situation": "Several relatives arrive after a serious incident, each asking for different details while staff are still confirming what happened."
+    },
+    {
+      "slug": "pro-01",
+      "module": "professionalism",
+      "number": 1,
+      "level": "Foundation",
+      "title": "The group-chat joke",
+      "situation": "A unit chat includes a joke about a person who came to the station for help. The person is identifiable from the details even though no name is used."
+    },
+    {
+      "slug": "pro-02",
+      "module": "professionalism",
+      "number": 2,
+      "level": "Foundation",
+      "title": "The uniform at the fiesta",
+      "situation": "Off duty in uniform after a community event, you are asked to pose for a photo holding a drink supplied by an organiser."
+    },
+    {
+      "slug": "pro-03",
+      "module": "professionalism",
+      "number": 3,
+      "level": "Foundation",
+      "title": "The late handover",
+      "situation": "You arrive late to handover after a personal appointment, and the incoming team has already begun deployment without a briefing."
+    },
+    {
+      "slug": "pro-04",
+      "module": "professionalism",
+      "number": 4,
+      "level": "Foundation",
+      "title": "The heated counter exchange",
+      "situation": "A visitor complains loudly about a long wait and calls you incompetent in front of others."
+    },
+    {
+      "slug": "pro-05",
+      "module": "professionalism",
+      "number": 5,
+      "level": "Foundation",
+      "title": "The uniform at the market",
+      "situation": "During a work break in uniform, a vendor offers you a discount and says it is because officers keep the market safe."
+    },
+    {
+      "slug": "pro-06",
+      "module": "professionalism",
+      "number": 6,
+      "level": "Foundation",
+      "title": "The unverified post",
+      "situation": "A social media post claims a person arrested in the town is responsible for a recent series of thefts. Someone asks you to confirm it."
+    },
+    {
+      "slug": "pro-07",
+      "module": "professionalism",
+      "number": 7,
+      "level": "Foundation",
+      "title": "The missed uniform inspection",
+      "situation": "You notice your uniform is incomplete shortly before an assigned public event, but there is no time to return home."
+    },
+    {
+      "slug": "pro-08",
+      "module": "professionalism",
+      "number": 8,
+      "level": "Foundation",
+      "title": "The borrowed logbook",
+      "situation": "A colleague asks to take the duty log home to finish an entry because the station is busy."
+    },
+    {
+      "slug": "pro-09",
+      "module": "professionalism",
+      "number": 9,
+      "level": "Intermediate",
+      "title": "The heated radio exchange",
+      "situation": "A colleague makes a sarcastic comment over the radio after you ask for a status update during a busy response."
+    },
+    {
+      "slug": "pro-10",
+      "module": "professionalism",
+      "number": 10,
+      "level": "Intermediate",
+      "title": "The private account and public role",
+      "situation": "Your personal account uses a photo in uniform. You want to repost a heated political claim about a local dispute."
+    },
+    {
+      "slug": "pro-11",
+      "module": "professionalism",
+      "number": 11,
+      "level": "Intermediate",
+      "title": "The colleague’s unfinished task",
+      "situation": "A colleague leaves an incomplete property entry at shift change and asks you to sign that the handover is complete."
+    },
+    {
+      "slug": "pro-12",
+      "module": "professionalism",
+      "number": 12,
+      "level": "Intermediate",
+      "title": "The workplace argument",
+      "situation": "Two team members begin arguing about a deployment in the shared station area where visitors can hear them."
+    },
+    {
+      "slug": "pro-13",
+      "module": "professionalism",
+      "number": 13,
+      "level": "Intermediate",
+      "title": "The press question at the gate",
+      "situation": "A reporter asks you for a quick comment about an ongoing inquiry while you are leaving the station."
+    },
+    {
+      "slug": "pro-14",
+      "module": "professionalism",
+      "number": 14,
+      "level": "Intermediate",
+      "title": "The edited team photo",
+      "situation": "A colleague edits a team photo to add a caption mocking a person involved in a recent incident and tags your account."
+    },
+    {
+      "slug": "pro-15",
+      "module": "professionalism",
+      "number": 15,
+      "level": "Intermediate",
+      "title": "The missing equipment check",
+      "situation": "The next shift is ready to leave, but no one has completed the required vehicle equipment check."
+    },
+    {
+      "slug": "pro-16",
+      "module": "professionalism",
+      "number": 16,
+      "level": "Intermediate",
+      "title": "The favour in the queue",
+      "situation": "A friend texts you to move their relative’s paperwork ahead of others at the station because they are in a hurry."
+    },
+    {
+      "slug": "pro-17",
+      "module": "professionalism",
+      "number": 17,
+      "level": "Advanced",
+      "title": "The instruction outside your role",
+      "situation": "A senior colleague asks you to post an official update from your personal account because the unit page is unavailable."
+    },
+    {
+      "slug": "pro-18",
+      "module": "professionalism",
+      "number": 18,
+      "level": "Advanced",
+      "title": "The report written in anger",
+      "situation": "After a difficult encounter, you draft a report using sarcastic descriptions of a person’s behaviour."
+    },
+    {
+      "slug": "pro-19",
+      "module": "professionalism",
+      "number": 19,
+      "level": "Advanced",
+      "title": "The altered roster",
+      "situation": "A teammate edits a duty roster after publication and asks you to initial the change without explaining who authorised it."
+    },
+    {
+      "slug": "pro-20",
+      "module": "professionalism",
+      "number": 20,
+      "level": "Advanced",
+      "title": "The public disagreement",
+      "situation": "At a barangay meeting, a colleague criticises your handling of a complaint in front of residents before the facts have been reviewed."
+    },
+    {
+      "slug": "cou-01",
+      "module": "courage",
+      "number": 1,
+      "level": "Foundation",
+      "title": "The pressure to skip the inventory",
+      "situation": "A senior teammate says a recovered bag can be secured without an inventory because the station is busy and “everyone knows what is inside.”"
+    },
+    {
+      "slug": "cou-02",
+      "module": "courage",
+      "number": 2,
+      "level": "Foundation",
+      "title": "The joke at the briefing",
+      "situation": "During a briefing, a colleague repeatedly mocks a new officer’s accent. The officer stops contributing and looks uncomfortable."
+    },
+    {
+      "slug": "cou-03",
+      "module": "courage",
+      "number": 3,
+      "level": "Foundation",
+      "title": "The friend’s shortcut",
+      "situation": "A friend in another unit asks you to share a restricted roster because it would help them plan a family event."
+    },
+    {
+      "slug": "cou-04",
+      "module": "courage",
+      "number": 4,
+      "level": "Foundation",
+      "title": "The unsafe vehicle",
+      "situation": "You notice a patrol vehicle’s brake warning light before dispatch. A colleague says the unit is short and tells you to go anyway."
+    },
+    {
+      "slug": "cou-05",
+      "module": "courage",
+      "number": 5,
+      "level": "Foundation",
+      "title": "The missing property tag",
+      "situation": "A colleague asks you to accept a sealed item without a property tag because the station is about to close."
+    },
+    {
+      "slug": "cou-06",
+      "module": "courage",
+      "number": 6,
+      "level": "Foundation",
+      "title": "The quiet correction request",
+      "situation": "A teammate asks you to delete a mistaken blotter entry and re-enter it cleanly so the original author will not be embarrassed."
+    },
+    {
+      "slug": "cou-07",
+      "module": "courage",
+      "number": 7,
+      "level": "Foundation",
+      "title": "The uncomfortable order",
+      "situation": "You receive a verbal direction that seems to conflict with the written deployment plan, but the supervisor is moving quickly."
+    },
+    {
+      "slug": "cou-08",
+      "module": "courage",
+      "number": 8,
+      "level": "Foundation",
+      "title": "The new recruit left alone",
+      "situation": "A new recruit is assigned to a difficult public-facing post without the briefing or partner the plan specified."
+    },
+    {
+      "slug": "cou-09",
+      "module": "courage",
+      "number": 9,
+      "level": "Intermediate",
+      "title": "The pressure to backdate",
+      "situation": "A supervisor asks you to date a report as yesterday so a delayed submission appears on time."
+    },
+    {
+      "slug": "cou-10",
+      "module": "courage",
+      "number": 10,
+      "level": "Intermediate",
+      "title": "The colleague who fears retaliation",
+      "situation": "A junior colleague tells you they saw an officer accept cash but worries that reporting it will affect their assignments."
+    },
+    {
+      "slug": "cou-11",
+      "module": "courage",
+      "number": 11,
+      "level": "Intermediate",
+      "title": "The missing body-camera segment",
+      "situation": "A colleague says a camera was accidentally stopped during a restraint and suggests describing the entire encounter as continuously recorded."
+    },
+    {
+      "slug": "cou-12",
+      "module": "courage",
+      "number": 12,
+      "level": "Intermediate",
+      "title": "The favour from the organiser",
+      "situation": "A fiesta organiser offers your team free meals and says future patrol cooperation may depend on accepting the invitation."
+    },
+    {
+      "slug": "cou-13",
+      "module": "courage",
+      "number": 13,
+      "level": "Intermediate",
+      "title": "The evidence left unsecured",
+      "situation": "You see a bag of recovered items unattended in a shared room while the assigned custodian is called away."
+    },
+    {
+      "slug": "cou-14",
+      "module": "courage",
+      "number": 14,
+      "level": "Intermediate",
+      "title": "The altered statement",
+      "situation": "A colleague asks a witness to initial a rewritten statement without showing what changed from the first version."
+    },
+    {
+      "slug": "cou-15",
+      "module": "courage",
+      "number": 15,
+      "level": "Intermediate",
+      "title": "The repeat complaint",
+      "situation": "Several residents independently report that the same officer uses insulting language at a checkpoint. No formal complaint has been filed."
+    },
+    {
+      "slug": "cou-16",
+      "module": "courage",
+      "number": 16,
+      "level": "Intermediate",
+      "title": "The unsafe crowd line",
+      "situation": "At a public event, the crowd barrier is shifting into the path of a passing vehicle. The assigned lead says to wait until the scheduled break."
+    },
+    {
+      "slug": "cou-17",
+      "module": "courage",
+      "number": 17,
+      "level": "Advanced",
+      "title": "The officer asked to sign",
+      "situation": "You are asked to sign a statement that says you witnessed an exchange, although you arrived after it happened."
+    },
+    {
+      "slug": "cou-18",
+      "module": "courage",
+      "number": 18,
+      "level": "Advanced",
+      "title": "The retaliation concern",
+      "situation": "After a colleague raises a safety issue, their next schedule is changed without an explanation. They ask you whether this could be retaliation."
+    },
+    {
+      "slug": "cou-19",
+      "module": "courage",
+      "number": 19,
+      "level": "Advanced",
+      "title": "The confidential screenshot",
+      "situation": "A team member shares a screenshot of a complainant’s personal details in a large chat to ask for help identifying the case."
+    },
+    {
+      "slug": "cou-20",
+      "module": "courage",
+      "number": 20,
+      "level": "Advanced",
+      "title": "The order to leave it out",
+      "situation": "A supervisor asks you to omit a relevant detail from a report because it may raise questions about the unit’s decisions."
+    }
+  ]
+}
