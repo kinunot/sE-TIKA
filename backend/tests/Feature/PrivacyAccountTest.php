@@ -39,6 +39,11 @@ class PrivacyAccountTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.privacy_consented_at', null)
             ->assertJsonPath('data.privacy_notice_version', null);
+        $this->assertDatabaseHas('user_notifications', [
+            'user_id' => $user->id,
+            'type' => 'privacy_notice_updated',
+            'reference' => '2026-11-29',
+        ]);
 
         $this->postJson('/api/v1/me/privacy-consent')
             ->assertOk()
@@ -103,6 +108,14 @@ class PrivacyAccountTest extends TestCase
             'category' => 'suggestion',
             'message' => 'Other user private feedback.',
         ]);
+        UserNotification::create([
+            'user_id' => $owner->id,
+            'type' => 'certificate_earned',
+            'reference' => 'cert_integrity',
+            'title' => 'Certificate earned',
+            'body' => 'You completed every Integrity scenario.',
+            'link' => '/achievements',
+        ]);
 
         $response = $this->actingAs($owner, 'web')->get('/api/v1/me/export');
         $response->assertOk()
@@ -114,6 +127,9 @@ class PrivacyAccountTest extends TestCase
         $this->assertSame($owner->email, $data['profile']['email']);
         $this->assertSame('My private reflection.', $data['reflections'][0]['body']);
         $this->assertSame('My feedback.', $data['feedback'][0]['message']);
+        $this->assertSame('Certificate earned', $data['notifications'][0]['title']);
+        $this->assertSame('You completed every Integrity scenario.', $data['notifications'][0]['body']);
+        $this->assertSame(['title', 'body', 'read_at', 'created_at'], array_keys($data['notifications'][0]));
         $this->assertStringNotContainsString($other->email, $json);
         $this->assertStringNotContainsString('Other user private feedback.', $json);
         $this->assertStringNotContainsString($owner->password, $json);

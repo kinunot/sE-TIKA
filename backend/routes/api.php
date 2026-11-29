@@ -60,7 +60,9 @@ Route::prefix('v1')->group(function () {
         Route::get('certificates/{module:slug}', CertificateController::class);
 
         Route::get('notifications', [NotificationController::class, 'index']);
-        Route::post('notifications/read', [NotificationController::class, 'markRead']);
+        Route::post('notifications/read', [NotificationController::class, 'markRead'])->middleware('throttle:30,1');
+        Route::delete('notifications/{id}', [NotificationController::class, 'destroy'])
+            ->whereNumber('id');
 
         Route::post('feedback', [FeedbackController::class, 'store'])->middleware('throttle:5,1');
 

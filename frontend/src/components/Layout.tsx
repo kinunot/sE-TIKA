@@ -6,6 +6,7 @@ import Icon, { type IconName } from './Icon'
 import SearchBox from './SearchBox'
 import PrivacyConsentModal from './PrivacyConsentModal'
 import PrivacyNoticeLink from './PrivacyNoticeLink'
+import NotificationBell from './NotificationBell'
 
 const GROUPS: { label?: string; items: { to: string; label: string; icon: IconName; end?: boolean }[] }[] = [
   { items: [{ to: '/', label: 'Dashboard', icon: 'dashboard', end: true }] },
@@ -38,6 +39,7 @@ export default function Layout() {
   const sidebar = useSidebar()
   const { closeMobile } = sidebar
   const [menu, setMenu] = useState(false)
+  const [notificationsOpen, setNotificationsOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const burgerRef = useRef<HTMLButtonElement>(null)
   const mainRef = useRef<HTMLElement>(null)
@@ -160,9 +162,23 @@ export default function Layout() {
         <div className="crumbs" aria-label="Breadcrumb"><span>{parent}</span><span>/</span><strong>{current}</strong></div>
         <div className="spacer" />
         <SearchBox />
-        <button className="icon-btn header-icon-btn" aria-label="Notifications" title="Notifications"><Icon name="bell" size={22} /></button>
+        <NotificationBell
+          open={notificationsOpen}
+          onOpenChange={(open) => {
+            setNotificationsOpen(open)
+            if (open) setMenu(false)
+          }}
+        />
         <div className="usermenu" ref={menuRef}>
-          <button className="avatar-btn" onClick={() => setMenu((open) => !open)} aria-haspopup="menu" aria-expanded={menu}>
+          <button
+            className="avatar-btn"
+            onClick={() => {
+              if (!menu) setNotificationsOpen(false)
+              setMenu((open) => !open)
+            }}
+            aria-haspopup="menu"
+            aria-expanded={menu}
+          >
             <span className="uname">{user?.name}</span>
             <span className="avatar">{user?.initials}</span>
           </button>

@@ -78,7 +78,7 @@ class KnowledgeController extends Controller
 
             $score = collect($result->answers)->where('correct', true)->count();
             $result->update(['score' => $score, 'completed_at' => now()]);
-            $achievements->evaluate($request->user());
+            $achievements->evaluate($request->user(), $result->fresh());
         }
 
         return [

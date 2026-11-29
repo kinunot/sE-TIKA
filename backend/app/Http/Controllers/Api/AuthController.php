@@ -12,6 +12,7 @@ use App\Mail\AlreadyRegisteredMail;
 use App\Mail\VerificationCodeMail;
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Services\UserNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -231,7 +232,7 @@ class AuthController extends Controller
         return response()->json($response, 202);
     }
 
-    public function login(LoginRequest $request)
+    public function login(LoginRequest $request, UserNotificationService $notifications)
     {
         if (! Auth::attempt($request->only('email', 'password'))) {
             AuditLog::record('login_failed', null, $request);
@@ -246,6 +247,7 @@ class AuthController extends Controller
 
         $user = $request->user();
         $user->forceFill(['last_login_at' => now()])->save();
+        $notifications->notifyPrivacyNoticeIfOutdated($user);
         AuditLog::record('login', $user->id, $request);
 
         return new UserResource($user);
@@ -262,9 +264,12 @@ class AuthController extends Controller
         return response()->noContent();
     }
 
-    public function me(Request $request)
+    public function me(Request $request, UserNotificationService $notifications)
     {
-        return new UserResource($request->user());
+        $user = $request->user();
+        $notifications->notifyPrivacyNoticeIfOutdated($user);
+
+        return new UserResource($user);
     }
 
     private function generateCode(): string

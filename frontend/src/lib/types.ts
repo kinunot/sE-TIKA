@@ -144,3 +144,24 @@ export type CertificateData = {
   name: string
   date: string
 }
+
+export type NotificationType =
+  | 'milestone_reached'
+  | 'certificate_earned'
+  | 'knowledge_high_score'
+  | 'privacy_notice_updated'
+
+export type UserNotification = {
+  id: number
+  type: NotificationType
+  title: string
+  body: string | null
+  link: string
+  read_at: string | null
+  created_at: string
+}
+
+export type NotificationsResponse = {
+  data: UserNotification[]
+  unread_count: number
+}

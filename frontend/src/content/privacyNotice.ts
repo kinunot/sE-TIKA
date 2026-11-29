@@ -83,7 +83,7 @@ export const PRIVACY_NOTICE = [
       'Right to file a complaint: you may file a complaint with the National Privacy Commission.',
     ],
     paragraphs: [
-      'These rights may be exercised by your lawful representatives and are subject to the limitations in the Act. We respond to requests sent to [CONTACT_EMAIL] within [RESPONSE_TIME].',
+      'These rights may be exercised by your lawful representatives and are subject to the limitations in the Act. We respond to requests sent to etikateam1@gmail.com within 15 working days.',
     ],
   },
   {
@@ -95,7 +95,7 @@ export const PRIVACY_NOTICE = [
   {
     heading: 'Complaints',
     paragraphs: [
-      'You may contact [CONTACT_EMAIL] first. You may also contact the National Privacy Commission: website https://www.privacy.gov.ph, email info@privacy.gov.ph, complaints are filed through complaints@privacy.gov.ph.',
+      'You may contact etikateam1@gmail.com first. You may also contact the National Privacy Commission: website https://www.privacy.gov.ph, email info@privacy.gov.ph, complaints are filed through complaints@privacy.gov.ph.',
     ],
   },
   {

@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Models\UserNotification;
 use App\Services\AccountDeletionService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Carbon;
@@ -21,6 +22,16 @@ Artisan::command('email-verifications:cleanup', function () {
 })->purpose('Delete expired email verification records');
 
 Schedule::command('email-verifications:cleanup')->hourly();
+
+Artisan::command('notifications:prune', function () {
+    $deleted = UserNotification::whereNotNull('read_at')
+        ->where('read_at', '<', now()->subDays(90))
+        ->delete();
+
+    $this->info("Deleted {$deleted} read notifications older than 90 days.");
+})->purpose('Delete read notifications older than 90 days');
+
+// To schedule pruning, add Schedule::command('notifications:prune')->daily().
 
 Artisan::command('scenarios:report', function () {
     $modules = DB::table('modules')->orderBy('sort')->get(['id', 'slug']);
