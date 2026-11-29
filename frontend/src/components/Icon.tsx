@@ -21,6 +21,8 @@ const PATHS: Record<string, ReactNode> = {
   doubleLeft: <><path d="m13 17-5-5 5-5" /><path d="m18 17-5-5 5-5" /></>,
   doubleRight: <><path d="m11 17 5-5-5-5" /><path d="m6 17 5-5-5-5" /></>,
   panel: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M8 4v16" /></>,
+  eye: <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></>,
+  eyeOff: <><path d="m3 3 18 18" /><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" /><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.2 4.1" /><path d="M6.6 6.6C3.6 8.5 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 3.4-.5" /></>,
 }
 
 export type IconName = keyof typeof PATHS

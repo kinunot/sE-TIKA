@@ -6,6 +6,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { errorMessage } from '../lib/api'
 import AuthShell from '../components/AuthShell'
+import PasswordField from '../components/PasswordField'
 
 const schema = z.object({
   email: z.string().min(1, 'Email is required').email('Enter a valid email'),
@@ -17,6 +18,7 @@ export default function Login() {
   const { user, login } = useAuth()
   const nav = useNavigate()
   const [error, setError] = useState('')
+  const [passwordResetKey, setPasswordResetKey] = useState(0)
   const { register, handleSubmit, formState: { errors, isSubmitting } } =
     useForm<Form>({ resolver: zodResolver(schema) })
 
@@ -24,7 +26,11 @@ export default function Login() {
 
   const onSubmit = async (v: Form) => {
     setError('')
-    try { await login(v.email, v.password); nav('/') }
+    try {
+      await login(v.email, v.password)
+      setPasswordResetKey((key) => key + 1)
+      nav('/')
+    }
     catch (e) { setError(errorMessage(e)) }
   }
 
@@ -37,8 +43,13 @@ export default function Login() {
         {error && <p className="error" role="alert">{error}</p>}
         <label>Email<input type="email" autoComplete="email" {...register('email')} /></label>
         {errors.email && <span className="error">{errors.email.message}</span>}
-        <label>Password<input type="password" autoComplete="current-password" {...register('password')} /></label>
-        {errors.password && <span className="error">{errors.password.message}</span>}
+        <PasswordField
+          label="Password"
+          autoComplete="current-password"
+          error={errors.password?.message}
+          resetKey={passwordResetKey}
+          {...register('password')}
+        />
         <div><button disabled={isSubmitting}>{isSubmitting ? 'Signing in...' : 'Sign in'}</button></div>
         <p className="muted">No account yet? <Link to="/register">Create one</Link></p>
       </form>

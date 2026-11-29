@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Api\Admin\SummaryController;
 use App\Http\Controllers\Api\AchievementController;
+use App\Http\Controllers\Api\Admin\SummaryController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CertificateController;
 use App\Http\Controllers\Api\DashboardController;
@@ -16,7 +16,11 @@ use App\Http\Controllers\Api\SearchController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
-    Route::post('register', [AuthController::class, 'register'])->middleware('throttle:10,1');
+    Route::prefix('auth')->group(function () {
+        Route::post('register', [AuthController::class, 'register'])->middleware('throttle:register');
+        Route::post('verify-email', [AuthController::class, 'verifyEmail'])->middleware('throttle:verify-email');
+        Route::post('resend-code', [AuthController::class, 'resendCode'])->middleware('throttle:resend-code');
+    });
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login');
 
     Route::middleware('auth:sanctum')->group(function () {

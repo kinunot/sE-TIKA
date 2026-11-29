@@ -1,18 +1,28 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { api, csrf } from '../lib/api'
+import {
+  api,
+  csrf,
+  startRegistration,
+  verifyRegistration,
+  type AuthUser,
+  type AuthUserResponse,
+  type RegistrationInput,
+  type RegistrationResponse,
+} from '../lib/api'
 
-export type User = { id: number; name: string; email: string; role: string; initials: string }
+export type User = AuthUser
 
 type Ctx = {
   user: User | null
   loading: boolean
   login: (email: string, password: string) => Promise<void>
-  register: (v: { name: string; email: string; password: string; password_confirmation: string }) => Promise<void>
+  register: (v: RegistrationInput) => Promise<RegistrationResponse>
+  verifyEmail: (email: string, code: string) => Promise<void>
   logout: () => Promise<void>
 }
 
 const AuthContext = createContext<Ctx | null>(null)
-const unwrap = (d: { data?: User } & Partial<User>) => (d.data ?? d) as User
+const unwrap = (response: AuthUserResponse): User => ('data' in response ? response.data : response)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
@@ -27,14 +37,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login: Ctx['login'] = async (email, password) => {
     await csrf()
-    const r = await api.post('/login', { email, password })
+    const r = await api.post<AuthUserResponse>('/login', { email, password })
     setUser(unwrap(r.data))
   }
 
-  const register: Ctx['register'] = async (v) => {
-    await csrf()
-    const r = await api.post('/register', v)
-    setUser(unwrap(r.data))
+  const register: Ctx['register'] = async (v) => startRegistration(v)
+
+  const verifyEmail: Ctx['verifyEmail'] = async (email, code) => {
+    const response = await verifyRegistration(email, code)
+    setUser(unwrap(response))
   }
 
   const logout = async () => {
@@ -42,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null)
   }
 
-  return <AuthContext.Provider value={{ user, loading, login, register, logout }}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={{ user, loading, login, register, verifyEmail, logout }}>{children}</AuthContext.Provider>
 }
 
 export function useAuth() {
