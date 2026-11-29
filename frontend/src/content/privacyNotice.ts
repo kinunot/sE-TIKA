@@ -2,13 +2,13 @@
 
 export const PRIVACY_NOTICE_VERSION = '2026-11-29'
 export const PRIVACY_LAST_UPDATED = '29 November 2026'
-export const PRIVACY_CONTACT_EMAIL = '[CONTACT_EMAIL]'
+export const PRIVACY_CONTACT_EMAIL = 'etikateam1@gmail.com'
 
 export const PRIVACY_NOTICE = [
   {
     heading: 'About this notice',
     paragraphs: [
-      'E-TIKA Police is a research prototype for ethics and professional-standards training and is not an official PNP system. This notice explains how your personal data is processed under the Data Privacy Act of 2012 (Republic Act No. 10173), its Implementing Rules and Regulations, and issuances of the National Privacy Commission (NPC). Personal information controller: [CONTROLLER_NAME], [CONTROLLER_ADDRESS]. Contact: [CONTACT_NAME], [CONTACT_EMAIL].',
+      'E-TIKA Police is a research prototype for ethics and professional-standards training and is not an official PNP system. This notice explains how your personal data is processed under the Data Privacy Act of 2012 (Republic Act No. 10173), its Implementing Rules and Regulations, and issuances of the National Privacy Commission (NPC). Personal information controller: E-TIKA Team, Philippines. Contact: E-TIKA Team (Privacy Contact), etikateam1@gmail.com.',
     ],
   },
   {
@@ -55,19 +55,19 @@ export const PRIVACY_NOTICE = [
   {
     heading: 'Who can see your data',
     paragraphs: [
-      'Only you can see your attempts, reflections and knowledge results. Administrators can see aggregate counts only, not individual reflections. Service providers that help run the system (email delivery: [EMAIL_PROVIDER]; hosting: [HOSTING_PROVIDER]) process data only to provide their service. We do not share your personal data with other parties unless the law requires it.',
+      'Only you can see your attempts, reflections and knowledge results. Administrators can see aggregate counts only, not individual reflections. Service providers that help run the system (email delivery: Google (Gmail); hosting: Servers managed by the E-TIKA Team") process data only to provide their service. We do not share your personal data with other parties unless the law requires it.',
     ],
   },
   {
     heading: 'Where and how long',
     paragraphs: [
-      'Your data is stored on [HOSTING_LOCATION]. It is kept for [RETENTION_PERIOD], then deleted or anonymised. Minimal account-deletion audit records are retained for [RETENTION_PERIOD]. Unverified registrations and verification codes expire within minutes and are deleted.',
+      'Your data is stored on the Philippines. It is kept for until the end of the research study plus 6 months, unless you delete your account sooner, then deleted or anonymised. Minimal account-deletion audit records are retained for 	15 working days. Unverified registrations and verification codes expire within minutes and are deleted.',
     ],
   },
   {
     heading: 'How we protect it',
     paragraphs: [
-      'Passwords are hashed; verification codes are hashed and expire; sign-in is protected against repeated attempts; access is limited by account role; correct answers are not sent to your browser before you answer; HTTPS is used when deployed; backups are made with limited access [BACKUP_STATEMENT]. No system is perfectly secure.',
+      'Passwords are hashed; verification codes are hashed and expire; sign-in is protected against repeated attempts; access is limited by account role; correct answers are not sent to your browser before you answer; HTTPS is used when deployed; backups are made with limited access and deleted after 30 days. No system is perfectly secure.',
     ],
   },
   {
