@@ -3,7 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id
+ * @property int $user_id
+ * @property string $key
+ * @property Carbon $earned_at
+ */
 class UserAchievement extends Model
 {
     protected $guarded = [];

@@ -1,6 +1,14 @@
 import axios from 'axios'
 
-export type AuthUser = { id: number; name: string; email: string; role: string; initials: string }
+export type AuthUser = {
+  id: number
+  name: string
+  email: string
+  role: string
+  initials: string
+  privacy_consented_at: string | null
+  privacy_notice_version: string | null
+}
 export type AuthUserResponse = AuthUser | { data: AuthUser }
 export type RegistrationResponse = { email: string; expires_in: number; resend_after: number }
 export type RegistrationInput = {
@@ -8,6 +16,7 @@ export type RegistrationInput = {
   email: string
   password: string
   password_confirmation: string
+  privacy_consent: boolean
 }
 
 export const api = axios.create({
@@ -37,6 +46,21 @@ export async function resendRegistrationCode(email: string): Promise<Registratio
   await csrf()
   const response = await api.post<RegistrationResponse>('/auth/resend-code', { email })
   return response.data
+}
+
+export async function downloadMyData(): Promise<void> {
+  const response = await api.get<Blob>('/me/export', { responseType: 'blob' })
+  const disposition = response.headers['content-disposition'] as string | undefined
+  const filename = disposition?.match(/filename="?([^";]+)"?/i)?.[1]
+    ?? `etika-my-data-${new Date().toISOString().slice(0, 10)}.json`
+  const url = URL.createObjectURL(response.data)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 export function errorMessage(e: unknown): string {

@@ -18,6 +18,9 @@ type Ctx = {
   login: (email: string, password: string) => Promise<void>
   register: (v: RegistrationInput) => Promise<RegistrationResponse>
   verifyEmail: (email: string, code: string) => Promise<void>
+  consentToPrivacy: () => Promise<void>
+  updateProfile: (name: string) => Promise<User>
+  deleteAccount: (password: string) => Promise<void>
   logout: () => Promise<void>
 }
 
@@ -48,12 +51,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(unwrap(response))
   }
 
+  const consentToPrivacy: Ctx['consentToPrivacy'] = async () => {
+    const response = await api.post<AuthUserResponse>('/me/privacy-consent')
+    setUser(unwrap(response.data))
+  }
+
+  const updateProfile: Ctx['updateProfile'] = async (name) => {
+    const response = await api.patch<AuthUserResponse>('/me', { name })
+    const updatedUser = unwrap(response.data)
+    setUser(updatedUser)
+    return updatedUser
+  }
+
+  const deleteAccount: Ctx['deleteAccount'] = async (password) => {
+    await api.delete('/me', { data: { password } })
+    setUser(null)
+  }
+
   const logout = async () => {
     await api.post('/logout')
     setUser(null)
   }
 
-  return <AuthContext.Provider value={{ user, loading, login, register, verifyEmail, logout }}>{children}</AuthContext.Provider>
+  return (
+    <AuthContext.Provider value={{
+      user, loading, login, register, verifyEmail, consentToPrivacy, updateProfile, deleteAccount, logout,
+    }}>
+      {children}
+    </AuthContext.Provider>
+  )
 }
 
 export function useAuth() {

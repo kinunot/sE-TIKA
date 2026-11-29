@@ -4,6 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property int $id
+ * @property int $module_id
+ * @property string $slug
+ * @property int $number
+ * @property string $title
+ * @property string $summary
+ * @property string $situation
+ * @property string $level
+ * @property string $recommended_summary
+ * @property int $sort
+ */
 class Scenario extends Model
 {
     protected $guarded = [];

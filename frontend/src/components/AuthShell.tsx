@@ -1,4 +1,5 @@
-﻿import type { ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import Icon from './Icon'
 
 export default function AuthShell({ children }: { children: ReactNode }) {
@@ -14,7 +15,7 @@ export default function AuthShell({ children }: { children: ReactNode }) {
       <main className="auth-main">{children}</main>
       <p className="auth-foot">
         Research prototype &middot; Not an official PNP system. Do not enter names, real incident details,
-        confidential records, or personal data.
+        confidential records, or personal data. <Link to="/privacy">Privacy notice</Link>
       </p>
     </div>
   )

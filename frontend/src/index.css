@@ -92,12 +92,13 @@ button:disabled { background: #7f9a96; border-color: #7f9a96; cursor: default; }
 .uname { white-space: nowrap; }
 .avatar { width: 44px; height: 44px; border-radius: 50%; background: #e9f0ee; color: var(--teal); font-weight: 800;
   display: grid; place-items: center; font-size: 15px; flex-shrink: 0; }
-.avatar.big { width: 52px; height: 52px; }
+.avatar.big { width: 44px; height: 44px; flex: 0 0 44px; font-family: var(--sans); font-size: 16px; font-weight: 700; line-height: 1; text-align: center; }
 .dropdown { position: absolute; right: 0; top: calc(100% + 10px); width: 320px; background: #fff; color: var(--text);
   border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 14px 36px rgba(0,0,0,.18); padding: 10px; z-index: 50; }
-.dd-head { display: flex; gap: 14px; align-items: center; padding: 10px; }
-.dd-head div { display: flex; flex-direction: column; min-width: 0; }
-.dd-head span:not(.avatar) { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
+.dd-head { display: flex; gap: 12px; align-items: center; padding: 10px; }
+.dd-head div { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.dd-head strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--sans); font-size: 14px; font-weight: 700; }
+.dd-head span:not(.avatar) { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dropdown button { width: 100%; justify-content: flex-start; background: none; border: 0; color: var(--text);
   padding: 13px 12px; border-radius: 12px; font-weight: 500; }
 .dropdown button:hover { background: var(--bg); }
@@ -479,6 +480,51 @@ textarea { width: 100%; resize: vertical; }
 .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .about-grid .about-card { margin: 0; }
 .about-try { width: 100%; margin-top: 16px; }
+.about-privacy-link { margin: 14px 0 0; text-align: center; }
+
+/* Privacy notice and account settings */
+.privacy-page { width: min(820px, 100%); padding: 28px; background: #fff; border: 1px solid var(--border); border-radius: 22px; }
+.privacy-page > .eyebrow { display: block; margin-top: 16px; }
+.privacy-page > h1 { margin: 6px 0; }
+.privacy-back-link { display: inline-block; color: var(--teal-3); font-weight: 600; }
+.privacy-section { margin-top: 26px; }
+.privacy-section h2 { margin-bottom: 8px; font-size: 21px; }
+.privacy-section p, .privacy-section li { line-height: 1.65; }
+.privacy-section ul { padding-left: 22px; margin: 0; }
+.privacy-section li + li { margin-top: 8px; }
+.privacy-disclaimer { margin: 30px 0 0; border-top: 1px solid var(--border); padding-top: 16px; color: var(--muted); font-size: 13px; }
+.privacy-consent-check { display: flex; flex-direction: row; align-items: flex-start; gap: 12px; margin-top: 10px; font-weight: 500; line-height: 1.5; }
+.privacy-consent-check input { flex: 0 0 20px; width: 20px; height: 20px; margin: 2px 0 0; padding: 0; accent-color: var(--teal-3); }
+.privacy-consent-check span { min-width: 0; }
+.privacy-modal-backdrop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; overflow-y: auto; background: rgba(10,25,23,.68); }
+.privacy-modal, .delete-account-dialog { width: min(560px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.privacy-modal h2, .delete-account-dialog h2 { margin-bottom: 8px; font-size: 25px; }
+.privacy-modal-actions, .delete-dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.settings-page { width: min(900px, 100%); margin: 0 auto; }
+.settings-page > h1 { margin-bottom: 22px; }
+.settings-card { margin-bottom: 16px; }
+.settings-card h2 { margin-bottom: 8px; }
+.settings-form { display: grid; gap: 14px; max-width: 560px; }
+.settings-form input[readonly] { color: var(--muted); }
+.settings-note { margin: 18px 0 0; }
+.danger-zone { border: 1px solid var(--danger); background: #fffafa; }
+.danger-zone h2 { color: var(--danger); }
+.danger-button { background: var(--danger); border-color: var(--danger); color: #fff; }
+.danger-button:hover:not(:disabled) { background: #8f1c14; border-color: #8f1c14; }
+.danger-button:disabled { background: #b98c88; border-color: #b98c88; }
+.delete-account-dialog form { display: flex; flex-direction: column; gap: 12px; }
+.records-export-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.success-message { color: var(--green); font-size: 14px; font-weight: 600; }
+.foot a { color: var(--teal-3); font-weight: 600; }
+
+@media (max-width: 520px) {
+  .privacy-page { padding: 20px 16px; border-radius: 16px; }
+  .privacy-modal, .delete-account-dialog { padding: 20px 16px; }
+  .privacy-modal-actions, .delete-dialog-actions { flex-direction: column; }
+  .privacy-modal-actions button, .delete-dialog-actions button { width: 100%; }
+  .records-export-actions { width: 100%; }
+  .records-export-actions > * { flex: 1 1 100%; }
+}
 
 /* Responsive overflow and page layouts */
 .card, .panel, .modcard, .linkcard, .milestone-card, .certificate-card { min-width: 0; }

@@ -61,6 +61,8 @@ class AuthController extends Controller
                 'attempts' => 0,
                 'expires_at' => $now->copy()->addMinutes(10),
                 'last_sent_at' => $now,
+                'privacy_consented_at' => $now,
+                'privacy_notice_version' => config('privacy.notice_version'),
                 'created_at' => $now,
             ],
         );
@@ -102,6 +104,12 @@ class AuthController extends Controller
                 return ['error' => 'That verification code has expired. Request a new code.'];
             }
 
+            if (! $pending->privacy_consented_at || ! $pending->privacy_notice_version) {
+                DB::table('email_verifications')->where('id', $pending->id)->delete();
+
+                return ['error' => 'Privacy consent is required. Start registration again and agree to the privacy notice.'];
+            }
+
             if (! Hash::check($data['code'], $pending->code_hash)) {
                 $attempts = (int) $pending->attempts + 1;
                 $updates = ['attempts' => $attempts];
@@ -133,6 +141,8 @@ class AuthController extends Controller
             $user->forceFill([
                 'role' => 'trainee',
                 'email_verified_at' => now(),
+                'privacy_consented_at' => $pending->privacy_consented_at,
+                'privacy_notice_version' => $pending->privacy_notice_version,
             ])->save();
 
             DB::table('email_verifications')->where('id', $pending->id)->delete();

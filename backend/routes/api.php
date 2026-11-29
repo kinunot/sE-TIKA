@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AchievementController;
 use App\Http\Controllers\Api\Admin\SummaryController;
 use App\Http\Controllers\Api\AuthController;
@@ -26,6 +27,11 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
         Route::get('me', [AuthController::class, 'me']);
+        Route::patch('me', [AccountController::class, 'updateProfile'])->middleware('throttle:10,1');
+        Route::post('me/privacy-consent', [AccountController::class, 'recordPrivacyConsent'])
+            ->middleware('throttle:10,1');
+        Route::get('me/export', [AccountController::class, 'export'])->middleware('throttle:3,1');
+        Route::delete('me', [AccountController::class, 'destroy'])->middleware('throttle:3,1');
 
         Route::get('dashboard', DashboardController::class);
 

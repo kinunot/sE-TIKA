@@ -3,7 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id
+ * @property int $user_id
+ * @property int $scenario_id
+ * @property int $scenario_option_id
+ * @property bool $is_best_practice
+ * @property bool $is_first_try
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
 class Attempt extends Model
 {
     protected $guarded = [];
@@ -16,6 +27,11 @@ class Attempt extends Model
     public function scenario()
     {
         return $this->belongsTo(Scenario::class);
+    }
+
+    public function scenarioOption()
+    {
+        return $this->belongsTo(ScenarioOption::class);
     }
 
     public function reflection()

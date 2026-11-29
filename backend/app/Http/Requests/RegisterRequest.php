@@ -18,6 +18,7 @@ class RegisterRequest extends FormRequest
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email:rfc', 'max:255'],
             'password' => ['required', 'string', Password::min(12)->letters()->numbers(), 'confirmed'],
+            'privacy_consent' => ['accepted'],
         ];
     }
 }

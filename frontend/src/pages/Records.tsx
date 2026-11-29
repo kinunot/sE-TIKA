@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { api, errorMessage } from '../lib/api'
+import { api, downloadMyData, errorMessage } from '../lib/api'
 import type { RecordData } from '../lib/types'
 import Icon from '../components/Icon'
 
@@ -14,6 +14,8 @@ export default function Records() {
   const queryClient = useQueryClient()
   const [editing, setEditing] = useState<{ attemptId: number; reflectionId?: number; body: string } | null>(null)
   const [reflectionError, setReflectionError] = useState('')
+  const [exporting, setExporting] = useState(false)
+  const [exportError, setExportError] = useState('')
 
   const records = useQuery({
     queryKey: ['records'],
@@ -45,6 +47,18 @@ export default function Records() {
       }
     },
   })
+
+  const downloadData = async () => {
+    setExportError('')
+    setExporting(true)
+    try {
+      await downloadMyData()
+    } catch (error) {
+      setExportError(errorMessage(error))
+    } finally {
+      setExporting(false)
+    }
+  }
 
   if (records.isLoading) return <p className="muted">Loading training records...</p>
   if (records.isError || !records.data) return <p className="error">Could not load your training records.</p>
@@ -146,8 +160,14 @@ export default function Records() {
       <section className="knowledge-history card">
         <div className="history-heading">
           <h2>Knowledge check history</h2>
-          <a className="btn secondary" href="/api/v1/records/export"><Icon name="download" size={18} /> Export CSV</a>
+          <div className="records-export-actions">
+            <button type="button" className="btn secondary" onClick={() => void downloadData()} disabled={exporting}>
+              <Icon name="download" size={18} /> {exporting ? 'Preparing download...' : 'Download my data'}
+            </button>
+            <a className="btn secondary" href="/api/v1/records/export"><Icon name="download" size={18} /> Export CSV</a>
+          </div>
         </div>
+        {exportError && <p className="error" role="alert">{exportError}</p>}
         {data.knowledge.length === 0 ? (
           <p className="muted">No knowledge checks completed yet.</p>
         ) : (

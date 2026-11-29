@@ -14,6 +14,7 @@ const schema = z.object({
   password: z.string().min(12, 'At least 12 characters')
     .regex(/[A-Za-z]/, 'Include a letter').regex(/[0-9]/, 'Include a number'),
   password_confirmation: z.string(),
+  privacy_consent: z.boolean().refine((accepted) => accepted, 'You must agree to the privacy notice.'),
 }).refine((v) => v.password === v.password_confirmation, {
   path: ['password_confirmation'], message: 'Passwords do not match',
 })
@@ -69,7 +70,13 @@ export default function Register() {
       setEmail(response.email)
       setCode('')
       setCodeError('')
-      reset({ name: values.name, email: response.email, password: '', password_confirmation: '' })
+      reset({
+        name: values.name,
+        email: response.email,
+        password: '',
+        password_confirmation: '',
+        privacy_consent: false,
+      })
       setPasswordResetKey((key) => key + 1)
       startCountdown(response.resend_after)
       setStep('verification')
@@ -120,7 +127,13 @@ export default function Register() {
   }
 
   const returnToDetails = () => {
-    reset({ name: getValues('name'), email, password: '', password_confirmation: '' })
+    reset({
+      name: getValues('name'),
+      email,
+      password: '',
+      password_confirmation: '',
+      privacy_consent: false,
+    })
     setCode('')
     setCodeError('')
     setError('')
@@ -154,6 +167,14 @@ export default function Register() {
             resetKey={passwordResetKey}
             {...register('password_confirmation')}
           />
+          <label className="privacy-consent-check">
+            <input type="checkbox" {...register('privacy_consent')} />
+            <span>
+              I have read the privacy notice and I freely and knowingly agree to the processing of my personal data as described.
+              {' '}<Link to="/privacy" target="_blank" rel="noreferrer">Read the privacy notice</Link>.
+            </span>
+          </label>
+          {errors.privacy_consent && <span className="error">{errors.privacy_consent.message}</span>}
           <div><button disabled={isSubmitting}>{isSubmitting ? 'Sending code...' : 'Continue'}</button></div>
           <p className="muted">Already registered? <Link to="/login">Sign in</Link></p>
         </form>

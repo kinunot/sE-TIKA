@@ -18,6 +18,7 @@ const PATHS: Record<string, ReactNode> = {
   medal: <><circle cx="12" cy="15" r="5" /><path d="m8 3-2 7 6 3 6-3-2-7M9 3h6M12 13v4" /></>,
   diamond: <path d="m12 3 9 9-9 9-9-9z" />,
   download: <><path d="M12 3v12M7 10l5 5 5-5" /><path d="M4 21h16" /></>,
+  settings: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a7.8 7.8 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a7.8 7.8 0 0 1-1.4-.8l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.7l-1.4-1.1 1.4-2.4 1.7.7a7.8 7.8 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a7.8 7.8 0 0 1 1.4.8l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.6Z" /></>,
   doubleLeft: <><path d="m13 17-5-5 5-5" /><path d="m18 17-5-5 5-5" /></>,
   doubleRight: <><path d="m11 17 5-5-5-5" /><path d="m6 17 5-5-5-5" /></>,
   panel: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M8 4v16" /></>,

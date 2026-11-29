@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext'
 import { useSidebar } from '../hooks/useSidebar'
 import Icon, { type IconName } from './Icon'
 import SearchBox from './SearchBox'
+import PrivacyConsentModal from './PrivacyConsentModal'
 
 const GROUPS: { label?: string; items: { to: string; label: string; icon: IconName; end?: boolean }[] }[] = [
   { items: [{ to: '/', label: 'Dashboard', icon: 'dashboard', end: true }] },
@@ -25,6 +26,7 @@ const CRUMBS: [string, string, string][] = [
   ['/achievements', 'Progress', 'Achievements'],
   ['/certificates', 'Progress', 'Certificate'],
   ['/about', 'About', 'About and safeguards'],
+  ['/settings', 'Account', 'Settings'],
   ['/feedback', 'Feedback', 'Send feedback'],
 ]
 
@@ -171,6 +173,7 @@ export default function Layout() {
               </div>
               <button role="menuitem" onClick={() => go('/achievements')}><Icon name="star" size={18} /> My Achievements</button>
               <button role="menuitem" onClick={() => go('/records')}><Icon name="doc" size={18} /> My Training Records</button>
+              <button role="menuitem" onClick={() => go('/settings')}><Icon name="settings" size={18} /> Settings</button>
               <hr />
               <button role="menuitem" onClick={signOut}><Icon name="x" size={18} /> Sign out</button>
             </div>
@@ -239,9 +242,14 @@ export default function Layout() {
 
         <main className={`main ${sidebar.isMobile && sidebar.mobileOpen ? 'main-locked' : ''}`} ref={mainRef}>
           <div className="content"><Outlet /></div>
-          <footer className="foot">Research prototype &middot; Not an official PNP system</footer>
+          <footer className="foot">
+            <Link to="/privacy">Privacy notice</Link>
+            <span aria-hidden="true"> · </span>
+            Research prototype &middot; Not an official PNP system
+          </footer>
         </main>
       </div>
+      <PrivacyConsentModal />
     </div>
   )
 }

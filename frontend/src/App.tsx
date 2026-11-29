@@ -12,12 +12,15 @@ import Achievements from './pages/Achievements'
 import Certificate from './pages/Certificate'
 import About from './pages/About'
 import Feedback from './pages/Feedback'
+import Privacy from './pages/Privacy'
+import Settings from './pages/Settings'
 
 export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/privacy" element={<Privacy />} />
       <Route element={<RequireAuth />}>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
@@ -28,6 +31,7 @@ export default function App() {
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/certificates/:module" element={<Certificate />} />
           <Route path="/about" element={<About />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="/feedback" element={<Feedback />} />
         </Route>
       </Route>

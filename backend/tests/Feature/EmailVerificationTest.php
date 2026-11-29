@@ -31,6 +31,20 @@ class EmailVerificationTest extends TestCase
         parent::tearDown();
     }
 
+    public function test_registration_requires_privacy_consent(): void
+    {
+        Mail::fake();
+        $data = $this->registrationData('consent-required@example.test');
+        unset($data['privacy_consent']);
+
+        $this->postJson('/api/v1/auth/register', $data)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('privacy_consent');
+
+        $this->assertDatabaseMissing('users', ['email' => 'consent-required@example.test']);
+        $this->assertDatabaseMissing('email_verifications', ['email' => 'consent-required@example.test']);
+    }
+
     public function test_registration_stores_only_hashes_until_code_verification(): void
     {
         Mail::fake();
@@ -58,10 +72,31 @@ class EmailVerificationTest extends TestCase
         });
 
         $this->assertNotNull($code);
-        $this->assertSame(6, strlen($code));
+        $this->assertSame(6, \strlen($code));
         $this->assertNotSame($code, $pending->code_hash);
         $this->assertTrue(Hash::check($code, $pending->code_hash));
         $response->assertDontSee($code);
+    }
+
+    public function test_registration_mail_failure_returns_503_and_removes_pending_data(): void
+    {
+        $email = 'mail-failure@example.test';
+        Mail::shouldReceive('to')->once()->with($email)->andReturn(new class
+        {
+            public function send(object $mailable): void
+            {
+                throw new \RuntimeException('mail provider unavailable for '.$mailable::class);
+            }
+        });
+
+        $this->postJson('/api/v1/auth/register', $this->registrationData($email))
+            ->assertStatus(503)
+            ->assertExactJson([
+                'message' => 'We could not send the email right now. Please try again shortly.',
+            ]);
+
+        $this->assertDatabaseMissing('email_verifications', ['email' => $email]);
+        $this->assertDatabaseMissing('users', ['email' => $email]);
     }
 
     public function test_verifying_a_code_creates_and_logs_in_a_verified_trainee(): void
@@ -77,6 +112,8 @@ class EmailVerificationTest extends TestCase
         $user = User::query()->where('email', $email)->firstOrFail();
         $this->assertAuthenticatedAs($user, 'web');
         $this->assertNotNull($user->email_verified_at);
+        $this->assertNotNull($user->privacy_consented_at);
+        $this->assertSame(config('privacy.notice_version'), $user->privacy_notice_version);
         $this->assertTrue(Hash::check('Safe-Password-12345', $user->password));
         $this->assertDatabaseMissing('email_verifications', ['email' => $email]);
     }
@@ -171,7 +208,7 @@ class EmailVerificationTest extends TestCase
     }
 
     /**
-     * @return array{name: string, email: string, password: string, password_confirmation: string}
+     * @return array{name: string, email: string, password: string, password_confirmation: string, privacy_consent: bool}
      */
     private function registrationData(string $email): array
     {
@@ -180,6 +217,7 @@ class EmailVerificationTest extends TestCase
             'email' => $email,
             'password' => 'Safe-Password-12345',
             'password_confirmation' => 'Safe-Password-12345',
+            'privacy_consent' => true,
         ];
     }
 }
