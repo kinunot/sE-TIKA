@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import PrivacyNoticeLink from '../components/PrivacyNoticeLink'
 
 export default function About() {
   return (
@@ -52,7 +53,7 @@ export default function About() {
       </section>
 
       <Link className="about-try btn" to="/training">Try training <span aria-hidden="true"> →</span></Link>
-      <p className="about-privacy-link"><Link to="/privacy">Read the privacy notice</Link></p>
+      <p className="about-privacy-link"><PrivacyNoticeLink>Read the privacy notice</PrivacyNoticeLink></p>
     </div>
   )
 }

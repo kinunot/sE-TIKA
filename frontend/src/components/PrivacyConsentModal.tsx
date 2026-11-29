@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { errorMessage } from '../lib/api'
 import { PRIVACY_NOTICE_VERSION } from '../content/privacyNotice'
+import PrivacyNoticeLink from './PrivacyNoticeLink'
+import { usePrivacyModal } from '../context/PrivacyModalContext'
 
 export default function PrivacyConsentModal() {
   const { user, consentToPrivacy, logout } = useAuth()
+  const { isOpen: privacyNoticeIsOpen } = usePrivacyModal()
   const navigate = useNavigate()
   const dialogRef = useRef<HTMLDivElement>(null)
   const checkboxRef = useRef<HTMLInputElement>(null)
@@ -17,8 +20,11 @@ export default function PrivacyConsentModal() {
   ))
 
   useEffect(() => {
-    if (!isOpen) return
-    checkboxRef.current?.focus()
+    if (isOpen) checkboxRef.current?.focus()
+  }, [isOpen])
+
+  useEffect(() => {
+    if (!isOpen || privacyNoticeIsOpen) return
 
     const trapFocus = (event: KeyboardEvent) => {
       if (event.key !== 'Tab' || !dialogRef.current) return
@@ -44,7 +50,7 @@ export default function PrivacyConsentModal() {
 
     document.addEventListener('keydown', trapFocus)
     return () => document.removeEventListener('keydown', trapFocus)
-  }, [isOpen])
+  }, [isOpen, privacyNoticeIsOpen])
 
   if (!isOpen) return null
 
@@ -85,7 +91,7 @@ export default function PrivacyConsentModal() {
         <p id="privacy-consent-description">
           Review the notice before continuing to use your account.
         </p>
-        <Link to="/privacy" target="_blank" rel="noreferrer">Read the privacy notice</Link>
+        <PrivacyNoticeLink>Read the privacy notice</PrivacyNoticeLink>
         <label className="privacy-consent-check">
           <input
             ref={checkboxRef}

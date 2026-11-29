@@ -489,7 +489,7 @@ textarea { width: 100%; resize: vertical; }
 .privacy-back-link { display: inline-block; color: var(--teal-3); font-weight: 600; }
 .privacy-section { margin-top: 26px; }
 .privacy-section h2 { margin-bottom: 8px; font-size: 21px; }
-.privacy-section p, .privacy-section li { line-height: 1.65; }
+.privacy-section p, .privacy-section li { line-height: 1.65; overflow-wrap: anywhere; }
 .privacy-section ul { padding-left: 22px; margin: 0; }
 .privacy-section li + li { margin-top: 8px; }
 .privacy-disclaimer { margin: 30px 0 0; border-top: 1px solid var(--border); padding-top: 16px; color: var(--muted); font-size: 13px; }
@@ -497,33 +497,106 @@ textarea { width: 100%; resize: vertical; }
 .privacy-consent-check input { flex: 0 0 20px; width: 20px; height: 20px; margin: 2px 0 0; padding: 0; accent-color: var(--teal-3); }
 .privacy-consent-check span { min-width: 0; }
 .privacy-modal-backdrop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; overflow-y: auto; background: rgba(10,25,23,.68); }
-.privacy-modal, .delete-account-dialog { width: min(560px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; }
-.privacy-modal h2, .delete-account-dialog h2 { margin-bottom: 8px; font-size: 25px; }
-.privacy-modal-actions, .delete-dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.settings-page { width: min(900px, 100%); margin: 0 auto; }
-.settings-page > h1 { margin-bottom: 22px; }
-.settings-card { margin-bottom: 16px; }
-.settings-card h2 { margin-bottom: 8px; }
-.settings-form { display: grid; gap: 14px; max-width: 560px; }
-.settings-form input[readonly] { color: var(--muted); }
-.settings-note { margin: 18px 0 0; }
-.danger-zone { border: 1px solid var(--danger); background: #fffafa; }
-.danger-zone h2 { color: var(--danger); }
+.delete-account-dialog { width: min(560px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; border-radius: 16px; }
+.delete-account-dialog h2 { margin-bottom: 8px; font-size: 25px; }
+.delete-account-dialog:focus { outline: none; }
+.delete-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.settings-page { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
+.settings-page > .eyebrow { display: block; margin-bottom: 4px; }
+.settings-page > h1 { margin-bottom: 0; }
+.settings-lede { margin: 8px 0 24px; }
+.settings-cards { display: grid; gap: 20px; }
+.settings-card { margin: 0; padding: 24px; border-radius: 16px; }
+.settings-card-heading { margin-bottom: 20px; }
+.settings-card-heading h2 { margin-bottom: 6px; }
+.settings-card-heading p { margin: 0; color: var(--muted); font-size: 15px; }
+.settings-form { display: grid; gap: 16px; }
+.settings-field { display: grid; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; }
+.settings-field input { width: 100%; height: 44px; min-height: 44px; padding: 10px 14px; border-radius: 12px; font-size: 16px; font-weight: 400; }
+.settings-email-label { display: inline-flex; align-items: center; gap: 7px; }
+.settings-email-label svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.settings-email-field input[readonly] { color: #68716f; background: #f0efeb; border-color: #dedbd4; cursor: default; }
+.settings-helper { margin: 0; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.5; }
+.settings-form-actions { display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+.settings-form-actions button, .settings-action-button, .settings-danger-actions button { min-height: 44px; padding: 10px 20px; }
+.settings-saved { color: var(--green); font-size: 13px; font-weight: 600; }
+.settings-data-rows { border-top: 1px solid var(--border); }
+.settings-data-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.settings-row-label { font-size: 14px; font-weight: 600; }
+.settings-row-value { margin: 0; color: var(--text); font-size: 14px; text-align: right; overflow-wrap: anywhere; }
+.settings-row-copy { min-width: 0; display: grid; gap: 5px; }
+.settings-row-action { display: grid; justify-items: end; gap: 6px; }
+.settings-row-action .error { text-align: right; }
+.settings-notice-link { color: var(--teal-3); font-size: 14px; font-weight: 600; text-align: right; }
+.settings-notice-link:hover { color: var(--teal); }
+.settings-note { margin: 16px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+.danger-zone { border: 1px solid #e7c3bf; background: #fdf6f5; }
+.danger-zone .settings-card-heading { margin-bottom: 18px; }
+.danger-zone h2 { color: #8f1d14; }
+.danger-zone .settings-card-heading p { color: var(--text); font-size: 15px; }
+.settings-danger-actions { display: flex; justify-content: flex-end; }
 .danger-button { background: var(--danger); border-color: var(--danger); color: #fff; }
 .danger-button:hover:not(:disabled) { background: #8f1c14; border-color: #8f1c14; }
 .danger-button:disabled { background: #b98c88; border-color: #b98c88; }
-.delete-account-dialog form { display: flex; flex-direction: column; gap: 12px; }
+.delete-account-dialog form { display: flex; flex-direction: column; gap: 16px; }
+.delete-account-dialog p { color: var(--text); font-size: 15px; }
+.delete-account-dialog .settings-field { margin: 0; }
+.settings-delete-password .password-field { gap: 8px; }
+.settings-delete-password .password-field > label { margin-top: 0; font-size: 14px; font-weight: 600; }
+.settings-delete-password .password-input-wrap input { height: 44px; min-height: 44px; padding: 10px 44px 10px 14px; border-radius: 12px; font-size: 16px; }
 .records-export-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .success-message { color: var(--green); font-size: 14px; font-weight: 600; }
 .foot a { color: var(--teal-3); font-weight: 600; }
 
+.privacy-notice-backdrop { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; background: rgba(14,47,44,.55); animation: privacy-backdrop-in 150ms ease-out both; }
+.privacy-notice-dialog { display: flex; flex-direction: column; width: calc(100% - 32px); max-width: 780px; max-height: 85dvh; overflow: hidden; border: 1px solid rgba(14,47,44,.16); border-radius: 16px; background: #fff; box-shadow: 0 24px 70px rgba(0,0,0,.26); animation: privacy-dialog-in 150ms ease-out both; }
+.privacy-notice-header { position: sticky; top: 0; z-index: 1; display: flex; flex: 0 0 auto; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 24px 16px; border-bottom: 1px solid var(--border); background: #fff; }
+.privacy-notice-header > div { min-width: 0; }
+.privacy-notice-header h2 { margin: 0 0 3px; font-size: 26px; }
+.privacy-notice-header p { margin: 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.privacy-notice-x { display: inline-flex; flex: 0 0 40px; width: 40px; height: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--text); box-shadow: none; }
+.privacy-notice-x:hover:not(:disabled) { background: #f2eee8; }
+.privacy-notice-x:focus-visible { outline: 2px solid var(--teal-3); outline-offset: 2px; }
+.privacy-notice-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 24px 22px; scrollbar-width: thin; scrollbar-color: #aab9b5 transparent; }
+.privacy-notice-body.has-scroll { box-shadow: inset 0 9px 10px -11px rgba(0,0,0,.5); }
+.privacy-notice-body .privacy-section:first-child { margin-top: 18px; }
+.privacy-notice-footer { position: sticky; bottom: 0; z-index: 1; display: flex; flex: 0 0 auto; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; border-top: 1px solid var(--border); background: #fff; }
+.privacy-notice-footer p { min-width: 0; margin: 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.privacy-notice-footer button { min-height: 40px; padding: 9px 20px; }
+@keyframes privacy-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes privacy-dialog-in { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes privacy-mobile-in { from { opacity: 0; } to { opacity: 1; } }
+
 @media (max-width: 520px) {
   .privacy-page { padding: 20px 16px; border-radius: 16px; }
-  .privacy-modal, .delete-account-dialog { padding: 20px 16px; }
-  .privacy-modal-actions, .delete-dialog-actions { flex-direction: column; }
-  .privacy-modal-actions button, .delete-dialog-actions button { width: 100%; }
+  .delete-account-dialog { padding: 20px 16px; }
+  .delete-dialog-actions { flex-direction: column; }
+  .delete-dialog-actions button { width: 100%; }
   .records-export-actions { width: 100%; }
   .records-export-actions > * { flex: 1 1 100%; }
+}
+
+@media (max-width: 639px) {
+  .settings-data-row { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 8px; }
+  .settings-row-value { text-align: left; }
+  .settings-row-action { justify-items: stretch; }
+  .settings-row-action .error { text-align: left; }
+  .delete-dialog-actions { flex-direction: column; }
+  .delete-dialog-actions button { width: 100%; }
+  .settings-form-actions { flex-direction: column-reverse; align-items: stretch; }
+  .settings-form-actions button, .settings-action-button, .settings-danger-actions button { width: 100%; }
+  .settings-saved { min-height: 16px; }
+  .settings-danger-actions { display: block; }
+  .privacy-notice-backdrop { padding: 0; }
+  .privacy-notice-dialog { width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; animation: privacy-mobile-in 150ms ease-out both; }
+  .privacy-notice-header { padding: 16px; }
+  .privacy-notice-body { padding: 0 16px 20px; }
+  .privacy-notice-footer { padding: 12px 16px; }
+  .privacy-notice-footer button { flex: 0 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-notice-backdrop, .privacy-notice-dialog { animation: none; }
 }
 
 /* Responsive overflow and page layouts */

@@ -7,6 +7,7 @@ import { useAuth } from '../auth/AuthContext'
 import { errorMessage, resendRegistrationCode } from '../lib/api'
 import AuthShell from '../components/AuthShell'
 import PasswordField from '../components/PasswordField'
+import PrivacyNoticeLink from '../components/PrivacyNoticeLink'
 
 const schema = z.object({
   name: z.string().min(1, 'Name is required').max(100),
@@ -171,7 +172,7 @@ export default function Register() {
             <input type="checkbox" {...register('privacy_consent')} />
             <span>
               I have read the privacy notice and I freely and knowingly agree to the processing of my personal data as described.
-              {' '}<Link to="/privacy" target="_blank" rel="noreferrer">Read the privacy notice</Link>.
+              {' '}<PrivacyNoticeLink>Read the privacy notice</PrivacyNoticeLink>.
             </span>
           </label>
           {errors.privacy_consent && <span className="error">{errors.privacy_consent.message}</span>}

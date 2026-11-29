@@ -5,6 +5,7 @@ import { useSidebar } from '../hooks/useSidebar'
 import Icon, { type IconName } from './Icon'
 import SearchBox from './SearchBox'
 import PrivacyConsentModal from './PrivacyConsentModal'
+import PrivacyNoticeLink from './PrivacyNoticeLink'
 
 const GROUPS: { label?: string; items: { to: string; label: string; icon: IconName; end?: boolean }[] }[] = [
   { items: [{ to: '/', label: 'Dashboard', icon: 'dashboard', end: true }] },
@@ -243,7 +244,7 @@ export default function Layout() {
         <main className={`main ${sidebar.isMobile && sidebar.mobileOpen ? 'main-locked' : ''}`} ref={mainRef}>
           <div className="content"><Outlet /></div>
           <footer className="foot">
-            <Link to="/privacy">Privacy notice</Link>
+            <PrivacyNoticeLink>Privacy notice</PrivacyNoticeLink>
             <span aria-hidden="true"> · </span>
             Research prototype &middot; Not an official PNP system
           </footer>
