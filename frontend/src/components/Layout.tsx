@@ -172,11 +172,11 @@ export default function Layout() {
                 <span className="avatar big">{user?.initials}</span>
                 <div><strong>{user?.name}</strong><span>{user?.email}</span></div>
               </div>
-              <button role="menuitem" onClick={() => go('/achievements')}><Icon name="star" size={18} /> My Achievements</button>
-              <button role="menuitem" onClick={() => go('/records')}><Icon name="doc" size={18} /> My Training Records</button>
-              <button role="menuitem" onClick={() => go('/settings')}><Icon name="settings" size={18} /> Settings</button>
+              <button role="menuitem" onClick={() => go('/achievements')}><Icon name="star" size={20} /> My Achievements</button>
+              <button role="menuitem" onClick={() => go('/records')}><Icon name="doc" size={20} /> My Training Records</button>
+              <button role="menuitem" onClick={() => go('/settings')}><Icon name="settings" size={20} /> Settings</button>
               <hr />
-              <button role="menuitem" onClick={signOut}><Icon name="x" size={18} /> Sign out</button>
+              <button role="menuitem" onClick={signOut}><Icon name="x" size={20} /> Sign out</button>
             </div>
           )}
         </div>
