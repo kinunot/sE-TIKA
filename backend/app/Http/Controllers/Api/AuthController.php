@@ -157,10 +157,12 @@ class AuthController extends Controller
 
         $user = $result['user'];
         Auth::login($user);
-        $request->session()->regenerate();
+        if ($request->hasSession()) {
+            $request->session()->regenerate();
+        }
         AuditLog::record('register', $user->id, $request);
 
-        return new UserResource($user);
+        return (new UserResource($user))->response()->setStatusCode(200);
     }
 
     public function resendCode(ResendCodeRequest $request)
@@ -258,8 +260,10 @@ class AuthController extends Controller
         AuditLog::record('logout', $request->user()?->id, $request);
 
         Auth::guard('web')->logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        if ($request->hasSession()) {
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
 
         return response()->noContent();
     }

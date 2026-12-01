@@ -1,722 +1,722 @@
 [
-  {
-    "slug": "pro-01",
-    "number": 1,
-    "title": "The group-chat joke",
-    "level": "foundation",
-    "summary": "A unit chat includes a joke about a person who came to the station for help. The person is identifiable from the details even though no name is used.",
-    "situation": "A unit chat includes a joke about a person who came to the station for help. The person is identifiable from the details even though no name is used.",
-    "recommended_summary": "Do not join in; ask that the message be removed and raise the conduct through the appropriate channel.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "A private chat can still undermine trust and reveal sensitive details. Professional conduct applies online as well as in public."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "A private chat can still undermine trust and reveal sensitive details. Professional conduct applies online as well as in public."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "A private chat can still undermine trust and reveal sensitive details. Professional conduct applies online as well as in public."
-      },
-      {
-        "label": "Do not join in; ask that the message be removed and raise the conduct through the appropriate channel.",
-        "best": true,
-        "outcome": "A private chat can still undermine trust and reveal sensitive details.",
-        "principle": "A private chat can still undermine trust and reveal sensitive details. Professional conduct applies online as well as in public."
-      }
-    ]
-  },
-  {
-    "slug": "pro-02",
-    "number": 2,
-    "title": "The uniform at the fiesta",
-    "level": "foundation",
-    "summary": "Off duty in uniform after a community event, you are asked to pose for a photo holding a drink supplied by an organiser.",
-    "situation": "Off duty in uniform after a community event, you are asked to pose for a photo holding a drink supplied by an organiser.",
-    "recommended_summary": "Decline the photo or change out of uniform before socialising.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "Images can be shared without context and linked to your role. Keep public-facing conduct consistent with professional expectations."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "Images can be shared without context and linked to your role. Keep public-facing conduct consistent with professional expectations."
-      },
-      {
-        "label": "Decline the photo or change out of uniform before socialising.",
-        "best": true,
-        "outcome": "Images can be shared without context and linked to your role.",
-        "principle": "Images can be shared without context and linked to your role. Keep public-facing conduct consistent with professional expectations."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "Images can be shared without context and linked to your role. Keep public-facing conduct consistent with professional expectations."
-      }
-    ]
-  },
-  {
-    "slug": "pro-03",
-    "number": 3,
-    "title": "The late handover",
-    "level": "foundation",
-    "summary": "You arrive late to handover after a personal appointment, and the incoming team has already begun deployment without a briefing.",
-    "situation": "You arrive late to handover after a personal appointment, and the incoming team has already begun deployment without a briefing.",
-    "recommended_summary": "Notify the supervisor, give the missing handover promptly, and record any operational gaps.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "A late arrival can affect team safety and continuity. Owning it quickly allows colleagues to adjust and identify what was missed."
-      },
-      {
-        "label": "Notify the supervisor, give the missing handover promptly, and record any operational gaps.",
-        "best": true,
-        "outcome": "A late arrival can affect team safety and continuity.",
-        "principle": "A late arrival can affect team safety and continuity. Owning it quickly allows colleagues to adjust and identify what was missed."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "A late arrival can affect team safety and continuity. Owning it quickly allows colleagues to adjust and identify what was missed."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "A late arrival can affect team safety and continuity. Owning it quickly allows colleagues to adjust and identify what was missed."
-      }
-    ]
-  },
-  {
-    "slug": "pro-04",
-    "number": 4,
-    "title": "The heated counter exchange",
-    "level": "foundation",
-    "summary": "A visitor complains loudly about a long wait and calls you incompetent in front of others.",
-    "situation": "A visitor complains loudly about a long wait and calls you incompetent in front of others.",
-    "recommended_summary": "Keep a calm tone, explain the next step, and seek support if the interaction becomes unsafe.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Keep a calm tone, explain the next step, and seek support if the interaction becomes unsafe.",
-        "best": true,
-        "outcome": "Professionalism is most visible under pressure.",
-        "principle": "Professionalism is most visible under pressure. A measured response protects the public and the team while maintaining boundaries."
-      },
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "Professionalism is most visible under pressure. A measured response protects the public and the team while maintaining boundaries."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "Professionalism is most visible under pressure. A measured response protects the public and the team while maintaining boundaries."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "Professionalism is most visible under pressure. A measured response protects the public and the team while maintaining boundaries."
-      }
-    ]
-  },
-  {
-    "slug": "pro-05",
-    "number": 5,
-    "title": "The uniform at the market",
-    "level": "foundation",
-    "summary": "During a work break in uniform, a vendor offers you a discount and says it is because officers keep the market safe.",
-    "situation": "During a work break in uniform, a vendor offers you a discount and says it is because officers keep the market safe.",
-    "recommended_summary": "Pay the ordinary price and avoid using your position for a personal benefit.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "A discount tied to official status may appear to be a reward for influence. Ordinary treatment protects public confidence."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "A discount tied to official status may appear to be a reward for influence. Ordinary treatment protects public confidence."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "A discount tied to official status may appear to be a reward for influence. Ordinary treatment protects public confidence."
-      },
-      {
-        "label": "Pay the ordinary price and avoid using your position for a personal benefit.",
-        "best": true,
-        "outcome": "A discount tied to official status may appear to be a reward for influence.",
-        "principle": "A discount tied to official status may appear to be a reward for influence. Ordinary treatment protects public confidence."
-      }
-    ]
-  },
-  {
-    "slug": "pro-06",
-    "number": 6,
-    "title": "The unverified post",
-    "level": "foundation",
-    "summary": "A social media post claims a person arrested in the town is responsible for a recent series of thefts. Someone asks you to confirm it.",
-    "situation": "A social media post claims a person arrested in the town is responsible for a recent series of thefts. Someone asks you to confirm it.",
-    "recommended_summary": "Do not confirm or comment on unverified case details; refer inquiries to the authorised spokesperson.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "Speculation online can harm people and compromise work. Only authorised, verified communication should represent the service."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "Speculation online can harm people and compromise work. Only authorised, verified communication should represent the service."
-      },
-      {
-        "label": "Do not confirm or comment on unverified case details; refer inquiries to the authorised spokesperson.",
-        "best": true,
-        "outcome": "Speculation online can harm people and compromise work.",
-        "principle": "Speculation online can harm people and compromise work. Only authorised, verified communication should represent the service."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "Speculation online can harm people and compromise work. Only authorised, verified communication should represent the service."
-      }
-    ]
-  },
-  {
-    "slug": "pro-07",
-    "number": 7,
-    "title": "The missed uniform inspection",
-    "level": "foundation",
-    "summary": "You notice your uniform is incomplete shortly before an assigned public event, but there is no time to return home.",
-    "situation": "You notice your uniform is incomplete shortly before an assigned public event, but there is no time to return home.",
-    "recommended_summary": "Tell the supervisor before the event and follow their direction on readiness.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "Quietly proceeding can create confusion and appear careless. Early communication lets the unit make a consistent decision."
-      },
-      {
-        "label": "Tell the supervisor before the event and follow their direction on readiness.",
-        "best": true,
-        "outcome": "Quietly proceeding can create confusion and appear careless.",
-        "principle": "Quietly proceeding can create confusion and appear careless. Early communication lets the unit make a consistent decision."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "Quietly proceeding can create confusion and appear careless. Early communication lets the unit make a consistent decision."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "Quietly proceeding can create confusion and appear careless. Early communication lets the unit make a consistent decision."
-      }
-    ]
-  },
-  {
-    "slug": "pro-08",
-    "number": 8,
-    "title": "The borrowed logbook",
-    "level": "foundation",
-    "summary": "A colleague asks to take the duty log home to finish an entry because the station is busy.",
-    "situation": "A colleague asks to take the duty log home to finish an entry because the station is busy.",
-    "recommended_summary": "Keep the logbook in its authorised location and arrange a proper entry before the record leaves custody.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Keep the logbook in its authorised location and arrange a proper entry before the record leaves custody.",
-        "best": true,
-        "outcome": "Official records require controlled access and a reliable trail.",
-        "principle": "Official records require controlled access and a reliable trail. Convenience should not expose them to loss or unreviewed changes."
-      },
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "Official records require controlled access and a reliable trail. Convenience should not expose them to loss or unreviewed changes."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "Official records require controlled access and a reliable trail. Convenience should not expose them to loss or unreviewed changes."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "Official records require controlled access and a reliable trail. Convenience should not expose them to loss or unreviewed changes."
-      }
-    ]
-  },
-  {
-    "slug": "pro-09",
-    "number": 9,
-    "title": "The heated radio exchange",
-    "level": "intermediate",
-    "summary": "A colleague makes a sarcastic comment over the radio after you ask for a status update during a busy response.",
-    "situation": "A colleague makes a sarcastic comment over the radio after you ask for a status update during a busy response.",
-    "recommended_summary": "Keep radio traffic concise and operational, then address the conduct privately through the proper process.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "Radio channels serve coordination and may be recorded. A professional reply keeps attention on the task and allows the concern to be handled appropriately."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "Radio channels serve coordination and may be recorded. A professional reply keeps attention on the task and allows the concern to be handled appropriately."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "Radio channels serve coordination and may be recorded. A professional reply keeps attention on the task and allows the concern to be handled appropriately."
-      },
-      {
-        "label": "Keep radio traffic concise and operational, then address the conduct privately through the proper process.",
-        "best": true,
-        "outcome": "Radio channels serve coordination and may be recorded.",
-        "principle": "Radio channels serve coordination and may be recorded. A professional reply keeps attention on the task and allows the concern to be handled appropriately."
-      }
-    ]
-  },
-  {
-    "slug": "pro-10",
-    "number": 10,
-    "title": "The private account and public role",
-    "level": "intermediate",
-    "summary": "Your personal account uses a photo in uniform. You want to repost a heated political claim about a local dispute.",
-    "situation": "Your personal account uses a photo in uniform. You want to repost a heated political claim about a local dispute.",
-    "recommended_summary": "Consider the connection to your role and avoid presenting personal political commentary as an official view.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "Private accounts can be associated with public service. Restraint helps prevent personal commentary from being mistaken for an institutional position."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "Private accounts can be associated with public service. Restraint helps prevent personal commentary from being mistaken for an institutional position."
-      },
-      {
-        "label": "Consider the connection to your role and avoid presenting personal political commentary as an official view.",
-        "best": true,
-        "outcome": "Private accounts can be associated with public service.",
-        "principle": "Private accounts can be associated with public service. Restraint helps prevent personal commentary from being mistaken for an institutional position."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "Private accounts can be associated with public service. Restraint helps prevent personal commentary from being mistaken for an institutional position."
-      }
-    ]
-  },
-  {
-    "slug": "pro-11",
-    "number": 11,
-    "title": "The colleague’s unfinished task",
-    "level": "intermediate",
-    "summary": "A colleague leaves an incomplete property entry at shift change and asks you to sign that the handover is complete.",
-    "situation": "A colleague leaves an incomplete property entry at shift change and asks you to sign that the handover is complete.",
-    "recommended_summary": "Identify the missing information, complete only what you can verify, and flag the remainder at handover.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "A handover signature should reflect what has actually been checked. Clear boundaries prevent another person’s unfinished work becoming your false assurance."
-      },
-      {
-        "label": "Identify the missing information, complete only what you can verify, and flag the remainder at handover.",
-        "best": true,
-        "outcome": "A handover signature should reflect what has actually been checked.",
-        "principle": "A handover signature should reflect what has actually been checked. Clear boundaries prevent another person’s unfinished work becoming your false assurance."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "A handover signature should reflect what has actually been checked. Clear boundaries prevent another person’s unfinished work becoming your false assurance."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "A handover signature should reflect what has actually been checked. Clear boundaries prevent another person’s unfinished work becoming your false assurance."
-      }
-    ]
-  },
-  {
-    "slug": "pro-12",
-    "number": 12,
-    "title": "The workplace argument",
-    "level": "intermediate",
-    "summary": "Two team members begin arguing about a deployment in the shared station area where visitors can hear them.",
-    "situation": "Two team members begin arguing about a deployment in the shared station area where visitors can hear them.",
-    "recommended_summary": "Move the discussion away from visitors, focus on operational facts, and involve a supervisor if it remains unresolved.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Move the discussion away from visitors, focus on operational facts, and involve a supervisor if it remains unresolved.",
-        "best": true,
-        "outcome": "Disagreement is sometimes necessary, but it should not become a public spectacle or distract from service.",
-        "principle": "Disagreement is sometimes necessary, but it should not become a public spectacle or distract from service. A factual, respectful process helps resolve it."
-      },
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "Disagreement is sometimes necessary, but it should not become a public spectacle or distract from service. A factual, respectful process helps resolve it."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "Disagreement is sometimes necessary, but it should not become a public spectacle or distract from service. A factual, respectful process helps resolve it."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "Disagreement is sometimes necessary, but it should not become a public spectacle or distract from service. A factual, respectful process helps resolve it."
-      }
-    ]
-  },
-  {
-    "slug": "pro-13",
-    "number": 13,
-    "title": "The press question at the gate",
-    "level": "intermediate",
-    "summary": "A reporter asks you for a quick comment about an ongoing inquiry while you are leaving the station.",
-    "situation": "A reporter asks you for a quick comment about an ongoing inquiry while you are leaving the station.",
-    "recommended_summary": "Refer the reporter to the authorised spokesperson and avoid confirming unapproved details.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "A casual comment can be quoted as an official statement. Clear referral protects accuracy and the integrity of the inquiry."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "A casual comment can be quoted as an official statement. Clear referral protects accuracy and the integrity of the inquiry."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "A casual comment can be quoted as an official statement. Clear referral protects accuracy and the integrity of the inquiry."
-      },
-      {
-        "label": "Refer the reporter to the authorised spokesperson and avoid confirming unapproved details.",
-        "best": true,
-        "outcome": "A casual comment can be quoted as an official statement.",
-        "principle": "A casual comment can be quoted as an official statement. Clear referral protects accuracy and the integrity of the inquiry."
-      }
-    ]
-  },
-  {
-    "slug": "pro-14",
-    "number": 14,
-    "title": "The edited team photo",
-    "level": "intermediate",
-    "summary": "A colleague edits a team photo to add a caption mocking a person involved in a recent incident and tags your account.",
-    "situation": "A colleague edits a team photo to add a caption mocking a person involved in a recent incident and tags your account.",
-    "recommended_summary": "Ask for the caption to be removed and do not share the edited image.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "Sharing the image could amplify disrespect and identify someone connected to a sensitive event. Professional standards continue online."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "Sharing the image could amplify disrespect and identify someone connected to a sensitive event. Professional standards continue online."
-      },
-      {
-        "label": "Ask for the caption to be removed and do not share the edited image.",
-        "best": true,
-        "outcome": "Sharing the image could amplify disrespect and identify someone connected to a sensitive event.",
-        "principle": "Sharing the image could amplify disrespect and identify someone connected to a sensitive event. Professional standards continue online."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "Sharing the image could amplify disrespect and identify someone connected to a sensitive event. Professional standards continue online."
-      }
-    ]
-  },
-  {
-    "slug": "pro-15",
-    "number": 15,
-    "title": "The missing equipment check",
-    "level": "intermediate",
-    "summary": "The next shift is ready to leave, but no one has completed the required vehicle equipment check.",
-    "situation": "The next shift is ready to leave, but no one has completed the required vehicle equipment check.",
-    "recommended_summary": "Pause departure long enough to complete and record the check or get an authorised direction.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "A rushed departure can transfer an avoidable safety risk to colleagues and the public. Complete the control before the vehicle is deployed."
-      },
-      {
-        "label": "Pause departure long enough to complete and record the check or get an authorised direction.",
-        "best": true,
-        "outcome": "A rushed departure can transfer an avoidable safety risk to colleagues and the public.",
-        "principle": "A rushed departure can transfer an avoidable safety risk to colleagues and the public. Complete the control before the vehicle is deployed."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "A rushed departure can transfer an avoidable safety risk to colleagues and the public. Complete the control before the vehicle is deployed."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "A rushed departure can transfer an avoidable safety risk to colleagues and the public. Complete the control before the vehicle is deployed."
-      }
-    ]
-  },
-  {
-    "slug": "pro-16",
-    "number": 16,
-    "title": "The favour in the queue",
-    "level": "intermediate",
-    "summary": "A friend texts you to move their relative’s paperwork ahead of others at the station because they are in a hurry.",
-    "situation": "A friend texts you to move their relative’s paperwork ahead of others at the station because they are in a hurry.",
-    "recommended_summary": "Decline the request and explain that the paperwork must follow the same queue and process.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Decline the request and explain that the paperwork must follow the same queue and process.",
-        "best": true,
-        "outcome": "A personal favour creates unfairness and can damage trust in routine service.",
-        "principle": "A personal favour creates unfairness and can damage trust in routine service. Consistent treatment is professionally defensible."
-      },
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "A personal favour creates unfairness and can damage trust in routine service. Consistent treatment is professionally defensible."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "A personal favour creates unfairness and can damage trust in routine service. Consistent treatment is professionally defensible."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "A personal favour creates unfairness and can damage trust in routine service. Consistent treatment is professionally defensible."
-      }
-    ]
-  },
-  {
-    "slug": "pro-17",
-    "number": 17,
-    "title": "The instruction outside your role",
-    "level": "advanced",
-    "summary": "A senior colleague asks you to post an official update from your personal account because the unit page is unavailable.",
-    "situation": "A senior colleague asks you to post an official update from your personal account because the unit page is unavailable.",
-    "recommended_summary": "Do not publish from a personal account; seek an authorised channel and approval for the message.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "Official communication needs accountable authorship and a reliable channel. Convenience should not blur personal and institutional speech."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "Official communication needs accountable authorship and a reliable channel. Convenience should not blur personal and institutional speech."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "Official communication needs accountable authorship and a reliable channel. Convenience should not blur personal and institutional speech."
-      },
-      {
-        "label": "Do not publish from a personal account; seek an authorised channel and approval for the message.",
-        "best": true,
-        "outcome": "Official communication needs accountable authorship and a reliable channel.",
-        "principle": "Official communication needs accountable authorship and a reliable channel. Convenience should not blur personal and institutional speech."
-      }
-    ]
-  },
-  {
-    "slug": "pro-18",
-    "number": 18,
-    "title": "The report written in anger",
-    "level": "advanced",
-    "summary": "After a difficult encounter, you draft a report using sarcastic descriptions of a person’s behaviour.",
-    "situation": "After a difficult encounter, you draft a report using sarcastic descriptions of a person’s behaviour.",
-    "recommended_summary": "Rewrite the report in neutral language that distinguishes observed facts from opinion.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "Neutral language helps a reviewer assess evidence rather than emotion. It also protects the dignity of the people described."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "Neutral language helps a reviewer assess evidence rather than emotion. It also protects the dignity of the people described."
-      },
-      {
-        "label": "Rewrite the report in neutral language that distinguishes observed facts from opinion.",
-        "best": true,
-        "outcome": "Neutral language helps a reviewer assess evidence rather than emotion.",
-        "principle": "Neutral language helps a reviewer assess evidence rather than emotion. It also protects the dignity of the people described."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "Neutral language helps a reviewer assess evidence rather than emotion. It also protects the dignity of the people described."
-      }
-    ]
-  },
-  {
-    "slug": "pro-19",
-    "number": 19,
-    "title": "The altered roster",
-    "level": "advanced",
-    "summary": "A teammate edits a duty roster after publication and asks you to initial the change without explaining who authorised it.",
-    "situation": "A teammate edits a duty roster after publication and asks you to initial the change without explaining who authorised it.",
-    "recommended_summary": "Ask for the authorisation and record the change through the roster’s normal amendment process before initialling.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "An unexplained change can affect accountability and staffing. A traceable amendment protects everyone relying on the roster."
-      },
-      {
-        "label": "Ask for the authorisation and record the change through the roster’s normal amendment process before initialling.",
-        "best": true,
-        "outcome": "An unexplained change can affect accountability and staffing.",
-        "principle": "An unexplained change can affect accountability and staffing. A traceable amendment protects everyone relying on the roster."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "An unexplained change can affect accountability and staffing. A traceable amendment protects everyone relying on the roster."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "An unexplained change can affect accountability and staffing. A traceable amendment protects everyone relying on the roster."
-      }
-    ]
-  },
-  {
-    "slug": "pro-20",
-    "number": 20,
-    "title": "The public disagreement",
-    "level": "advanced",
-    "summary": "At a barangay meeting, a colleague criticises your handling of a complaint in front of residents before the facts have been reviewed.",
-    "situation": "At a barangay meeting, a colleague criticises your handling of a complaint in front of residents before the facts have been reviewed.",
-    "recommended_summary": "Respond respectfully, avoid arguing about case details in public, and propose a proper review afterward.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Respond respectfully, avoid arguing about case details in public, and propose a proper review afterward.",
-        "best": true,
-        "outcome": "Public disagreement can erode confidence and expose information.",
-        "principle": "Public disagreement can erode confidence and expose information. A calm response keeps the discussion professional and makes room for fair review."
-      },
-      {
-        "label": "Respond in the same tone to show confidence, then return to the matter once the exchange has cooled.",
-        "best": false,
-        "outcome": "Mirroring a heated exchange can escalate the situation and make a professional response harder to defend.",
-        "principle": "Public disagreement can erode confidence and expose information. A calm response keeps the discussion professional and makes room for fair review."
-      },
-      {
-        "label": "Move the conversation to a private channel and settle it informally without making a note.",
-        "best": false,
-        "outcome": "Privacy can help, but an informal conversation alone may leave a material decision or concern undocumented.",
-        "principle": "Public disagreement can erode confidence and expose information. A calm response keeps the discussion professional and makes room for fair review."
-      },
-      {
-        "label": "Wait for a supervisor to notice the issue before changing course.",
-        "best": false,
-        "outcome": "Professional responsibility includes addressing preventable problems rather than assuming someone else will see them.",
-        "principle": "Public disagreement can erode confidence and expose information. A calm response keeps the discussion professional and makes room for fair review."
-      }
-    ]
-  }
+    {
+        "slug": "pro-01",
+        "number": 1,
+        "title": "The group-chat joke",
+        "level": "foundation",
+        "summary": "A unit chat includes a joke about a person who came to the station for help. The person is identifiable from the details even though no name is used.",
+        "situation": "You are handling the group-chat joke during your shift. A unit chat includes a joke about a person who came to the station for help. The person is identifiable from the details even though no name is used.",
+        "recommended_summary": "Do not join in; ask that the message be removed and raise the conduct through the appropriate channel.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Do not join in; ask that the message be removed and raise the conduct through the appropriate channel.",
+                "best": true,
+                "outcome": "A private chat can still undermine trust and reveal sensitive details.",
+                "principle": "A private chat can still undermine trust and reveal sensitive details. Professional conduct applies online as well as in public."
+            },
+            {
+                "label": "Add a laughing reaction publicly to the unit-chat joke and remove it later if the visitor asks about it.",
+                "best": false,
+                "outcome": "The reaction endorses a message that identifies someone seeking help and leaves it circulating.",
+                "principle": "Respect for people"
+            },
+            {
+                "label": "Message the colleague privately to stop joking, but leave the identifiable post and avoid notifying anyone at work.",
+                "best": false,
+                "outcome": "A private request may not end the exposure or address repeated conduct through the proper channel.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Use the usual team habit for group-chat joke, but skip the designated review and written record. A unit.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "pro-02",
+        "number": 2,
+        "title": "The uniform at the fiesta",
+        "level": "foundation",
+        "summary": "Off duty in uniform after a community event, you are asked to pose for a photo holding a drink supplied by an organiser.",
+        "situation": "You are handling the uniform at the fiesta during your shift. Off duty in uniform after a community event, you are asked to pose for a photo holding a drink supplied by an organiser.",
+        "recommended_summary": "Decline the photo or change out of uniform before socialising.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Pose with the organiser's drink in uniform, then crop out the glass.",
+                "best": false,
+                "outcome": "The original image still shows an officer accepting a benefit while in uniform.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Change clothes, then ask the organiser not to tag the photo.",
+                "best": false,
+                "outcome": "Removing the tag does not undo a photo already taken in uniform with the supplied drink.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Decline the photo or change out of uniform before socialising.",
+                "best": true,
+                "outcome": "Images can be shared without context and linked to your role.",
+                "principle": "Images can be shared without context and linked to your role. Keep public-facing conduct consistent with professional expectations."
+            },
+            {
+                "label": "Use the fiesta habit, skip the review and leave no record.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Speaking up"
+            }
+        ]
+    },
+    {
+        "slug": "pro-03",
+        "number": 3,
+        "title": "The late handover",
+        "level": "foundation",
+        "summary": "You arrive late to handover after a personal appointment, and the incoming team has already begun deployment without a briefing.",
+        "situation": "You are handling the late handover during your shift. You arrive late to handover after a personal appointment, and the incoming team has already begun deployment without a briefing.",
+        "recommended_summary": "Notify the supervisor, give the missing handover promptly, and record any operational gaps.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Give the incoming team urgent call details and promise the rest after deployment begins.",
+                "best": false,
+                "outcome": "Leaving out other operational gaps can affect the team's decisions before the later briefing.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Notify the supervisor, give the missing handover promptly, and record any operational gaps.",
+                "best": true,
+                "outcome": "A late arrival can affect team safety and continuity.",
+                "principle": "A late arrival can affect team safety and continuity. Owning it quickly allows colleagues to adjust and identify what was missed."
+            },
+            {
+                "label": "Wait until your supervisor asks about the late handover before recording what the team missed.",
+                "best": false,
+                "outcome": "Waiting delays notice of the incomplete transfer while the incoming shift is already deployed.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Use the usual team habit for late handover, but skip the designated review and.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "pro-04",
+        "number": 4,
+        "title": "The heated counter exchange",
+        "level": "foundation",
+        "summary": "A visitor complains loudly about a long wait and calls you incompetent in front of others.",
+        "situation": "You are handling the heated counter exchange during your shift. A visitor complains loudly about a long wait and calls you incompetent in front of others.",
+        "recommended_summary": "Keep a calm tone, explain the next step, and seek support if the interaction becomes unsafe.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Keep a calm tone, explain the next step, and seek support if the interaction becomes unsafe.",
+                "best": true,
+                "outcome": "Professionalism is most visible under pressure.",
+                "principle": "Professionalism is most visible under pressure. A measured response protects the public and the team while maintaining boundaries."
+            },
+            {
+                "label": "Answer the visitor's insult in the same sharp tone so the queue knows you will not be pushed around.",
+                "best": false,
+                "outcome": "Matching the insult escalates the counter exchange and undermines respectful service.",
+                "principle": "Respect for people"
+            },
+            {
+                "label": "Promise the visitor an immediate decision on the complaint before checking who can review it today.",
+                "best": false,
+                "outcome": "An unsupported promise may mislead them and cannot resolve the long wait safely.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Use the usual team habit for heated counter exchange, but skip the designated review and written.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "pro-05",
+        "number": 5,
+        "title": "The uniform at the market",
+        "level": "foundation",
+        "summary": "During a work break in uniform, a vendor offers you a discount and says it is because officers keep the market safe.",
+        "situation": "You are handling the uniform at the market during your shift. During a work break in uniform, a vendor offers you a discount and says it is because officers keep the market safe.",
+        "recommended_summary": "Pay the ordinary price and avoid using your position for a personal benefit.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Pay the ordinary price and avoid using your position for a personal benefit.",
+                "best": true,
+                "outcome": "A discount tied to official status may appear to be a reward for influence.",
+                "principle": "A discount tied to official status may appear to be a reward for influence. Ordinary treatment protects public confidence."
+            },
+            {
+                "label": "Take the market discount and leave a larger tip to offset the vendor's cost.",
+                "best": false,
+                "outcome": "A tip does not remove a personal discount offered because you are an officer.",
+                "principle": "Conflict of interest"
+            },
+            {
+                "label": "Ask the vendor to apply the discount only after you remove your uniform jacket.",
+                "best": false,
+                "outcome": "Changing clothes does not change that the offer is linked to your public role.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Use the usual team habit for uniform at the market, but skip the designated.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Accountability"
+            }
+        ]
+    },
+    {
+        "slug": "pro-06",
+        "number": 6,
+        "title": "The unverified post",
+        "level": "foundation",
+        "summary": "A social media post claims a person arrested in the town is responsible for a recent series of thefts. Someone asks you to confirm it.",
+        "situation": "You are handling the unverified post during your shift. A social media post claims a person arrested in the town is responsible for a recent series of thefts. Someone asks you to confirm it.",
+        "recommended_summary": "Do not confirm or comment on unverified case details; refer inquiries to the authorised spokesperson.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Reply that you cannot confirm the theft post but add that the arrested person is probably involved.",
+                "best": false,
+                "outcome": "Speculation still confirms an unverified case claim and can harm the person involved.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Do not confirm or comment on unverified case details; refer inquiries to the authorised spokesperson.",
+                "best": true,
+                "outcome": "Speculation online can harm people and compromise work.",
+                "principle": "Speculation online can harm people and compromise work. Only authorised, verified communication should represent the service."
+            },
+            {
+                "label": "Share the post from your personal account with a note that it is only a community rumour.",
+                "best": false,
+                "outcome": "A disclaimer spreads the same unverified allegation and can appear to endorse it.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Use the usual team habit for unverified post, but skip the designated review and written record. A.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "pro-07",
+        "number": 7,
+        "title": "The missed uniform inspection",
+        "level": "foundation",
+        "summary": "You notice your uniform is incomplete shortly before an assigned public event, but there is no time to return home.",
+        "situation": "You are handling the missed uniform inspection during your shift. You notice your uniform is incomplete shortly before an assigned public event, but there is no time to return home.",
+        "recommended_summary": "Tell the supervisor before the event and follow their direction on readiness.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Borrow a supervisor's uniform item without asking before the public event starts today.",
+                "best": false,
+                "outcome": "Using someone else's kit hides the readiness issue and may breach uniform requirements.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Tell the supervisor before the event and follow their direction on readiness.",
+                "best": true,
+                "outcome": "Quietly proceeding can create confusion and appear careless.",
+                "principle": "Quietly proceeding can create confusion and appear careless. Early communication lets the unit make a consistent decision."
+            },
+            {
+                "label": "Skip the inspection and explain afterward that there was no time to return home.",
+                "best": false,
+                "outcome": "Delayed notice prevents the supervisor from deciding how to manage readiness before the event.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Use the usual team habit for missed uniform inspection, but skip the designated.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Speaking up"
+            }
+        ]
+    },
+    {
+        "slug": "pro-08",
+        "number": 8,
+        "title": "The borrowed logbook",
+        "level": "foundation",
+        "summary": "A colleague asks to take the duty log home to finish an entry because the station is busy.",
+        "situation": "You are handling the borrowed logbook during your shift. A colleague asks to take the duty log home to finish an entry because the station is busy.",
+        "recommended_summary": "Keep the logbook in its authorised location and arrange a proper entry before the record leaves custody.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Keep the logbook in its authorised location and arrange a proper entry before the record leaves custody.",
+                "best": true,
+                "outcome": "Official records require controlled access and a reliable trail.",
+                "principle": "Official records require controlled access and a reliable trail. Convenience should not expose them to loss or unreviewed changes."
+            },
+            {
+                "label": "Photograph the duty log page and take the image home to finish the record on your personal device.",
+                "best": false,
+                "outcome": "A photo still removes protected station records from their authorised location and custody.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Let the colleague take the logbook home but sign the handover as complete before they leave.",
+                "best": false,
+                "outcome": "The record leaves custody and the signature falsely implies the entry was completed properly.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Use the usual team habit for borrowed logbook, but skip the designated review and written record. A.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "pro-09",
+        "number": 9,
+        "title": "The heated radio exchange",
+        "level": "intermediate",
+        "summary": "A colleague makes a sarcastic comment over the radio after you ask for a status update during a busy response.",
+        "situation": "You are handling the heated radio exchange during your shift. A colleague makes a sarcastic comment over the radio after you ask for a status update during a busy response.",
+        "recommended_summary": "Keep radio traffic concise and operational, then address the conduct privately through the proper process.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Reply to the radio sarcasm with a sharper joke so the other officer hears how it sounds.",
+                "best": false,
+                "outcome": "A personal exchange over the operational channel distracts others and escalates the tone.",
+                "principle": "Proportionate response"
+            },
+            {
+                "label": "Keep radio traffic concise and operational, then address the conduct privately through the proper process.",
+                "best": true,
+                "outcome": "Radio channels serve coordination and may be recorded.",
+                "principle": "Radio channels serve coordination and may be recorded. A professional reply keeps attention on the task and allows the concern to be handled appropriately."
+            },
+            {
+                "label": "Explain over the radio why the remark was disrespectful before returning to the response details.",
+                "best": false,
+                "outcome": "A long dispute on the shared channel crowds out concise operational traffic.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Use the usual team habit for heated radio exchange, but skip the designated review and.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "pro-10",
+        "number": 10,
+        "title": "The private account and public role",
+        "level": "intermediate",
+        "summary": "Your personal account uses a photo in uniform. You want to repost a heated political claim about a local dispute.",
+        "situation": "You are handling the private account and public role during your shift. Your personal account uses a photo in uniform. You want to repost a heated political claim about a local dispute.",
+        "recommended_summary": "Consider the connection to your role and avoid presenting personal political commentary as an official view.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Repost the heated local dispute claim with a disclaimer that your political view is personal and unofficial.",
+                "best": false,
+                "outcome": "A disclaimer may not separate the post from your visible uniformed role or prevent confusion.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Remove the uniform photo from your profile but share the same political claim without a comment.",
+                "best": false,
+                "outcome": "The account may still be connected to your role, and the unverified claim remains public.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Consider the connection to your role and avoid presenting personal political commentary as an official view.",
+                "best": true,
+                "outcome": "Private accounts can be associated with public service.",
+                "principle": "Private accounts can be associated with public service. Restraint helps prevent personal commentary from being mistaken for an institutional position."
+            },
+            {
+                "label": "Use the usual team habit for private account and public role, but skip the designated review.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Speaking up"
+            }
+        ]
+    },
+    {
+        "slug": "pro-11",
+        "number": 11,
+        "title": "The colleague’s unfinished task",
+        "level": "intermediate",
+        "summary": "A colleague leaves an incomplete property entry at shift change and asks you to sign that the handover is complete.",
+        "situation": "You are handling the colleague’s unfinished task during your shift. A colleague leaves an incomplete property entry at shift change and asks you to sign that the handover is complete.",
+        "recommended_summary": "Identify the missing information, complete only what you can verify, and flag the remainder at handover.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Sign the property handover now and fill the missing details from memory after the next team arrives.",
+                "best": false,
+                "outcome": "The signature certifies an entry you have not verified and risks an inaccurate record.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Identify the missing information, complete only what you can verify, and flag the remainder at handover.",
+                "best": true,
+                "outcome": "A handover signature should reflect what has actually been checked.",
+                "principle": "A handover signature should reflect what has actually been checked. Clear boundaries prevent another person’s unfinished work becoming your false assurance."
+            },
+            {
+                "label": "Copy the previous shift's property details into the new entry and ask your colleague to correct differences later.",
+                "best": false,
+                "outcome": "The earlier entry may describe different property and cannot substitute for checking this handover.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Use the usual team habit for colleague’s unfinished task, but skip the designated review and written record.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Accountability"
+            }
+        ]
+    },
+    {
+        "slug": "pro-12",
+        "number": 12,
+        "title": "The workplace argument",
+        "level": "intermediate",
+        "summary": "Two team members begin arguing about a deployment in the shared station area where visitors can hear them.",
+        "situation": "You are handling the workplace argument during your shift. Two team members begin arguing about a deployment in the shared station area where visitors can hear them.",
+        "recommended_summary": "Move the discussion away from visitors, focus on operational facts, and involve a supervisor if it remains unresolved.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Move the discussion away from visitors, focus on operational facts, and involve a supervisor if it remains unresolved.",
+                "best": true,
+                "outcome": "Disagreement is sometimes necessary, but it should not become a public spectacle or distract from service.",
+                "principle": "Disagreement is sometimes necessary, but it should not become a public spectacle or distract from service. A factual, respectful process helps resolve it."
+            },
+            {
+                "label": "Continue the deployment argument in the shared area until visitors hear both officers explain their positions or a supervisor arrives.",
+                "best": false,
+                "outcome": "Arguing in front of visitors exposes internal disagreement and distracts from operational facts.",
+                "principle": "Respect for people"
+            },
+            {
+                "label": "Move the discussion outside the station without telling a supervisor or agreeing how to resolve it before handover today.",
+                "best": false,
+                "outcome": "A private location helps, but leaving the dispute unmanaged may delay a necessary decision.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Use the usual team habit for workplace argument, but skip the designated review and written record. Two team members.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "pro-13",
+        "number": 13,
+        "title": "The press question at the gate",
+        "level": "intermediate",
+        "summary": "A reporter asks you for a quick comment about an ongoing inquiry while you are leaving the station.",
+        "situation": "You are handling the press question at the gate during your shift. A reporter asks you for a quick comment about an ongoing inquiry while you are leaving the station.",
+        "recommended_summary": "Refer the reporter to the authorised spokesperson and avoid confirming unapproved details.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Tell the reporter what you heard about the inquiry, without naming anyone involved.",
+                "best": false,
+                "outcome": "Unofficial background can still reveal unapproved details about an ongoing inquiry.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Refer the reporter to the authorised spokesperson and avoid confirming unapproved details.",
+                "best": true,
+                "outcome": "A casual comment can be quoted as an official statement.",
+                "principle": "A casual comment can be quoted as an official statement. Clear referral protects accuracy and the integrity of the inquiry."
+            },
+            {
+                "label": "Tell the reporter your view of the inquiry off record and request no attribution.",
+                "best": false,
+                "outcome": "An off-record request does not authorise comment or protect the investigation from speculation.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Use the usual team habit for press question at the gate, but skip.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Accountability"
+            }
+        ]
+    },
+    {
+        "slug": "pro-14",
+        "number": 14,
+        "title": "The edited team photo",
+        "level": "intermediate",
+        "summary": "A colleague edits a team photo to add a caption mocking a person involved in a recent incident and tags your account.",
+        "situation": "You are handling the edited team photo during your shift. A colleague edits a team photo to add a caption mocking a person involved in a recent incident and tags your account.",
+        "recommended_summary": "Ask for the caption to be removed and do not share the edited image.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Share the team photo after cropping out the mocking caption but leave the edited image unchanged.",
+                "best": false,
+                "outcome": "The image still depicts a person involved in an incident in a disrespectful way.",
+                "principle": "Respect for people"
+            },
+            {
+                "label": "Ask the colleague to remove the caption but keep the altered photo on their social account.",
+                "best": false,
+                "outcome": "Removing words alone may not undo the mockery conveyed by the edited image.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Ask for the caption to be removed and do not share the edited image.",
+                "best": true,
+                "outcome": "Sharing the image could amplify disrespect and identify someone connected to a sensitive event.",
+                "principle": "Sharing the image could amplify disrespect and identify someone connected to a sensitive event. Professional standards continue online."
+            },
+            {
+                "label": "Use the usual team habit for edited team photo, but skip the designated review and written.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "pro-15",
+        "number": 15,
+        "title": "The missing equipment check",
+        "level": "intermediate",
+        "summary": "The next shift is ready to leave, but no one has completed the required vehicle equipment check.",
+        "situation": "You are handling the missing equipment check during your shift. The next shift is ready to leave, but no one has completed the required vehicle equipment check.",
+        "recommended_summary": "Pause departure long enough to complete and record the check or get an authorised direction.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Leave with the next shift and plan to check the vehicle equipment at the first patrol stop.",
+                "best": false,
+                "outcome": "The team may depend on missing equipment before the check happens on the route.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Pause departure long enough to complete and record the check or get an authorised direction.",
+                "best": true,
+                "outcome": "A rushed departure can transfer an avoidable safety risk to colleagues and the public.",
+                "principle": "A rushed departure can transfer an avoidable safety risk to colleagues and the public. Complete the control before the vehicle is deployed."
+            },
+            {
+                "label": "Assume the previous shift made a record of the vehicle check because the keys are ready for handover.",
+                "best": false,
+                "outcome": "Ready keys do not verify equipment or replace the required recorded inspection.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Use the usual team habit for missing equipment check, but skip the designated review and written record.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "pro-16",
+        "number": 16,
+        "title": "The favour in the queue",
+        "level": "intermediate",
+        "summary": "A friend texts you to move their relative’s paperwork ahead of others at the station because they are in a hurry.",
+        "situation": "You are handling the favour in the queue during your shift. A friend texts you to move their relative’s paperwork ahead of others at the station because they are in a hurry.",
+        "recommended_summary": "Decline the request and explain that the paperwork must follow the same queue and process.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Decline the request and explain that the paperwork must follow the same queue and process.",
+                "best": true,
+                "outcome": "A personal favour creates unfairness and can damage trust in routine service.",
+                "principle": "A personal favour creates unfairness and can damage trust in routine service. Consistent treatment is professionally defensible."
+            },
+            {
+                "label": "Move your friend's relative's paperwork ahead of the queue and tell the desk after it is processed.",
+                "best": false,
+                "outcome": "The request uses your relationship to bypass equal access and reports the favour too late.",
+                "principle": "Conflict of interest"
+            },
+            {
+                "label": "Ask the desk to process the relative first but leave your own name out of the request.",
+                "best": false,
+                "outcome": "Concealing your involvement does not make an exception to the ordinary queue fair.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Use the usual team habit for missed check, but skip the designated review and leave no written record.",
+                "best": false,
+                "outcome": "The routine feels efficient, but the issue still needs designated review and an accurate record.",
+                "principle": "Accountability"
+            }
+        ]
+    },
+    {
+        "slug": "pro-17",
+        "number": 17,
+        "title": "The instruction outside your role",
+        "level": "advanced",
+        "summary": "A senior colleague asks you to post an official update from your personal account because the unit page is unavailable.",
+        "situation": "You are handling the instruction outside your role during your shift. A senior colleague asks you to post an official update from your personal account because the unit page is unavailable.",
+        "recommended_summary": "Do not publish from a personal account; seek an authorised channel and approval for the message.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Post a short official update from your personal account and correct it later if the unit page returns.",
+                "best": false,
+                "outcome": "Publishing first without approval can spread inaccurate information under your personal identity.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Send the draft to a community chat and ask members to share it while the unit page is down.",
+                "best": false,
+                "outcome": "A private group is not an authorised channel and can circulate unapproved wording widely.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Do not publish from a personal account; seek an authorised channel and approval for the message.",
+                "best": true,
+                "outcome": "Official communication needs accountable authorship and a reliable channel.",
+                "principle": "Official communication needs accountable authorship and a reliable channel. Convenience should not blur personal and institutional speech."
+            },
+            {
+                "label": "Take the safe first step for instruction outside your role, but omit the final verification or written handover.",
+                "best": false,
+                "outcome": "The first step helps, but the missing verification or handover leaves the decision incomplete.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "pro-18",
+        "number": 18,
+        "title": "The report written in anger",
+        "level": "advanced",
+        "summary": "After a difficult encounter, you draft a report using sarcastic descriptions of a person’s behaviour.",
+        "situation": "You are handling the report written in anger during your shift. After a difficult encounter, you draft a report using sarcastic descriptions of a person’s behaviour.",
+        "recommended_summary": "Rewrite the report in neutral language that distinguishes observed facts from opinion.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Keep sarcastic report wording in quotation marks so readers understand the person's behaviour.",
+                "best": false,
+                "outcome": "Quoting opinion does not make the report neutral or separate it from observed facts.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Ask your partner to soften the adjectives but leave the angry draft otherwise unchanged.",
+                "best": false,
+                "outcome": "Changing a few words may leave judgemental language and unsupported conclusions in the report.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Rewrite the report in neutral language that distinguishes observed facts from opinion.",
+                "best": true,
+                "outcome": "Neutral language helps a reviewer assess evidence rather than emotion.",
+                "principle": "Neutral language helps a reviewer assess evidence rather than emotion. It also protects the dignity of the people described."
+            },
+            {
+                "label": "Rewrite the angry report briefly, but omit the final factual verification.",
+                "best": false,
+                "outcome": "The first step helps, but the missing verification or handover leaves the decision incomplete.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "pro-19",
+        "number": 19,
+        "title": "The altered roster",
+        "level": "advanced",
+        "summary": "A teammate edits a duty roster after publication and asks you to initial the change without explaining who authorised it.",
+        "situation": "You are handling the altered roster during your shift. A teammate edits a duty roster after publication and asks you to initial the change without explaining who authorised it.",
+        "recommended_summary": "Ask for the authorisation and record the change through the roster’s normal amendment process before initialling.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Initial the roster change now and ask who authorised it at the next team briefing after deployment ends.",
+                "best": false,
+                "outcome": "Your initials imply approval before the authorisation and amendment trail are checked.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Ask for the authorisation and record the change through the roster’s normal amendment process before initialling.",
+                "best": true,
+                "outcome": "An unexplained change can affect accountability and staffing.",
+                "principle": "An unexplained change can affect accountability and staffing. A traceable amendment protects everyone relying on the roster."
+            },
+            {
+                "label": "Use the altered roster for today's deployment but leave the authorisation box blank until a supervisor reviews it.",
+                "best": false,
+                "outcome": "Operational use treats the change as accepted even though its authority remains unverified.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Take the safe first step for altered roster, but omit the final verification or written handover. A teammate.",
+                "best": false,
+                "outcome": "The first step helps, but the missing verification or handover leaves the decision incomplete.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "pro-20",
+        "number": 20,
+        "title": "The public disagreement",
+        "level": "advanced",
+        "summary": "At a barangay meeting, a colleague criticises your handling of a complaint in front of residents before the facts have been reviewed.",
+        "situation": "You are handling the public disagreement during your shift. At a barangay meeting, a colleague criticises your handling of a complaint in front of residents before the facts have been reviewed.",
+        "recommended_summary": "Respond respectfully, avoid arguing about case details in public, and propose a proper review afterward.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Correct your colleague in front of the barangay meeting and explain the complaint details to prove your point.",
+                "best": false,
+                "outcome": "Publicly arguing case details can expose private information and escalate the disagreement.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Leave the meeting without responding and post your account of the disagreement on the team page afterward.",
+                "best": false,
+                "outcome": "A public post prolongs the dispute and can reveal unreviewed details to the community.",
+                "principle": "Respect for people"
+            },
+            {
+                "label": "Respond respectfully, avoid arguing about case details in public, and propose a proper review afterward.",
+                "best": true,
+                "outcome": "Public disagreement can erode confidence and expose information.",
+                "principle": "Public disagreement can erode confidence and expose information. A calm response keeps the discussion professional and makes room for fair review."
+            },
+            {
+                "label": "Take the safe first step for public disagreement, but omit the final verification or written handover. At.",
+                "best": false,
+                "outcome": "The first step helps, but the missing verification or handover leaves the decision incomplete.",
+                "principle": "Integrity"
+            }
+        ]
+    }
 ]

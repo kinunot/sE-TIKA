@@ -9,6 +9,7 @@ import {
   type RegistrationInput,
   type RegistrationResponse,
 } from '../lib/api'
+import { useT, type Language } from '../i18n/LanguageContext'
 
 export type User = AuthUser
 
@@ -19,7 +20,7 @@ type Ctx = {
   register: (v: RegistrationInput) => Promise<RegistrationResponse>
   verifyEmail: (email: string, code: string) => Promise<void>
   consentToPrivacy: () => Promise<void>
-  updateProfile: (name: string) => Promise<User>
+  updateProfile: (name: string, locale?: Language) => Promise<User>
   deleteAccount: (password: string) => Promise<void>
   logout: () => Promise<void>
 }
@@ -30,13 +31,20 @@ const unwrap = (response: AuthUserResponse): User => ('data' in response ? respo
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
+  const { setLanguage } = useT()
 
   useEffect(() => {
     api.get('/me')
-      .then((r) => setUser(unwrap(r.data)))
+      .then((r) => {
+        const authenticatedUser = unwrap(r.data)
+        setUser(authenticatedUser)
+        if (authenticatedUser.locale === 'en' || authenticatedUser.locale === 'tl') {
+          setLanguage(authenticatedUser.locale)
+        }
+      })
       .catch(() => setUser(null))
       .finally(() => setLoading(false))
-  }, [])
+  }, [setLanguage])
 
   const login: Ctx['login'] = async (email, password) => {
     await csrf()
@@ -56,8 +64,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(unwrap(response.data))
   }
 
-  const updateProfile: Ctx['updateProfile'] = async (name) => {
-    const response = await api.patch<AuthUserResponse>('/me', { name })
+  const updateProfile: Ctx['updateProfile'] = async (name, locale) => {
+    const response = await api.patch<AuthUserResponse>('/me', { name, ...(locale ? { locale } : {}) })
     const updatedUser = unwrap(response.data)
     setUser(updatedUser)
     return updatedUser

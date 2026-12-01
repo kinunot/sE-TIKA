@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import useNotifications from '../hooks/useNotifications'
 import type { NotificationType } from '../lib/types'
 import Icon, { type IconName } from './Icon'
+import { useT } from '../i18n/LanguageContext'
 
 const TYPE_ICONS: Record<NotificationType, IconName> = {
   milestone_reached: 'trophy',
@@ -11,9 +12,9 @@ const TYPE_ICONS: Record<NotificationType, IconName> = {
   privacy_notice_updated: 'shield',
 }
 
-function relativeTime(value: string): string {
+function relativeTime(value: string, locale: string, justNow: string): string {
   const elapsedSeconds = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 1000))
-  if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 60) return 'just now'
+  if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 60) return justNow
 
   const units: [number, Intl.RelativeTimeFormatUnit][] = [
     [60 * 60 * 24 * 365, 'year'],
@@ -23,7 +24,7 @@ function relativeTime(value: string): string {
     [60 * 60, 'hour'],
     [60, 'minute'],
   ]
-  const formatter = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
+  const formatter = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
   const [seconds, unit] = units.find(([duration]) => elapsedSeconds >= duration) ?? units[units.length - 1]
   return formatter.format(-Math.floor(elapsedSeconds / seconds), unit)
 }
@@ -34,6 +35,7 @@ type Props = {
 }
 
 export default function NotificationBell({ open, onOpenChange }: Props) {
+  const { t, locale } = useT()
   const navigate = useNavigate()
   const { data, isLoading, isError, refetch, markRead, dismiss, actionError } = useNotifications()
   const unreadCount = data?.unread_count ?? 0
@@ -72,7 +74,7 @@ export default function NotificationBell({ open, onOpenChange }: Props) {
         ref={buttonRef}
         className="icon-btn header-icon-btn notification-bell-button"
         type="button"
-        aria-label={`Notifications, ${unreadCount} unread`}
+        aria-label={t('notifications_unread', { count: unreadCount })}
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => onOpenChange(!open)}
@@ -83,27 +85,27 @@ export default function NotificationBell({ open, onOpenChange }: Props) {
         )}
       </button>
       {open && (
-        <section className="notification-panel" role="dialog" aria-label="Notifications">
+        <section className="notification-panel" role="dialog" aria-label={t('notifications_label')}>
           <div className="notification-panel-header">
-            <h2>Notifications</h2>
+            <h2>{t('notifications_label')}</h2>
             <button
               type="button"
               className="notification-mark-all"
               disabled={unreadCount === 0}
               onClick={() => markRead()}
             >
-              Mark all as read
+              {t('notifications_mark_all')}
             </button>
           </div>
           {actionError && <p className="notification-error" role="alert">{actionError}</p>}
           {isLoading ? (
-            <div className="notification-skeleton" aria-label="Loading notifications" aria-busy="true">
+            <div className="notification-skeleton" aria-label={t('notifications_loading')} aria-busy="true">
               {[0, 1, 2].map((item) => <span key={item} />)}
             </div>
           ) : isError ? (
             <div className="notification-empty notification-load-error" role="alert">
-              <p>Notifications could not be loaded.</p>
-              <button type="button" className="notification-retry" onClick={() => void refetch()}>Retry</button>
+              <p>{t('notifications_load_error')}</p>
+              <button type="button" className="notification-retry" onClick={() => void refetch()}>{t('common_retry')}</button>
             </div>
           ) : data?.data.length ? (
             <ul className="notification-list">
@@ -126,13 +128,13 @@ export default function NotificationBell({ open, onOpenChange }: Props) {
                   >
                     <strong>{notification.title}</strong>
                     <span className="notification-body">{notification.body}</span>
-                    <time dateTime={notification.created_at}>{relativeTime(notification.created_at)}</time>
+                    <time dateTime={notification.created_at}>{relativeTime(notification.created_at, locale, t('notifications_just_now'))}</time>
                   </button>
-                  {notification.read_at === null && <span className="notification-unread-dot" aria-label="Unread" />}
+                  {notification.read_at === null && <span className="notification-unread-dot" aria-label={t('notifications_unread', { count: unreadCount })} />}
                   <button
                     type="button"
                     className="notification-dismiss"
-                    aria-label={`Dismiss ${notification.title}`}
+                    aria-label={t('notifications_dismiss', { title: notification.title })}
                     title="Dismiss notification"
                     onClick={() => dismiss(notification.id)}
                   >
@@ -143,8 +145,8 @@ export default function NotificationBell({ open, onOpenChange }: Props) {
             </ul>
           ) : (
             <div className="notification-empty">
-              <p>You're all caught up.</p>
-              <span>New milestones and certificates will show up here.</span>
+              <p>{t('notifications_caught_up')}</p>
+              <span>{t('notifications_updates')}</span>
             </div>
           )}
         </section>

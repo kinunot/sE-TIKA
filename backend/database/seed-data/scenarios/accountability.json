@@ -1,722 +1,722 @@
 [
-  {
-    "slug": "acc-01",
-    "number": 1,
-    "title": "The password on the desk",
-    "level": "foundation",
-    "summary": "You keep your system password written on a note stuck under your keyboard so you can log in quickly during busy shifts. A visitor is left alone in the office for a few minutes.",
-    "situation": "You keep your system password written on a note stuck under your keyboard so you can log in quickly during busy shifts. A visitor is left alone in the office for a few minutes.",
-    "recommended_summary": "Destroy the note, change the password if anyone could have seen it, and lock your screen every time you step away.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Keep the note, but turn it face down so it cannot be read at a glance.",
-        "best": false,
-        "outcome": "A hidden written password is still a written password. Anyone left alone in the room can find it.",
-        "principle": "Every action taken under your login is attributed to you. Protecting the credential is part of owning your decisions, and the safest record is one nobody else could have written."
-      },
-      {
-        "label": "Destroy the note, change the password if anyone could have seen it, and lock your screen every time you step away.",
-        "best": true,
-        "outcome": "Removing the written copy and locking your session keeps the credential in your head and your actions your own.",
-        "principle": "Every action taken under your login is attributed to you. Protecting the credential is part of owning your decisions, and the safest record is one nobody else could have written."
-      },
-      {
-        "label": "Move the note to your wallet so it stays with you.",
-        "best": false,
-        "outcome": "It is still a written copy of your credential, now one that can be lost or photographed.",
-        "principle": "Every action taken under your login is attributed to you. Protecting the credential is part of owning your decisions, and the safest record is one nobody else could have written."
-      },
-      {
-        "label": "Ask the visitor to promise not to touch anything.",
-        "best": false,
-        "outcome": "Trust is not a control. The credential stays exposed, and anything done under it would still be attributed to you.",
-        "principle": "Every action taken under your login is attributed to you. Protecting the credential is part of owning your decisions, and the safest record is one nobody else could have written."
-      }
-    ]
-  },
-  {
-    "slug": "acc-02",
-    "number": 2,
-    "title": "The complaint under the wrong heading",
-    "level": "foundation",
-    "summary": "A walk-in complaint about a neighbour's threats is entered in the blotter as a request for assistance. The complainant leaves without receiving a reference number.",
-    "situation": "A walk-in complaint about a neighbour's threats is entered in the blotter as a request for assistance. The complainant leaves without receiving a reference number.",
-    "recommended_summary": "Amend the entry to the correct heading with a dated correction note, then contact the complainant with the reference number.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Leave it as it is; the complainant has already gone.",
-        "best": false,
-        "outcome": "Threats filed as a request for assistance may never be followed up, and the complainant cannot show they reported anything.",
-        "principle": "A record that holds up under review shows the correction, not just the final state. Fix it openly, tell the person affected, and make sure the trail shows the change."
-      },
-      {
-        "label": "Delete the entry and re-enter it under the right heading without noting the change.",
-        "best": false,
-        "outcome": "Silent deletion removes the trail. A correction must show what changed, when and why.",
-        "principle": "A record that holds up under review shows the correction, not just the final state. Fix it openly, tell the person affected, and make sure the trail shows the change."
-      },
-      {
-        "label": "Amend the entry to the correct heading with a dated correction note, then contact the complainant with the reference number.",
-        "best": true,
-        "outcome": "The record is corrected openly and the person affected gets what they were owed.",
-        "principle": "A record that holds up under review shows the correction, not just the final state. Fix it openly, tell the person affected, and make sure the trail shows the change."
-      },
-      {
-        "label": "Wait to see whether the complainant comes back to ask.",
-        "best": false,
-        "outcome": "The error is yours to fix. Waiting leaves a report of threats unactioned.",
-        "principle": "A record that holds up under review shows the correction, not just the final state. Fix it openly, tell the person affected, and make sure the trail shows the change."
-      }
-    ]
-  },
-  {
-    "slug": "acc-03",
-    "number": 3,
-    "title": "The equipment log",
-    "level": "foundation",
-    "summary": "At handover you notice one radio is missing from the rack. The previous shift's log shows it returned and signed in.",
-    "situation": "At handover you notice one radio is missing from the rack. The previous shift's log shows it returned and signed in.",
-    "recommended_summary": "Report the discrepancy to your supervisor now, note in the handover log that the radio is not in the rack, and start a search.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Report the discrepancy to your supervisor now, note in the handover log that the radio is not in the rack, and start a search.",
-        "best": true,
-        "outcome": "You record what you actually found and put the problem in front of someone who can resolve it.",
-        "principle": "Handover signatures are statements of fact. Report what you actually found, leave earlier entries untouched, and let the discrepancy be resolved through the proper channel."
-      },
-      {
-        "label": "Sign the handover as complete and sort it out tomorrow.",
-        "best": false,
-        "outcome": "Your signature confirms the count. Signing an inventory you know is wrong creates a false record.",
-        "principle": "Handover signatures are statements of fact. Report what you actually found, leave earlier entries untouched, and let the discrepancy be resolved through the proper channel."
-      },
-      {
-        "label": "Borrow a radio from another unit so the rack looks complete.",
-        "best": false,
-        "outcome": "This hides the problem and pushes it onto another unit.",
-        "principle": "Handover signatures are statements of fact. Report what you actually found, leave earlier entries untouched, and let the discrepancy be resolved through the proper channel."
-      },
-      {
-        "label": "Edit the previous shift's log to show the radio as missing.",
-        "best": false,
-        "outcome": "Altering someone else's entry destroys the evidence needed to trace what happened. Record your own finding instead.",
-        "principle": "Handover signatures are statements of fact. Report what you actually found, leave earlier entries untouched, and let the discrepancy be resolved through the proper channel."
-      }
-    ]
-  },
-  {
-    "slug": "acc-04",
-    "number": 4,
-    "title": "The deadline that slipped",
-    "level": "foundation",
-    "summary": "A document due at noon is still incomplete at 2 p.m. because you misread the schedule. No one has asked about it yet.",
-    "situation": "A document due at noon is still incomplete at 2 p.m. because you misread the schedule. No one has asked about it yet.",
-    "recommended_summary": "Tell your supervisor now, give a realistic completion time, and finish as soon as possible.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Finish it quietly and submit it as if it were on time.",
-        "best": false,
-        "outcome": "Presenting late work as on time is misleading, even when the work itself is good.",
-        "principle": "Accountability starts before anyone asks. Early disclosure lets others adjust, and it keeps a small mistake from turning into a question about honesty."
-      },
-      {
-        "label": "Wait until someone asks, then explain the misreading.",
-        "best": false,
-        "outcome": "Waiting lets others keep planning around a document that is not coming.",
-        "principle": "Accountability starts before anyone asks. Early disclosure lets others adjust, and it keeps a small mistake from turning into a question about honesty."
-      },
-      {
-        "label": "Say the schedule was unclear and share the blame.",
-        "best": false,
-        "outcome": "The misreading was yours. Shifting blame avoids accountability and does nothing for the deadline.",
-        "principle": "Accountability starts before anyone asks. Early disclosure lets others adjust, and it keeps a small mistake from turning into a question about honesty."
-      },
-      {
-        "label": "Tell your supervisor now, give a realistic completion time, and finish as soon as possible.",
-        "best": true,
-        "outcome": "Early disclosure lets others adjust and shows you own the mistake.",
-        "principle": "Accountability starts before anyone asks. Early disclosure lets others adjust, and it keeps a small mistake from turning into a question about honesty."
-      }
-    ]
-  },
-  {
-    "slug": "acc-05",
-    "number": 5,
-    "title": "The missing signature",
-    "level": "foundation",
-    "summary": "A report requires a supervisor's signature. The supervisor is on leave for three days and the report is due today.",
-    "situation": "A report requires a supervisor's signature. The supervisor is on leave for three days and the report is due today.",
-    "recommended_summary": "Submit on time with a note that the supervisor is on leave, and ask the designated officer-in-charge to sign or approve an extension.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Sign the supervisor's name so the report goes in on time.",
-        "best": false,
-        "outcome": "Signing for another person is falsification, whatever the reason.",
-        "principle": "Authority can be delegated; signatures cannot be borrowed. Use the delegation your unit already has, and make the reason for any change visible."
-      },
-      {
-        "label": "Submit on time with a note that the supervisor is on leave, and ask the designated officer-in-charge to sign or approve an extension.",
-        "best": true,
-        "outcome": "You use the delegation the unit already has and the reason for the change is on record.",
-        "principle": "Authority can be delegated; signatures cannot be borrowed. Use the delegation your unit already has, and make the reason for any change visible."
-      },
-      {
-        "label": "Submit it unsigned and say nothing.",
-        "best": false,
-        "outcome": "An unexplained gap looks like an omission. The reason belongs on the record.",
-        "principle": "Authority can be delegated; signatures cannot be borrowed. Use the delegation your unit already has, and make the reason for any change visible."
-      },
-      {
-        "label": "Hold the report until the supervisor returns.",
-        "best": false,
-        "outcome": "This ignores the deadline and leaves the matter without a decision for days.",
-        "principle": "Authority can be delegated; signatures cannot be borrowed. Use the delegation your unit already has, and make the reason for any change visible."
-      }
-    ]
-  },
-  {
-    "slug": "acc-06",
-    "number": 6,
-    "title": "The dropped radio",
-    "level": "foundation",
-    "summary": "During a foot chase your radio falls and the antenna cracks. It still switches on but transmission is intermittent. The next shift is short of units.",
-    "situation": "During a foot chase your radio falls and the antenna cracks. It still switches on but transmission is intermittent. The next shift is short of units.",
-    "recommended_summary": "Report the damage to your supervisor now, tag the radio as defective, and request a replacement.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Keep using the radio and hope the next shift does not notice.",
-        "best": false,
-        "outcome": "A faulty radio can fail at a critical moment, and nobody else would know to expect it.",
-        "principle": "Accidents happen in the field; hiding them is a choice. Prompt reporting protects the next shift, and a shortage of units is a reason to speed up the replacement, not to keep a faulty radio in service."
-      },
-      {
-        "label": "Return it to the rack without comment.",
-        "best": false,
-        "outcome": "The next officer would draw a defective radio without warning.",
-        "principle": "Accidents happen in the field; hiding them is a choice. Prompt reporting protects the next shift, and a shortage of units is a reason to speed up the replacement, not to keep a faulty radio in service."
-      },
-      {
-        "label": "Report the damage to your supervisor now, tag the radio as defective, and request a replacement.",
-        "best": true,
-        "outcome": "The fault is on record, the radio is out of service, and the shortage can be handled openly.",
-        "principle": "Accidents happen in the field; hiding them is a choice. Prompt reporting protects the next shift, and a shortage of units is a reason to speed up the replacement, not to keep a faulty radio in service."
-      },
-      {
-        "label": "Swap it for a colleague's radio when they are not looking.",
-        "best": false,
-        "outcome": "Taking another officer's equipment without telling them is dishonest and moves the problem onto them.",
-        "principle": "Accidents happen in the field; hiding them is a choice. Prompt reporting protects the next shift, and a shortage of units is a reason to speed up the replacement, not to keep a faulty radio in service."
-      }
-    ]
-  },
-  {
-    "slug": "acc-07",
-    "number": 7,
-    "title": "The overlapping detail",
-    "level": "foundation",
-    "summary": "You accept a paid security detail on Saturday, then realise it overlaps with a training day you already confirmed.",
-    "situation": "You accept a paid security detail on Saturday, then realise it overlaps with a training day you already confirmed.",
-    "recommended_summary": "Tell the client and your unit as soon as possible, check the rules on outside work, and keep the training day you confirmed first.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Tell the client and your unit as soon as possible, check the rules on outside work, and keep the training day you confirmed first.",
-        "best": true,
-        "outcome": "Early notice gives the client time to find a replacement and keeps both commitments honest.",
-        "principle": "Double-booking is an ordinary mistake; concealing it is not. Give the people you will let down as much notice as you can, and keep the commitment you confirmed first."
-      },
-      {
-        "label": "Report sick on the training day so you can work the detail.",
-        "best": false,
-        "outcome": "A false reason turns a scheduling mistake into dishonesty.",
-        "principle": "Double-booking is an ordinary mistake; concealing it is not. Give the people you will let down as much notice as you can, and keep the commitment you confirmed first."
-      },
-      {
-        "label": "Attend the detail in the morning and the training in the afternoon without telling anyone.",
-        "best": false,
-        "outcome": "Partial attendance at both, unannounced, may breach both commitments.",
-        "principle": "Double-booking is an ordinary mistake; concealing it is not. Give the people you will let down as much notice as you can, and keep the commitment you confirmed first."
-      },
-      {
-        "label": "Say nothing and see which one gets cancelled.",
-        "best": false,
-        "outcome": "Someone will be let down with no warning.",
-        "principle": "Double-booking is an ordinary mistake; concealing it is not. Give the people you will let down as much notice as you can, and keep the commitment you confirmed first."
-      }
-    ]
-  },
-  {
-    "slug": "acc-08",
-    "number": 8,
-    "title": "The lookup that was not asked for",
-    "level": "intermediate",
-    "summary": "A colleague asks you to look up a person's address in the records system 'just to check something'. There is no case number and no official purpose. You have system access; they do not.",
-    "situation": "A colleague asks you to look up a person's address in the records system 'just to check something'. There is no case number and no official purpose. You have system access; they do not.",
-    "recommended_summary": "Decline, explain that records access needs a case number and an official purpose, and suggest they make a formal request.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Look it up and tell them verbally so nothing is written down.",
-        "best": false,
-        "outcome": "Sharing it verbally still discloses protected data and avoids the audit trail on purpose.",
-        "principle": "System access is granted for official purposes and every lookup is logged against your name. 'Just to check' is not a purpose. Declining politely and pointing to the formal route protects the person whose data it is."
-      },
-      {
-        "label": "Look it up for them, since they are a colleague.",
-        "best": false,
-        "outcome": "Being a colleague is not an official purpose. Access is tied to a case, not to a relationship.",
-        "principle": "System access is granted for official purposes and every lookup is logged against your name. 'Just to check' is not a purpose. Declining politely and pointing to the formal route protects the person whose data it is."
-      },
-      {
-        "label": "Let them use your login while you stand nearby.",
-        "best": false,
-        "outcome": "Shared credentials make the audit trail false, and you answer for what they do.",
-        "principle": "System access is granted for official purposes and every lookup is logged against your name. 'Just to check' is not a purpose. Declining politely and pointing to the formal route protects the person whose data it is."
-      },
-      {
-        "label": "Decline, explain that records access needs a case number and an official purpose, and suggest they make a formal request.",
-        "best": true,
-        "outcome": "You protect the data subject and the colleague gets a legitimate route.",
-        "principle": "System access is granted for official purposes and every lookup is logged against your name. 'Just to check' is not a purpose. Declining politely and pointing to the formal route protects the person whose data it is."
-      }
-    ]
-  },
-  {
-    "slug": "acc-09",
-    "number": 9,
-    "title": "The camera that stayed off",
-    "level": "intermediate",
-    "summary": "Responding to a heated argument, you forgot to activate your body-worn camera until the encounter was nearly over. Nothing improper occurred.",
-    "situation": "Responding to a heated argument, you forgot to activate your body-worn camera until the encounter was nearly over. Nothing improper occurred.",
-    "recommended_summary": "Report in writing that the camera was activated late, state when and why, make sure the existing footage is preserved, and follow the unit's procedure.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Say nothing, since nothing improper occurred.",
-        "best": false,
-        "outcome": "Without a note of the late start, the gap looks like concealment if the encounter is reviewed later.",
-        "principle": "A gap in a recording is not a violation by itself; an unexplained or concealed gap is a problem. State plainly what happened so the report and the footage can be read together."
-      },
-      {
-        "label": "Report in writing that the camera was activated late, state when and why, make sure the existing footage is preserved, and follow the unit's procedure.",
-        "best": true,
-        "outcome": "The written account and the footage can now be read together honestly.",
-        "principle": "A gap in a recording is not a violation by itself; an unexplained or concealed gap is a problem. State plainly what happened so the report and the footage can be read together."
-      },
-      {
-        "label": "Report the camera as faulty.",
-        "best": false,
-        "outcome": "That is false and can be disproved by the device log.",
-        "principle": "A gap in a recording is not a violation by itself; an unexplained or concealed gap is a problem. State plainly what happened so the report and the footage can be read together."
-      },
-      {
-        "label": "Describe the early part of the encounter in your report as if it was recorded.",
-        "best": false,
-        "outcome": "Implying footage exists that does not misleads anyone reviewing the case.",
-        "principle": "A gap in a recording is not a violation by itself; an unexplained or concealed gap is a problem. State plainly what happened so the report and the footage can be read together."
-      }
-    ]
-  },
-  {
-    "slug": "acc-10",
-    "number": 10,
-    "title": "The message to the wrong group",
-    "level": "intermediate",
-    "summary": "You send a message with a resident's name and address to a 40-member group chat instead of the two-person unit chat.",
-    "situation": "You send a message with a resident's name and address to a 40-member group chat instead of the two-person unit chat.",
-    "recommended_summary": "Delete it if you can, ask members to delete it, and report the mistake to your supervisor straight away so the resident can be protected and informed as policy requires.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Delete the message quietly and hope nobody saw it.",
-        "best": false,
-        "outcome": "Deleting does not recall what 40 people may already have read, and nobody can assess the harm.",
-        "principle": "Mistakes with personal data are reported, not managed privately. Prompt reporting lets the unit limit the spread and inform the resident, which is what makes the response defensible."
-      },
-      {
-        "label": "Send a follow-up asking everyone to ignore it.",
-        "best": false,
-        "outcome": "This draws more attention to the message and leaves the data in circulation.",
-        "principle": "Mistakes with personal data are reported, not managed privately. Prompt reporting lets the unit limit the spread and inform the resident, which is what makes the response defensible."
-      },
-      {
-        "label": "Delete it if you can, ask members to delete it, and report the mistake to your supervisor straight away so the resident can be protected and informed as policy requires.",
-        "best": true,
-        "outcome": "The spread is limited and the right people can act on the data exposure.",
-        "principle": "Mistakes with personal data are reported, not managed privately. Prompt reporting lets the unit limit the spread and inform the resident, which is what makes the response defensible."
-      },
-      {
-        "label": "Wait to see whether anyone reacts.",
-        "best": false,
-        "outcome": "Delay makes harm to the resident more likely and weakens your response.",
-        "principle": "Mistakes with personal data are reported, not managed privately. Prompt reporting lets the unit limit the spread and inform the resident, which is what makes the response defensible."
-      }
-    ]
-  },
-  {
-    "slug": "acc-11",
-    "number": 11,
-    "title": "The junior's error",
-    "level": "intermediate",
-    "summary": "A newly assigned officer submits a report with a factual error about the time of an incident. You notice it after the report has been received.",
-    "situation": "A newly assigned officer submits a report with a factual error about the time of an incident. You notice it after the report has been received.",
-    "recommended_summary": "Tell the officer about the error and help them submit a documented correction through the proper channel, informing your supervisor if the rules require.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Tell the officer about the error and help them submit a documented correction through the proper channel, informing your supervisor if the rules require.",
-        "best": true,
-        "outcome": "The junior owns the correction, the original stays visible, and the record going forward is accurate.",
-        "principle": "Accountability is shared. Help the junior own the correction, keep the original visible, and make sure the record that goes forward is accurate."
-      },
-      {
-        "label": "Fix the time in the system yourself.",
-        "best": false,
-        "outcome": "Editing another officer's report removes their accountability and changes the official record without a trace.",
-        "principle": "Accountability is shared. Help the junior own the correction, keep the original visible, and make sure the record that goes forward is accurate."
-      },
-      {
-        "label": "Leave it; it is their report.",
-        "best": false,
-        "outcome": "A known error in a received report can affect later decisions and hearings.",
-        "principle": "Accountability is shared. Help the junior own the correction, keep the original visible, and make sure the record that goes forward is accurate."
-      },
-      {
-        "label": "Report them to the supervisor without speaking to them first.",
-        "best": false,
-        "outcome": "A correctable mistake does not need escalation first, and it denies the officer a chance to fix it.",
-        "principle": "Accountability is shared. Help the junior own the correction, keep the original visible, and make sure the record that goes forward is accurate."
-      }
-    ]
-  },
-  {
-    "slug": "acc-12",
-    "number": 12,
-    "title": "The off-duty collision",
-    "level": "intermediate",
-    "summary": "Driving home after shift, you witness a collision. Two people are injured. You are unarmed, in civilian clothes, and off duty.",
-    "situation": "Driving home after shift, you witness a collision. Two people are injured. You are unarmed, in civilian clothes, and off duty.",
-    "recommended_summary": "Stop safely, call emergency services, give first aid within your training, make the scene safe, stay to give a statement, and inform your unit.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Drive on; you are off duty and unarmed.",
-        "best": false,
-        "outcome": "The duty to help injured people does not end with your shift.",
-        "principle": "Being off duty changes your equipment, not your obligations. Act within your training, get professional help moving, and make sure your own account of what you did is on record."
-      },
-      {
-        "label": "Stop only to film the scene for evidence.",
-        "best": false,
-        "outcome": "Evidence matters, but getting help and treating the injured come first.",
-        "principle": "Being off duty changes your equipment, not your obligations. Act within your training, get professional help moving, and make sure your own account of what you did is on record."
-      },
-      {
-        "label": "Wait for a uniformed officer to arrive and stay in your car.",
-        "best": false,
-        "outcome": "Delay can cost lives.",
-        "principle": "Being off duty changes your equipment, not your obligations. Act within your training, get professional help moving, and make sure your own account of what you did is on record."
-      },
-      {
-        "label": "Stop safely, call emergency services, give first aid within your training, make the scene safe, stay to give a statement, and inform your unit.",
-        "best": true,
-        "outcome": "You act within your training, get professional help moving, and put your own account on record.",
-        "principle": "Being off duty changes your equipment, not your obligations. Act within your training, get professional help moving, and make sure your own account of what you did is on record."
-      }
-    ]
-  },
-  {
-    "slug": "acc-13",
-    "number": 13,
-    "title": "The post after a long shift",
-    "level": "intermediate",
-    "summary": "After a difficult arrest, you post a general comment online about people who think rules do not apply to them. Comments quickly refer to the case.",
-    "situation": "After a difficult arrest, you post a general comment online about people who think rules do not apply to them. Comments quickly refer to the case.",
-    "recommended_summary": "Delete the post, tell your supervisor it was made and why it may be connected to the case, and stop commenting.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Leave it; it did not name anyone.",
-        "best": false,
-        "outcome": "Comments are already linking it to the case, so its effect is on the case whatever you meant.",
-        "principle": "Online posts can be read as official statements. Remove it, disclose it so the unit can manage any effect on the case, and keep personal frustration out of public spaces."
-      },
-      {
-        "label": "Delete the post, tell your supervisor it was made and why it may be connected to the case, and stop commenting.",
-        "best": true,
-        "outcome": "You remove it, disclose it, and let the unit manage any effect on the case.",
-        "principle": "Online posts can be read as official statements. Remove it, disclose it so the unit can manage any effect on the case, and keep personal frustration out of public spaces."
-      },
-      {
-        "label": "Reply to the comments to clarify you were not talking about the case.",
-        "best": false,
-        "outcome": "Engaging adds to the thread and ties you more closely to the case.",
-        "principle": "Online posts can be read as official statements. Remove it, disclose it so the unit can manage any effect on the case, and keep personal frustration out of public spaces."
-      },
-      {
-        "label": "Switch your account to private.",
-        "best": false,
-        "outcome": "Existing screenshots remain, and your unit still does not know.",
-        "principle": "Online posts can be read as official statements. Remove it, disclose it so the unit can manage any effect on the case, and keep personal frustration out of public spaces."
-      }
-    ]
-  },
-  {
-    "slug": "acc-14",
-    "number": 14,
-    "title": "The key that was not logged",
-    "level": "intermediate",
-    "summary": "At the end of your shift the armory key is handed directly to the next officer in the corridor, without the key log being updated.",
-    "situation": "At the end of your shift the armory key is handed directly to the next officer in the corridor, without the key log being updated.",
-    "recommended_summary": "Call the officer back, log the transfer together with the correct time, and tell your supervisor if the gap could matter.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Update the log tomorrow from memory.",
-        "best": false,
-        "outcome": "A log written later from memory does not show what actually happened at handover.",
-        "principle": "Chain-of-custody logs work only when every handover is recorded when it happens. If one is missed, fix it with an honest entry rather than leaving a gap."
-      },
-      {
-        "label": "Leave it; both of you know who has the key.",
-        "best": false,
-        "outcome": "The log is for everyone else, including when something goes missing.",
-        "principle": "Chain-of-custody logs work only when every handover is recorded when it happens. If one is missed, fix it with an honest entry rather than leaving a gap."
-      },
-      {
-        "label": "Call the officer back, log the transfer together with the correct time, and tell your supervisor if the gap could matter.",
-        "best": true,
-        "outcome": "The gap is closed with an honest entry made as close to the event as possible.",
-        "principle": "Chain-of-custody logs work only when every handover is recorded when it happens. If one is missed, fix it with an honest entry rather than leaving a gap."
-      },
-      {
-        "label": "Ask the next officer to log it whenever they get to it.",
-        "best": false,
-        "outcome": "You handed the key over, so the record of that handover is yours.",
-        "principle": "Chain-of-custody logs work only when every handover is recorded when it happens. If one is missed, fix it with an honest entry rather than leaving a gap."
-      }
-    ]
-  },
-  {
-    "slug": "acc-15",
-    "number": 15,
-    "title": "The journalist's call",
-    "level": "intermediate",
-    "summary": "A reporter calls the station asking about an incident that is still being investigated. You are the only officer present.",
-    "situation": "A reporter calls the station asking about an incident that is still being investigated. You are the only officer present.",
-    "recommended_summary": "Say you cannot discuss an ongoing investigation, give the contact for the unit's authorised spokesperson, and log the call.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Say you cannot discuss an ongoing investigation, give the contact for the unit's authorised spokesperson, and log the call.",
-        "best": true,
-        "outcome": "You stay courteous, protect the investigation, and leave a record of the contact.",
-        "principle": "Speaking for the organisation is a designated duty. Politely routing the question to the right person protects the investigation and respects the public's right to be informed through proper channels."
-      },
-      {
-        "label": "Share basic details off the record to be helpful.",
-        "best": false,
-        "outcome": "Nothing is off the record, and unreleased details can damage the investigation and the people involved.",
-        "principle": "Speaking for the organisation is a designated duty. Politely routing the question to the right person protects the investigation and respects the public's right to be informed through proper channels."
-      },
-      {
-        "label": "Confirm the name of the person involved, since it will be public soon.",
-        "best": false,
-        "outcome": "Premature naming can harm people who are never charged and compromise the case.",
-        "principle": "Speaking for the organisation is a designated duty. Politely routing the question to the right person protects the investigation and respects the public's right to be informed through proper channels."
-      },
-      {
-        "label": "Hang up without a word.",
-        "best": false,
-        "outcome": "It is discourteous, gives the reporter nobody to ask, and leaves no record of the call.",
-        "principle": "Speaking for the organisation is a designated duty. Politely routing the question to the right person protects the investigation and respects the public's right to be informed through proper channels."
-      }
-    ]
-  },
-  {
-    "slug": "acc-16",
-    "number": 16,
-    "title": "The wrong person stopped",
-    "level": "intermediate",
-    "summary": "You stop a man matching a description, and a check shows he is not the suspect. He is upset and has missed his bus.",
-    "situation": "You stop a man matching a description, and a check shows he is not the suspect. He is upset and has missed his bus.",
-    "recommended_summary": "Explain why he was stopped, apologise for the inconvenience, record the stop accurately, and offer reasonable help such as a note confirming his delay.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Let him go without any explanation.",
-        "best": false,
-        "outcome": "He was stopped on suspicion and deserves to know why and that it is over.",
-        "principle": "A stop that turns out to be mistaken is still an exercise of authority. Explain it, record it, and treat the person with courtesy. Accurate records of mistaken stops are what let a unit learn from them."
-      },
-      {
-        "label": "Delete the stop from the log since there is no suspect.",
-        "best": false,
-        "outcome": "Stops are recorded whatever the outcome. Deleting hides how often people are stopped and why.",
-        "principle": "A stop that turns out to be mistaken is still an exercise of authority. Explain it, record it, and treat the person with courtesy. Accurate records of mistaken stops are what let a unit learn from them."
-      },
-      {
-        "label": "Tell him he can complain if he is unhappy.",
-        "best": false,
-        "outcome": "This is dismissive and puts the burden on him.",
-        "principle": "A stop that turns out to be mistaken is still an exercise of authority. Explain it, record it, and treat the person with courtesy. Accurate records of mistaken stops are what let a unit learn from them."
-      },
-      {
-        "label": "Explain why he was stopped, apologise for the inconvenience, record the stop accurately, and offer reasonable help such as a note confirming his delay.",
-        "best": true,
-        "outcome": "He is treated with courtesy and the record stays complete.",
-        "principle": "A stop that turns out to be mistaken is still an exercise of authority. Explain it, record it, and treat the person with courtesy. Accurate records of mistaken stops are what let a unit learn from them."
-      }
-    ]
-  },
-  {
-    "slug": "acc-17",
-    "number": 17,
-    "title": "The backlog at close of shift",
-    "level": "advanced",
-    "summary": "Your supervisor, under pressure from above, asks the team to clear the day's report backlog by signing each other's entries as verified without reading them.",
-    "situation": "Your supervisor, under pressure from above, asks the team to clear the day's report backlog by signing each other's entries as verified without reading them.",
-    "recommended_summary": "Decline to sign entries you have not read, tell your supervisor that verification means reading, and offer to prioritise and report the backlog honestly.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Sign the entries to meet the deadline; the supervisor asked.",
-        "best": false,
-        "outcome": "A 'verified' signature means you read it. Signing unread entries is a false statement.",
-        "principle": "Pressure from above does not change what a signature means. State the standard calmly, offer a workable alternative, and escalate if the instruction stands."
-      },
-      {
-        "label": "Decline to sign entries you have not read, tell your supervisor that verification means reading, and offer to prioritise and report the backlog honestly.",
-        "best": true,
-        "outcome": "You hold the standard, offer a workable alternative, and keep the pressure visible.",
-        "principle": "Pressure from above does not change what a signature means. State the standard calmly, offer a workable alternative, and escalate if the instruction stands."
-      },
-      {
-        "label": "Skim each entry quickly and sign them all.",
-        "best": false,
-        "outcome": "A skim is not verification, and any errors will carry your name.",
-        "principle": "Pressure from above does not change what a signature means. State the standard calmly, offer a workable alternative, and escalate if the instruction stands."
-      },
-      {
-        "label": "Sign them, but keep a private note that you were told to.",
-        "best": false,
-        "outcome": "A private note does not change the official record or protect anyone from the false entries.",
-        "principle": "Pressure from above does not change what a signature means. State the standard calmly, offer a workable alternative, and escalate if the instruction stands."
-      }
-    ]
-  },
-  {
-    "slug": "acc-18",
-    "number": 18,
-    "title": "The instruction that was only spoken",
-    "level": "advanced",
-    "summary": "A supervisor tells you verbally to drop a case and pursue a different lead. Later, asked about the change, the supervisor says they never gave that instruction.",
-    "situation": "A supervisor tells you verbally to drop a case and pursue a different lead. Later, asked about the change, the supervisor says they never gave that instruction.",
-    "recommended_summary": "Write down now what was said, when and by whom, send it to the supervisor to confirm, and ask for key instructions in writing from now on.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Argue with the supervisor in front of the team.",
-        "best": false,
-        "outcome": "This turns a record problem into a conflict and does not fix the record.",
-        "principle": "Verbal instructions leave no trail. A dated note and a confirming message are neutral and protect everyone, including the supervisor. Escalate if the disagreement continues."
-      },
-      {
-        "label": "Accept the blame; it is their word against yours.",
-        "best": false,
-        "outcome": "A simple written record could have protected both you and the case.",
-        "principle": "Verbal instructions leave no trail. A dated note and a confirming message are neutral and protect everyone, including the supervisor. Escalate if the disagreement continues."
-      },
-      {
-        "label": "Write down now what was said, when and by whom, send it to the supervisor to confirm, and ask for key instructions in writing from now on.",
-        "best": true,
-        "outcome": "A dated note and a confirming message are neutral, and they protect everyone.",
-        "principle": "Verbal instructions leave no trail. A dated note and a confirming message are neutral and protect everyone, including the supervisor. Escalate if the disagreement continues."
-      },
-      {
-        "label": "Pretend nothing was said and go back to the original lead.",
-        "best": false,
-        "outcome": "Silently reversing course leaves the case in confusion and you exposed.",
-        "principle": "Verbal instructions leave no trail. A dated note and a confirming message are neutral and protect everyone, including the supervisor. Escalate if the disagreement continues."
-      }
-    ]
-  },
-  {
-    "slug": "acc-19",
-    "number": 19,
-    "title": "The withdrawn complaint",
-    "level": "advanced",
-    "summary": "A complainant returns and asks to withdraw a report of domestic violence, saying the family has resolved things. She is accompanied by the respondent's relative.",
-    "situation": "A complainant returns and asks to withdraw a report of domestic violence, saying the family has resolved things. She is accompanied by the respondent's relative.",
-    "recommended_summary": "Speak with her separately and privately, record her reasons in her own words, assess her safety, follow the protocol for withdrawals, and refer her to the protection desk.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Speak with her separately and privately, record her reasons in her own words, assess her safety, follow the protocol for withdrawals, and refer her to the protection desk.",
-        "best": true,
-        "outcome": "She is heard away from any pressure, her words are on record, and her safety is checked before anything is closed.",
-        "principle": "Accountability includes the person who may be under pressure. Separate her from the influence, record in her own words, check the risk, and follow the written protocol before any decision to close."
-      },
-      {
-        "label": "Accept the withdrawal and close the file.",
-        "best": false,
-        "outcome": "A withdrawal does not automatically end a case, especially when safety may be at risk.",
-        "principle": "Accountability includes the person who may be under pressure. Separate her from the influence, record in her own words, check the risk, and follow the written protocol before any decision to close."
-      },
-      {
-        "label": "Let the relative explain on her behalf.",
-        "best": false,
-        "outcome": "This puts the respondent's side in control of her words.",
-        "principle": "Accountability includes the person who may be under pressure. Separate her from the influence, record in her own words, check the risk, and follow the written protocol before any decision to close."
-      },
-      {
-        "label": "Refuse to take any statement from her.",
-        "best": false,
-        "outcome": "She has the right to be heard and to change her mind. Refusing leaves her with no record and no help.",
-        "principle": "Accountability includes the person who may be under pressure. Separate her from the influence, record in her own words, check the risk, and follow the written protocol before any decision to close."
-      }
-    ]
-  },
-  {
-    "slug": "acc-20",
-    "number": 20,
-    "title": "The drive home someone complained about",
-    "level": "advanced",
-    "summary": "A resident files a complaint that a marked unit drove too fast in their street. You are not sure whether it was your vehicle or the other patrol car that night.",
-    "situation": "A resident files a complaint that a marked unit drove too fast in their street. You are not sure whether it was your vehicle or the other patrol car that night.",
-    "recommended_summary": "Tell your supervisor you are unsure, help check the vehicle logs and tracking data, and cooperate fully with the review.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Deny it, since you cannot remember speeding.",
-        "best": false,
-        "outcome": "A denial you cannot support is a false statement.",
-        "principle": "Saying 'I am not sure' is honest and complete. Let the records settle it. If it was you, own it; if it was not, the facts will show."
-      },
-      {
-        "label": "Say it must have been the other car.",
-        "best": false,
-        "outcome": "Guessing shifts blame without evidence.",
-        "principle": "Saying 'I am not sure' is honest and complete. Let the records settle it. If it was you, own it; if it was not, the facts will show."
-      },
-      {
-        "label": "Adjust the vehicle log so it shows the route at a lawful speed.",
-        "best": false,
-        "outcome": "Altering records is serious misconduct and defeats the review.",
-        "principle": "Saying 'I am not sure' is honest and complete. Let the records settle it. If it was you, own it; if it was not, the facts will show."
-      },
-      {
-        "label": "Tell your supervisor you are unsure, help check the vehicle logs and tracking data, and cooperate fully with the review.",
-        "best": true,
-        "outcome": "Honest uncertainty plus full cooperation lets the records settle it.",
-        "principle": "Saying 'I am not sure' is honest and complete. Let the records settle it. If it was you, own it; if it was not, the facts will show."
-      }
-    ]
-  }
+    {
+        "slug": "acc-01",
+        "number": 1,
+        "title": "The password on the desk",
+        "level": "foundation",
+        "summary": "You keep your system password written on a note stuck under your keyboard so you can log in quickly during busy shifts. A visitor is left alone in the office for a few minutes.",
+        "situation": "You are handling the password on the desk during your shift. You keep your system password written on a note stuck under your keyboard so you can log in quickly during busy shifts. A visitor is left alone in the office for a few minutes.",
+        "recommended_summary": "Destroy the note, change the password if anyone could have seen it, and lock your screen every time you step away.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Destroy the note, change the password if anyone could have seen it, and lock your screen every time you step away.",
+                "best": true,
+                "outcome": "Removing the written copy and locking your session keeps the credential in your head and your actions your own.",
+                "principle": "Every action taken under your login is attributed to you. Protecting the credential is part of owning your decisions, and the safest record is one nobody else could have written."
+            },
+            {
+                "label": "Turn the password note face down while the visitor is in the office, then keep using it until you can memorise it.",
+                "best": false,
+                "outcome": "The visitor could still see or photograph the note, so the password remains exposed.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Ask the visitor to leave before securing your login, but leave the note under the keyboard until after the next patrol briefing.",
+                "best": false,
+                "outcome": "Waiting leaves the credential accessible after the visitor has been alone in the office.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Let a colleague handle password on the desk informally without checking the relevant log or written record. You keep your system password.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-02",
+        "number": 2,
+        "title": "The complaint under the wrong heading",
+        "level": "foundation",
+        "summary": "A walk-in complaint about a neighbour's threats is entered in the blotter as a request for assistance. The complainant leaves without receiving a reference number.",
+        "situation": "You are handling the complaint under the wrong heading during your shift. A walk-in complaint about a neighbour's threats is entered in the blotter as a request for assistance. The complainant leaves without receiving a reference number.",
+        "recommended_summary": "Amend the entry to the correct heading with a dated correction note, then contact the complainant with the reference number.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Delete the assistance entry and create a new threats complaint without recording the correction in the complainant's file at handover today.",
+                "best": false,
+                "outcome": "Removing the first entry erases the audit trail and can make the complainant's report harder to verify.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Call the complainant with an update but leave the incorrect heading and missing reference number unchanged in the blotter.",
+                "best": false,
+                "outcome": "Contact is helpful, but the official entry remains misclassified and cannot be tracked correctly.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Amend the entry to the correct heading with a dated correction note, then contact the complainant with the reference number.",
+                "best": true,
+                "outcome": "The record is corrected openly and the person affected gets what they were owed.",
+                "principle": "A record that holds up under review shows the correction, not just the final state. Fix it openly, tell the person affected, and make sure the trail shows the change."
+            },
+            {
+                "label": "Let a colleague handle complaint under the wrong heading informally without checking the relevant log or written record. A walk-in.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-03",
+        "number": 3,
+        "title": "The equipment log",
+        "level": "foundation",
+        "summary": "At handover you notice one radio is missing from the rack. The previous shift's log shows it returned and signed in.",
+        "situation": "You are handling the equipment log during your shift. At handover you notice one radio is missing from the rack. The previous shift's log shows it returned and signed in.",
+        "recommended_summary": "Report the discrepancy to your supervisor now, note in the handover log that the radio is not in the rack, and start a search.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Sign the radio rack as complete and search for the missing unit after the next team takes over, before writing the handover note.",
+                "best": false,
+                "outcome": "The handover would falsely confirm the radio is present and shift an unresolved risk to others.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Borrow a radio from another unit to fill the rack without updating either equipment log, then return it before shift end and do not report the swap.",
+                "best": false,
+                "outcome": "An undocumented swap hides the missing radio and creates a second inventory discrepancy.",
+                "principle": "Property handling"
+            },
+            {
+                "label": "Report the discrepancy to your supervisor now, note in the handover log that the radio is not in the rack, and start a search.",
+                "best": true,
+                "outcome": "You record what you actually found and put the problem in front of someone who can resolve it.",
+                "principle": "Handover signatures are statements of fact. Report what you actually found, leave earlier entries untouched, and let the discrepancy be resolved through the proper channel."
+            },
+            {
+                "label": "Let a colleague handle equipment log informally without checking the relevant log or written record. At handover you notice one radio is missing from.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-04",
+        "number": 4,
+        "title": "The deadline that slipped",
+        "level": "foundation",
+        "summary": "A document due at noon is still incomplete at 2 p.m. because you misread the schedule. No one has asked about it yet.",
+        "situation": "You are handling the deadline that slipped during your shift. A document due at noon is still incomplete at 2 p.m. because you misread the schedule. No one has asked about it yet.",
+        "recommended_summary": "Tell your supervisor now, give a realistic completion time, and finish as soon as possible.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Tell your supervisor now, give a realistic completion time, and finish as soon as possible.",
+                "best": true,
+                "outcome": "Early disclosure lets others adjust and shows you own the mistake.",
+                "principle": "Accountability starts before anyone asks. Early disclosure lets others adjust, and it keeps a small mistake from turning into a question about honesty."
+            },
+            {
+                "label": "Finish the overdue document quietly and submit it with the noon date so the schedule appears met.",
+                "best": false,
+                "outcome": "Backdating conceals the delay and makes the official timeline unreliable.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Wait until your supervisor asks, then explain that the schedule was unclear and request more time.",
+                "best": false,
+                "outcome": "Waiting delays notice of a missed deadline and gives no realistic completion plan.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Let a colleague handle deadline that slipped informally without checking the relevant log or written record.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-05",
+        "number": 5,
+        "title": "The missing signature",
+        "level": "foundation",
+        "summary": "A report requires a supervisor's signature. The supervisor is on leave for three days and the report is due today.",
+        "situation": "You are handling the missing signature during your shift. A report requires a supervisor's signature. The supervisor is on leave for three days and the report is due today.",
+        "recommended_summary": "Submit on time with a note that the supervisor is on leave, and ask the designated officer-in-charge to sign or approve an extension.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Write the absent supervisor's name on the report so the file can be submitted before today's deadline, without confirming who can authorise it.",
+                "best": false,
+                "outcome": "Signing for someone else falsely records approval and bypasses the designated alternate.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Submit on time with a note that the supervisor is on leave, and ask the designated officer-in-charge to sign or approve an extension.",
+                "best": true,
+                "outcome": "You use the delegation the unit already has and the reason for the change is on record.",
+                "principle": "Authority can be delegated; signatures cannot be borrowed. Use the delegation your unit already has, and make the reason for any change visible."
+            },
+            {
+                "label": "Submit the unsigned report without a note and let the receiving desk decide whether to accept it after today's deadline, rather than contact the officer-in-charge.",
+                "best": false,
+                "outcome": "The missing approval is left unexplained, so the report may be rejected or treated as complete.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Let a colleague handle missing signature informally without checking the relevant log or written record. A report requires a supervisor's signature. The supervisor.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Speaking up"
+            }
+        ]
+    },
+    {
+        "slug": "acc-06",
+        "number": 6,
+        "title": "The dropped radio",
+        "level": "foundation",
+        "summary": "During a foot chase your radio falls and the antenna cracks. It still switches on but transmission is intermittent. The next shift is short of units.",
+        "situation": "You are handling the dropped radio during your shift. During a foot chase your radio falls and the antenna cracks. It still switches on but transmission is intermittent. The next shift is short of units.",
+        "recommended_summary": "Report the damage to your supervisor now, tag the radio as defective, and request a replacement.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Report the damage to your supervisor now, tag the radio as defective, and request a replacement.",
+                "best": true,
+                "outcome": "The fault is on record, the radio is out of service, and the shortage can be handled openly.",
+                "principle": "Accidents happen in the field; hiding them is a choice. Prompt reporting protects the next shift, and a shortage of units is a reason to speed up the replacement, not to keep a faulty radio in service."
+            },
+            {
+                "label": "Keep using the radio with the cracked antenna and record the intermittent signal only at handover.",
+                "best": false,
+                "outcome": "The next unit may rely on defective equipment before the fault is recorded or replaced.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Swap radios with the neighbouring unit quietly so your short shift still has working equipment, without permission.",
+                "best": false,
+                "outcome": "An unlogged swap hides the defect and leaves both unit inventories inaccurate.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Let a colleague handle dropped radio informally without checking the relevant log or written record. During.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-07",
+        "number": 7,
+        "title": "The overlapping detail",
+        "level": "foundation",
+        "summary": "You accept a paid security detail on Saturday, then realise it overlaps with a training day you already confirmed.",
+        "situation": "You are handling the overlapping detail during your shift. You accept a paid security detail on Saturday, then realise it overlaps with a training day you already confirmed.",
+        "recommended_summary": "Tell the client and your unit as soon as possible, check the rules on outside work, and keep the training day you confirmed first.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Work the paid Saturday detail and ask the training officer to mark your attendance from the roster for the day you miss.",
+                "best": false,
+                "outcome": "That records training you did not attend and conceals the conflict between commitments.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Tell the client and your unit as soon as possible, check the rules on outside work, and keep the training day you confirmed first.",
+                "best": true,
+                "outcome": "Early notice gives the client time to find a replacement and keeps both commitments honest.",
+                "principle": "Double-booking is an ordinary mistake; concealing it is not. Give the people you will let down as much notice as you can, and keep the commitment you confirmed first."
+            },
+            {
+                "label": "Tell the client about the training clash but keep both bookings until someone cancels, without telling your unit which commitment you will honour before Saturday's handover.",
+                "best": false,
+                "outcome": "Disclosure without resolving the overlap leaves both commitments at risk of being missed.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Let a colleague handle overlapping detail informally without checking the relevant log or written record. You accept a paid security detail on Saturday, then.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-08",
+        "number": 8,
+        "title": "The lookup that was not asked for",
+        "level": "intermediate",
+        "summary": "A colleague asks you to look up a person's address in the records system 'just to check something'. There is no case number and no official purpose. You have system access; they do not.",
+        "situation": "You are handling the lookup that was not asked for during your shift. A colleague asks you to look up a person's address in the records system 'just to check something'. There is no case number and no official purpose. You have system access; they do not.",
+        "recommended_summary": "Decline, explain that records access needs a case number and an official purpose, and suggest they make a formal request.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Decline, explain that records access needs a case number and an official purpose, and suggest they make a formal request.",
+                "best": true,
+                "outcome": "You protect the data subject and the colleague gets a legitimate route.",
+                "principle": "System access is granted for official purposes and every lookup is logged against your name. 'Just to check' is not a purpose. Declining politely and pointing to the formal route protects the person whose data it is."
+            },
+            {
+                "label": "Use your login to check the address and send the colleague only the result, not a screenshot, through their personal phone.",
+                "best": false,
+                "outcome": "Access still lacks a case number and official purpose, even if the record is not copied.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Ask the colleague to provide a case number later, then look up the address now on their behalf to save time.",
+                "best": false,
+                "outcome": "A possible future case reference does not authorise access before a valid purpose exists.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Let a colleague handle lookup that was not asked for informally without checking the relevant log or written record.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-09",
+        "number": 9,
+        "title": "The camera that stayed off",
+        "level": "intermediate",
+        "summary": "Responding to a heated argument, you forgot to activate your body-worn camera until the encounter was nearly over. Nothing improper occurred.",
+        "situation": "You are handling the camera that stayed off during your shift. Responding to a heated argument, you forgot to activate your body-worn camera until the encounter was nearly over. Nothing improper occurred.",
+        "recommended_summary": "Report in writing that the camera was activated late, state when and why, make sure the existing footage is preserved, and follow the unit's procedure.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Leave the late activation out of your report because the argument ended safely and no one complained during the call at handover.",
+                "best": false,
+                "outcome": "The recording gap remains unexplained and the review lacks an accurate account of when filming began.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Report in writing that the camera was activated late, state when and why, make sure the existing footage is preserved, and follow the unit's procedure.",
+                "best": true,
+                "outcome": "The written account and the footage can now be read together honestly.",
+                "principle": "A gap in a recording is not a violation by itself; an unexplained or concealed gap is a problem. State plainly what happened so the report and the footage can be read together."
+            },
+            {
+                "label": "Describe the camera as active from the start so the report matches the usual recording procedure and avoids drawing attention to the delayed activation at handover.",
+                "best": false,
+                "outcome": "That would falsely claim footage exists for an unrecorded part of the encounter.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Let a colleague handle camera that stayed off informally without checking the relevant log or written record. Responding to a heated argument, you forgot to.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Accountability"
+            }
+        ]
+    },
+    {
+        "slug": "acc-10",
+        "number": 10,
+        "title": "The message to the wrong group",
+        "level": "intermediate",
+        "summary": "You send a message with a resident's name and address to a 40-member group chat instead of the two-person unit chat.",
+        "situation": "You are handling the message to the wrong group during your shift. You send a message with a resident's name and address to a 40-member group chat instead of the two-person unit chat.",
+        "recommended_summary": "Delete it if you can, ask members to delete it, and report the mistake to your supervisor straight away so the resident can be protected and informed as policy requires.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Delete it if you can, ask members to delete it, and report the mistake to your supervisor straight away so the resident can be protected and informed as policy requires.",
+                "best": true,
+                "outcome": "The spread is limited and the right people can act on the data exposure.",
+                "principle": "Mistakes with personal data are reported, not managed privately. Prompt reporting lets the unit limit the spread and inform the resident, which is what makes the response defensible."
+            },
+            {
+                "label": "Delete the resident's address from the group chat and wait to see whether anyone saved the message, since only two people in the unit chat needed the location before calling your supervisor.",
+                "best": false,
+                "outcome": "Quiet deletion does not notify the supervisor or support the required response to the disclosure.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Send the forty-member chat a second message naming the resident and asking everyone to delete both posts, then wait for replies before notifying your supervisor or alerting the resident.",
+                "best": false,
+                "outcome": "Repeating the identifying details exposes the resident further while trying to contain the first disclosure.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Let a colleague handle message to the wrong group informally without checking the relevant log or written record. You send a message with a resident's name and address to a.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-11",
+        "number": 11,
+        "title": "The junior's error",
+        "level": "intermediate",
+        "summary": "A newly assigned officer submits a report with a factual error about the time of an incident. You notice it after the report has been received.",
+        "situation": "You are handling the junior's error during your shift. A newly assigned officer submits a report with a factual error about the time of an incident. You notice it after the report has been received.",
+        "recommended_summary": "Tell the officer about the error and help them submit a documented correction through the proper channel, informing your supervisor if the rules require.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Correct the received report's incident time yourself in the system and tell the new officer afterward, before the receiving desk checks the filed correction today.",
+                "best": false,
+                "outcome": "Changing another officer's filed report without its correction process breaks the audit trail.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Tell your supervisor the new officer made an error, but do not help correct the filed report because the desk has already accepted it.",
+                "best": false,
+                "outcome": "Escalation alone leaves the incorrect time in the record and does not guide a proper amendment.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Tell the officer about the error and help them submit a documented correction through the proper channel, informing your supervisor if the rules require.",
+                "best": true,
+                "outcome": "The junior owns the correction, the original stays visible, and the record going forward is accurate.",
+                "principle": "Accountability is shared. Help the junior own the correction, keep the original visible, and make sure the record that goes forward is accurate."
+            },
+            {
+                "label": "Let a colleague handle junior's error informally without checking the relevant log or written record. A newly assigned officer submits a report with a.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-12",
+        "number": 12,
+        "title": "The off-duty collision",
+        "level": "intermediate",
+        "summary": "Driving home after shift, you witness a collision. Two people are injured. You are unarmed, in civilian clothes, and off duty.",
+        "situation": "You are handling the off-duty collision during your shift. Driving home after shift, you witness a collision. Two people are injured. You are unarmed, in civilian clothes, and off duty.",
+        "recommended_summary": "Stop safely, call emergency services, give first aid within your training, make the scene safe, stay to give a statement, and inform your unit.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Drive past the collision because you are off duty and unarmed, then call the station after you finish the trip home and report the injuries from memory.",
+                "best": false,
+                "outcome": "The injured people need timely emergency assistance, and a delayed report leaves the scene unsupported.",
+                "principle": "Proportionate response"
+            },
+            {
+                "label": "Stop safely, call emergency services, give first aid within your training, make the scene safe, stay to give a statement, and inform your unit.",
+                "best": true,
+                "outcome": "You act within your training, get professional help moving, and put your own account on record.",
+                "principle": "Being off duty changes your equipment, not your obligations. Act within your training, get professional help moving, and make sure your own account of what you did is on record."
+            },
+            {
+                "label": "Stop to film the tricycle collision from your car and send the video to your unit for evidence, without calling emergency services first or approaching the injured people.",
+                "best": false,
+                "outcome": "Filming does not provide immediate aid and may expose injured people without helping secure the scene.",
+                "principle": "Respect for people"
+            },
+            {
+                "label": "Let a colleague handle off-duty collision informally without checking the relevant log or written record. Driving home after shift, you witness a collision. Two people are injured.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-13",
+        "number": 13,
+        "title": "The post after a long shift",
+        "level": "intermediate",
+        "summary": "After a difficult arrest, you post a general comment online about people who think rules do not apply to them. Comments quickly refer to the case.",
+        "situation": "You are handling the post after a long shift during your shift. After a difficult arrest, you post a general comment online about people who think rules do not apply to them. Comments quickly refer to the case.",
+        "recommended_summary": "Delete the post, tell your supervisor it was made and why it may be connected to the case, and stop commenting.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Delete the post, tell your supervisor it was made and why it may be connected to the case, and stop commenting.",
+                "best": true,
+                "outcome": "You remove it, disclose it, and let the unit manage any effect on the case.",
+                "principle": "Online posts can be read as official statements. Remove it, disclose it so the unit can manage any effect on the case, and keep personal frustration out of public spaces."
+            },
+            {
+                "label": "Reply to the comments that the post is not about the arrest, then leave the original wording online until the case concludes.",
+                "best": false,
+                "outcome": "The replies connect the post further to the case and keep the speculation visible.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Make the account private and stop replying, but do not tell your supervisor about the case references until the investigation ends officially.",
+                "best": false,
+                "outcome": "Privacy settings do not undo the existing comments or alert the unit to the disclosure risk.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Let a colleague handle post after a long shift informally without checking the relevant log or written record. After a difficult arrest,.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-14",
+        "number": 14,
+        "title": "The key that was not logged",
+        "level": "intermediate",
+        "summary": "At the end of your shift the armory key is handed directly to the next officer in the corridor, without the key log being updated.",
+        "situation": "You are handling the key that was not logged during your shift. At the end of your shift the armory key is handed directly to the next officer in the corridor, without the key log being updated.",
+        "recommended_summary": "Call the officer back, log the transfer together with the correct time, and tell your supervisor if the gap could matter.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Write the armory key transfer into the log tomorrow from memory after both shifts have left, and submit it as a complete record.",
+                "best": false,
+                "outcome": "A late entry may record the wrong time and cannot confirm the handover while both officers are present.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Call the officer back, log the transfer together with the correct time, and tell your supervisor if the gap could matter.",
+                "best": true,
+                "outcome": "The gap is closed with an honest entry made as close to the event as possible.",
+                "principle": "Chain-of-custody logs work only when every handover is recorded when it happens. If one is missed, fix it with an honest entry rather than leaving a gap."
+            },
+            {
+                "label": "Ask the next officer to add the key transfer to their log when they collect it later, rather than correcting your own log.",
+                "best": false,
+                "outcome": "That leaves the current gap open and shifts responsibility without verifying who has the key now.",
+                "principle": "Chain of custody"
+            },
+            {
+                "label": "Let a colleague handle key that was not logged informally without checking the relevant log or written record. At the end of your.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-15",
+        "number": 15,
+        "title": "The journalist's call",
+        "level": "intermediate",
+        "summary": "A reporter calls the station asking about an incident that is still being investigated. You are the only officer present.",
+        "situation": "You are handling the journalist's call during your shift. A reporter calls the station asking about an incident that is still being investigated. You are the only officer present.",
+        "recommended_summary": "Say you cannot discuss an ongoing investigation, give the contact for the unit's authorised spokesperson, and log the call.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Say you cannot discuss an ongoing investigation, give the contact for the unit's authorised spokesperson, and log the call.",
+                "best": true,
+                "outcome": "You stay courteous, protect the investigation, and leave a record of the contact.",
+                "principle": "Speaking for the organisation is a designated duty. Politely routing the question to the right person protects the investigation and respects the public's right to be informed through proper channels."
+            },
+            {
+                "label": "Give the reporter a few background details off the record, then direct them to the spokesperson before the evening broadcast.",
+                "best": false,
+                "outcome": "An off-record label does not authorise disclosure of facts about an active investigation.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "End the journalist's call without an explanation and make no note because no details were shared with the public or your unit.",
+                "best": false,
+                "outcome": "The call itself should be routed and logged so the authorised spokesperson can manage the inquiry.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Let a colleague handle journalist's call informally without checking the relevant log or written record. A reporter calls the station.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-16",
+        "number": 16,
+        "title": "The wrong person stopped",
+        "level": "intermediate",
+        "summary": "You stop a man matching a description, and a check shows he is not the suspect. He is upset and has missed his bus.",
+        "situation": "You are handling the wrong person stopped during your shift. You stop a man matching a description, and a check shows he is not the suspect. He is upset and has missed his bus.",
+        "recommended_summary": "Explain why he was stopped, apologise for the inconvenience, record the stop accurately, and offer reasonable help such as a note confirming his delay.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Let the man leave without explaining the stop because the check confirmed he was not the suspect, and do not record the mistaken identification in the patrol log.",
+                "best": false,
+                "outcome": "The mistaken stop still deserves a clear explanation and an accurate record of what occurred.",
+                "principle": "Respect for people"
+            },
+            {
+                "label": "Explain why he was stopped, apologise for the inconvenience, record the stop accurately, and offer reasonable help such as a note confirming his delay.",
+                "best": true,
+                "outcome": "He is treated with courtesy and the record stays complete.",
+                "principle": "A stop that turns out to be mistaken is still an exercise of authority. Explain it, record it, and treat the person with courtesy. Accurate records of mistaken stops are what let a unit learn from them."
+            },
+            {
+                "label": "Tell him to complain later if he is unhappy, then close the stop record without noting his missed bus or confirming his delay to his employer.",
+                "best": false,
+                "outcome": "Dismissing his concern offers no reasonable help and leaves the impact of the stop unrecorded.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Let a colleague handle wrong person stopped informally without checking the relevant log or written record. You stop a man matching a description, and a check.",
+                "best": false,
+                "outcome": "Informal help does not verify or repair the original record.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-17",
+        "number": 17,
+        "title": "The backlog at close of shift",
+        "level": "advanced",
+        "summary": "Your supervisor, under pressure from above, asks the team to clear the day's report backlog by signing each other's entries as verified without reading them.",
+        "situation": "You are handling the backlog at close of shift during your shift. Your supervisor, under pressure from above, asks the team to clear the day's report backlog by signing each other's entries as verified without reading them.",
+        "recommended_summary": "Decline to sign entries you have not read, tell your supervisor that verification means reading, and offer to prioritise and report the backlog honestly.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Skim each backlog report for names and dates, then sign the entries as verified before the deadline so the supervisor can report the backlog as cleared today.",
+                "best": false,
+                "outcome": "A quick scan is not verification, so errors and unsupported statements may still be certified.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Decline to sign entries you have not read, tell your supervisor that verification means reading, and offer to prioritise and report the backlog honestly.",
+                "best": true,
+                "outcome": "You hold the standard, offer a workable alternative, and keep the pressure visible.",
+                "principle": "Pressure from above does not change what a signature means. State the standard calmly, offer a workable alternative, and escalate if the instruction stands."
+            },
+            {
+                "label": "Sign as directed but keep a private note that your supervisor asked the team to do it, in case anyone later asks who approved the backlog.",
+                "best": false,
+                "outcome": "A private note does not correct the false verification or protect the public record.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Take the safe first step for backlog at close of shift, but omit the final verification or written handover. Your supervisor, under pressure from above, asks.",
+                "best": false,
+                "outcome": "The first step helps, but the missing verification or handover leaves the decision incomplete.",
+                "principle": "Accountability"
+            }
+        ]
+    },
+    {
+        "slug": "acc-18",
+        "number": 18,
+        "title": "The instruction that was only spoken",
+        "level": "advanced",
+        "summary": "A supervisor tells you verbally to drop a case and pursue a different lead. Later, asked about the change, the supervisor says they never gave that instruction.",
+        "situation": "You are handling the instruction that was only spoken during your shift. A supervisor tells you verbally to drop a case and pursue a different lead. Later, asked about the change, the supervisor says they never gave that instruction.",
+        "recommended_summary": "Write down now what was said, when and by whom, send it to the supervisor to confirm, and ask for key instructions in writing from now on.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Accept the supervisor's denial and return to the original lead without recording the earlier direction, because no one else can confirm the conversation and the case needs attention today.",
+                "best": false,
+                "outcome": "The disputed instruction and change of direction remain undocumented for any later review.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Ask a teammate to confirm what they heard, but avoid sending the supervisor a written account until the new lead produces evidence in the next few days.",
+                "best": false,
+                "outcome": "A colleague's memory cannot replace a timely record or confirmation through the proper channel.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Write down now what was said, when and by whom, send it to the supervisor to confirm, and ask for key instructions in writing from now on.",
+                "best": true,
+                "outcome": "A dated note and a confirming message are neutral, and they protect everyone.",
+                "principle": "Verbal instructions leave no trail. A dated note and a confirming message are neutral and protect everyone, including the supervisor. Escalate if the disagreement continues."
+            },
+            {
+                "label": "Take the safe first step for instruction that was only spoken, but omit the final verification or written handover. A supervisor tells you verbally to drop a.",
+                "best": false,
+                "outcome": "The first step helps, but the missing verification or handover leaves the decision incomplete.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-19",
+        "number": 19,
+        "title": "The withdrawn complaint",
+        "level": "advanced",
+        "summary": "A complainant returns and asks to withdraw a report of domestic violence, saying the family has resolved things. She is accompanied by the respondent's relative.",
+        "situation": "You are handling the withdrawn complaint during your shift. A complainant returns and asks to withdraw a report of domestic violence, saying the family has resolved things. She is accompanied by the respondent's relative.",
+        "recommended_summary": "Speak with her separately and privately, record her reasons in her own words, assess her safety, follow the protocol for withdrawals, and refer her to the protection desk.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Close the domestic violence report after she asks to withdraw, since the family says the dispute is resolved and the respondent's relative promises there will be no further argument at home.",
+                "best": false,
+                "outcome": "A withdrawal does not establish safety, and the respondent's relative may be influencing the decision.",
+                "principle": "Respect for people"
+            },
+            {
+                "label": "Let the respondent's relative explain why she wants to withdraw while she waits beside them, then rely on that account when updating the domestic violence file after the appointment ends.",
+                "best": false,
+                "outcome": "The relative cannot speak for her, and the shared conversation prevents a private safety check.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Speak with her separately and privately, record her reasons in her own words, assess her safety, follow the protocol for withdrawals, and refer her to the protection desk.",
+                "best": true,
+                "outcome": "She is heard away from any pressure, her words are on record, and her safety is checked before anything is closed.",
+                "principle": "Accountability includes the person who may be under pressure. Separate her from the influence, record in her own words, check the risk, and follow the written protocol before any decision to close."
+            },
+            {
+                "label": "Take the safe first step for withdrawn complaint, but omit the final verification or written handover. A complainant returns and asks to withdraw a report of domestic violence, saying the.",
+                "best": false,
+                "outcome": "The first step helps, but the missing verification or handover leaves the decision incomplete.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "acc-20",
+        "number": 20,
+        "title": "The drive home someone complained about",
+        "level": "advanced",
+        "summary": "A resident files a complaint that a marked unit drove too fast in their street. You are not sure whether it was your vehicle or the other patrol car that night.",
+        "situation": "You are handling the drive home someone complained about during your shift. A resident files a complaint that a marked unit drove too fast in their street. You are not sure whether it was your vehicle or the other patrol car that night.",
+        "recommended_summary": "Tell your supervisor you are unsure, help check the vehicle logs and tracking data, and cooperate fully with the review.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Deny driving too fast because you cannot remember the trip, and close the resident's complaint as mistaken without checking the tracking data.",
+                "best": false,
+                "outcome": "Uncertainty is not evidence that the complaint is wrong; the vehicle data should be checked.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Edit the patrol log to show a lawful route before the supervisor reviews the resident's complaint or checks the second unit's tracking data.",
+                "best": false,
+                "outcome": "Changing the log would falsify evidence and obstruct a fair review of the driving concern.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Tell your supervisor you are unsure, help check the vehicle logs and tracking data, and cooperate fully with the review.",
+                "best": true,
+                "outcome": "Honest uncertainty plus full cooperation lets the records settle it.",
+                "principle": "Saying 'I am not sure' is honest and complete. Let the records settle it. If it was you, own it; if it was not, the facts will show."
+            },
+            {
+                "label": "Take the safe first step for drive home someone complained about, but omit the final verification or written handover. A resident files.",
+                "best": false,
+                "outcome": "The first step helps, but the missing verification or handover leaves the decision incomplete.",
+                "principle": "Speaking up"
+            }
+        ]
+    }
 ]

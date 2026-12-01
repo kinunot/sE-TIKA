@@ -15,6 +15,7 @@ class UpdateProfileRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
+            'locale' => ['sometimes', 'nullable', 'in:en,tl'],
         ];
     }
 }

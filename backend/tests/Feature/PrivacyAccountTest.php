@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Models\UserAchievement;
 use App\Models\UserNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -68,6 +69,26 @@ class PrivacyAccountTest extends TestCase
         $this->patchJson('/api/v1/me', ['name' => '<script></script>'])
             ->assertUnprocessable()
             ->assertJsonValidationErrors('name');
+    }
+
+    public function test_locale_can_be_saved_as_tl_rejected_as_fr_and_requires_authentication(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user, 'web')
+            ->patchJson('/api/v1/me', ['name' => $user->name, 'locale' => 'tl'])
+            ->assertOk()
+            ->assertJsonPath('data.locale', 'tl');
+        $this->assertSame('tl', $user->fresh()->locale);
+
+        $this->actingAs($user, 'web')
+            ->patchJson('/api/v1/me', ['name' => $user->name, 'locale' => 'fr'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('locale');
+
+        Auth::forgetGuards();
+        $this->patchJson('/api/v1/me', ['name' => $user->name, 'locale' => 'tl'])
+            ->assertUnauthorized();
     }
 
     public function test_export_contains_only_the_authenticated_users_records(): void
@@ -238,6 +259,7 @@ class PrivacyAccountTest extends TestCase
         ];
 
         $this->actingAs($user, 'web')
+            ->withSession([])
             ->deleteJson('/api/v1/me', ['password' => 'Correct-Password-12345'])
             ->assertNoContent();
 

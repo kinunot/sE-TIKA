@@ -8,9 +8,10 @@ import type {
   KnowledgeFinish,
   KnowledgeStart,
 } from '../lib/types'
+import { useT } from '../i18n/LanguageContext'
 
-function formatDate(iso: string) {
-  return new Intl.DateTimeFormat('en-US', {
+function formatDate(iso: string, locale: string) {
+  return new Intl.DateTimeFormat(locale, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -18,6 +19,7 @@ function formatDate(iso: string) {
 }
 
 export default function Knowledge() {
+  const { t, locale } = useT()
   const queryClient = useQueryClient()
   const [resultId, setResultId] = useState<number | null>(null)
   const [questions, setQuestions] = useState<KnowledgeStart['questions']>([])
@@ -73,21 +75,21 @@ export default function Knowledge() {
     },
   })
 
-  if (knowledge.isLoading) return <p className="muted">Loading knowledge check...</p>
+  if (knowledge.isLoading) return <p className="muted">{t('knowledge_loading')}</p>
   if (knowledge.isError || !knowledge.data) {
-    return <p className="error">Could not load the knowledge check.</p>
+    return <p className="error">{t('knowledge_load_error')}</p>
   }
 
   if (result) {
     return (
       <div className="knowledge-page">
-        <span className="eyebrow">Result</span>
+        <span className="eyebrow">{t('knowledge_result')}</span>
         <section className="knowledge-result card">
           <h1>{result.score} of {result.total} correct ({result.percent}%)</h1>
-          <p className="muted">Your result is saved to your training records.</p>
+          <p className="muted">{t('knowledge_result_saved')}</p>
           <div className="btn-row">
-            <Link className="btn secondary" to="/records">My records</Link>
-            <Link className="btn" to="/training">Scenario training</Link>
+            <Link className="btn secondary" to="/records">{t('knowledge_my_records')}</Link>
+            <Link className="btn" to="/training">{t('knowledge_scenario_training')}</Link>
           </div>
         </section>
       </div>
@@ -107,16 +109,16 @@ export default function Knowledge() {
 
     return (
       <div className="knowledge-page">
-        <span className="eyebrow">Knowledge check</span>
+        <span className="eyebrow">{t('knowledge_title')}</span>
         <section className="knowledge-question card">
           <div className="question-heading">
-            <span>Question {questionIndex + 1} of {questions.length}</span>
+            <span>{t('knowledge_question', { current: questionIndex + 1, total: questions.length })}</span>
             <span>{questionIndex + 1}/{questions.length}</span>
           </div>
           <div
             className="meter knowledge-progress"
             role="progressbar"
-            aria-label="Knowledge check progress"
+            aria-label={t('knowledge_progress')}
             aria-valuemin={0}
             aria-valuemax={questions.length}
             aria-valuenow={questionIndex + 1}
@@ -153,7 +155,7 @@ export default function Knowledge() {
 
           {answer && (
             <div className={`answer-explanation ${answer.correct ? 'correct' : 'wrong'}`} role="status">
-              <strong>{answer.correct ? 'Correct' : 'Not quite'}</strong>
+              <strong>{answer.correct ? t('knowledge_correct') : t('knowledge_not_quite')}</strong>
               <p>{answer.explanation}</p>
             </div>
           )}
@@ -165,7 +167,7 @@ export default function Knowledge() {
               disabled={!answer || finish.isPending}
               onClick={nextQuestion}
             >
-              {isLast ? 'See result' : 'Next'} <span aria-hidden="true">→</span>
+              {isLast ? t('knowledge_see_result') : t('common_next')} <span aria-hidden="true">→</span>
             </button>
           </div>
         </section>
@@ -175,33 +177,30 @@ export default function Knowledge() {
 
   return (
     <div className="knowledge-page">
-      <span className="eyebrow">Knowledge check</span>
-      <h1>Check your understanding</h1>
-      <p className="lede">
-        A short set of questions on integrity, accountability and professional conduct.
-        You will see an explanation after each result.
-      </p>
+      <span className="eyebrow">{t('knowledge_title')}</span>
+      <h1>{t('knowledge_heading')}</h1>
+      <p className="lede">{t('knowledge_lede')}</p>
 
       <section className="knowledge-intro card">
-        <h2>{knowledge.data.questions} questions</h2>
-        <p className="muted">Roughly 5 minutes · no ranking</p>
+        <h2>{t('knowledge_questions', { count: knowledge.data.questions })}</h2>
+        <p className="muted">{t('knowledge_minutes')}</p>
         {start.isError && <p className="error" role="alert">{errorMessage(start.error)}</p>}
         <button type="button" className="btn" disabled={start.isPending} onClick={() => start.mutate()}>
-          {start.isPending ? 'Starting...' : 'Begin knowledge check'} <span aria-hidden="true">→</span>
+          {start.isPending ? t('knowledge_starting') : t('knowledge_begin')} <span aria-hidden="true">→</span>
         </button>
       </section>
 
       <section className="previous-results card">
-        <h2>Previous results</h2>
+        <h2>{t('knowledge_previous')}</h2>
         {knowledge.data.results.length === 0 ? (
-          <p className="muted">No knowledge checks completed yet.</p>
+          <p className="muted">{t('knowledge_no_results')}</p>
         ) : (
           <div className="result-history">
             {knowledge.data.results.map((item) => {
               const percent = item.total ? Math.round((item.score / item.total) * 100) : 0
               return (
                 <div className="result-row" key={item.id}>
-                  <span>{formatDate(item.completed_at)}</span>
+                  <span>{formatDate(item.completed_at, locale)}</span>
                   <strong>{item.score} of {item.total} ({percent}%)</strong>
                 </div>
               )

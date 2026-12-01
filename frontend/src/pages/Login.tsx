@@ -7,14 +7,15 @@ import { useAuth } from '../auth/AuthContext'
 import { errorMessage } from '../lib/api'
 import AuthShell from '../components/AuthShell'
 import PasswordField from '../components/PasswordField'
-
-const schema = z.object({
-  email: z.string().min(1, 'Email is required').email('Enter a valid email'),
-  password: z.string().min(1, 'Password is required'),
-})
-type Form = z.infer<typeof schema>
+import { useT } from '../i18n/LanguageContext'
 
 export default function Login() {
+  const { t } = useT()
+  const schema = z.object({
+    email: z.string().min(1, t('login_email_required')).email(t('login_email_valid')),
+    password: z.string().min(1, t('login_password_required')),
+  })
+  type Form = z.infer<typeof schema>
   const { user, login } = useAuth()
   const location = useLocation()
   const nav = useNavigate()
@@ -41,22 +42,22 @@ export default function Login() {
   return (
     <AuthShell>
       <form className="card auth" onSubmit={handleSubmit(onSubmit)} noValidate>
-        <span className="eyebrow">Secure access</span>
-        <h1>Sign in</h1>
-        <p className="lede small">Sign in to continue your ethics and professional standards training.</p>
+        <span className="eyebrow">{t('login_secure')}</span>
+        <h1>{t('login_heading')}</h1>
+        <p className="lede small">{t('login_lede')}</p>
         {notice && <p className="success-message" role="status">{notice}</p>}
         {error && <p className="error" role="alert">{error}</p>}
-        <label>Email<input type="email" autoComplete="email" {...register('email')} /></label>
+        <label>{t('login_email')}<input type="email" autoComplete="email" {...register('email')} /></label>
         {errors.email && <span className="error">{errors.email.message}</span>}
         <PasswordField
-          label="Password"
+          label={t('login_password')}
           autoComplete="current-password"
           error={errors.password?.message}
           resetKey={passwordResetKey}
           {...register('password')}
         />
-        <div><button disabled={isSubmitting}>{isSubmitting ? 'Signing in...' : 'Sign in'}</button></div>
-        <p className="muted">No account yet? <Link to="/register">Create one</Link></p>
+        <div><button disabled={isSubmitting}>{isSubmitting ? t('login_signing') : t('login_sign_in')}</button></div>
+        <p className="muted">{t('login_no_account')} <Link to="/register">{t('login_create')}</Link></p>
       </form>
     </AuthShell>
   )

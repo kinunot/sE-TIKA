@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Module;
 use App\Models\Scenario;
+use App\Models\ScenarioOption;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -40,8 +41,15 @@ class ScenarioSeeder extends Seeder
                     );
 
                     foreach ($s['options'] as $j => $o) {
+                        $position = $j + 1;
+                        if ($position === 4) {
+                            $occupied = $scenario->options()->where('sort', 4)->first();
+                            if ($occupied && DB::table('attempts')->where('scenario_option_id', $occupied->getKey())->exists()) {
+                                $occupied->update(['sort' => 255]);
+                            }
+                        }
                         $scenario->options()->updateOrCreate(
-                            ['sort' => $j + 1],
+                            ['sort' => $position],
                             [
                                 'label' => $o['label'],
                                 'is_best_practice' => $o['best'],
@@ -50,6 +58,10 @@ class ScenarioSeeder extends Seeder
                             ]
                         );
                     }
+
+                    ScenarioOption::where('scenario_id', $scenario->getKey())
+                        ->where('sort', '>', count($s['options']))
+                        ->update(['sort' => 255]);
                 }
             }
         });

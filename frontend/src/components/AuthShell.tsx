@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
 import Icon from './Icon'
 import PrivacyNoticeLink from './PrivacyNoticeLink'
+import { useT } from '../i18n/LanguageContext'
 
 export default function AuthShell({ children }: { children: ReactNode }) {
+  const { t } = useT()
   return (
     <div className="auth-page">
       <header className="auth-top">
@@ -14,8 +16,7 @@ export default function AuthShell({ children }: { children: ReactNode }) {
       </header>
       <main className="auth-main">{children}</main>
       <p className="auth-foot">
-        Research prototype &middot; Not an official PNP system. Do not enter names, real incident details,
-        confidential records, or personal data. <PrivacyNoticeLink>Privacy notice</PrivacyNoticeLink>
+        {t('auth_footer')} <PrivacyNoticeLink>{t('settings_privacy_notice')}</PrivacyNoticeLink>
       </p>
     </div>
   )

@@ -4,8 +4,10 @@ import { useQuery } from '@tanstack/react-query'
 import { api } from '../lib/api'
 import type { AchievementData, Dashboard, ModuleInfo, ScenarioListItem } from '../lib/types'
 import Icon from '../components/Icon'
+import { useT } from '../i18n/LanguageContext'
 
 export default function Training() {
+  const { t } = useT()
   const [params, setParams] = useSearchParams()
   const [filter, setFilter] = useState('')
 
@@ -33,14 +35,14 @@ export default function Training() {
   })
 
   if (modules.isLoading || dashboard.isLoading || achievements.isLoading) {
-    return <p className="muted">Loading training...</p>
+    return <p className="muted">{t('training_loading')}</p>
   }
   if (modules.isError || !modules.data || dashboard.isError || !dashboard.data || achievements.isError) {
-    return <p className="error">Could not load scenario training.</p>
+    return <p className="error">{t('training_load_error')}</p>
   }
 
   const active = modules.data.find((module) => module.slug === current)
-  if (!active) return <p className="error">Could not find that training module.</p>
+  if (!active) return <p className="error">{t('training_module_error')}</p>
 
   const query = filter.trim().toLowerCase()
   const list = (scenarios.data ?? []).filter((scenario) =>
@@ -54,19 +56,16 @@ export default function Training() {
 
   return (
     <div className="training-page">
-      <span className="eyebrow">Scenario training</span>
-      <h1>Practice ethical judgment</h1>
-      <p className="lede">
-        Five modules, organised by the ethical domain each scenario exercises. Work through a module
-        in any order - completing every scenario in a domain earns its certificate.
-      </p>
+      <span className="eyebrow">{t('training_title')}</span>
+      <h1>{t('training_heading')}</h1>
+      <p className="lede">{t('training_lede')}</p>
 
-      <section className="training-strip card" aria-label="Overall scenario progress">
+      <section className="training-strip card" aria-label={t('training_overall')}>
         <strong>{dashboard.data.attempts_total}</strong>
-        <span>of {dashboard.data.scenario_total} scenarios completed across all modules</span>
+        <span>{t('training_completed_all', { total: dashboard.data.scenario_total })}</span>
       </section>
 
-      <div className="module-tabs" role="tablist" aria-label="Training modules">
+      <div className="module-tabs" role="tablist" aria-label={t('training_modules')}>
         {modules.data.map((module) => (
           <button
             key={module.slug}
@@ -104,26 +103,26 @@ export default function Training() {
       </section>
 
       <div className="scenario-filter">
-        <label htmlFor="scenario-filter">Filter scenarios</label>
+        <label htmlFor="scenario-filter">{t('training_filter')}</label>
         <div className="filter-input">
           <Icon name="search" size={18} />
           <input
             id="scenario-filter"
             type="search"
-            placeholder="Search this module"
+            placeholder={t('training_search')}
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
           />
         </div>
       </div>
 
-      {scenarios.isLoading && <p className="muted">Loading scenarios...</p>}
-      {scenarios.isError && <p className="error">Could not load the scenarios.</p>}
+      {scenarios.isLoading && <p className="muted">{t('training_loading_scenarios')}</p>}
+      {scenarios.isError && <p className="error">{t('training_scenarios_error')}</p>}
       {scenarios.data && scenarios.data.length === 0 && (
-        <p className="empty-module card">Scenarios for this module have not been added yet.</p>
+        <p className="empty-module card">{t('training_empty_module')}</p>
       )}
       {scenarios.data && scenarios.data.length > 0 && list.length === 0 && (
-        <p className="muted">No scenarios match your filter.</p>
+        <p className="muted">{t('training_no_filter')}</p>
       )}
 
       {list.length > 0 && (
@@ -133,12 +132,12 @@ export default function Training() {
               <div className="scenario-card-meta">
                 <span className="module-chip">{moduleName}</span>
                 <span className="level-label">{scenario.level}</span>
-                {scenario.attempted && <span className="attempted"><span aria-hidden="true">✓</span> Attempted</span>}
+                {scenario.attempted && <span className="attempted"><span aria-hidden="true">✓</span> {t('training_attempted')}</span>}
               </div>
               <h2>{scenario.title}</h2>
               <p className="muted">{scenario.summary}</p>
               <Link className="btn" to={`/training/${scenario.slug}`}>
-                {scenario.attempted ? 'Review again' : 'Start'} <span aria-hidden="true">→</span>
+                {scenario.attempted ? t('training_review_again') : t('dashboard_start')} <span aria-hidden="true">→</span>
               </Link>
             </article>
           ))}

@@ -1,59 +1,49 @@
 import { Link } from 'react-router-dom'
 import PrivacyNoticeLink from '../components/PrivacyNoticeLink'
+import { useT } from '../i18n/LanguageContext'
 
 export default function About() {
+  const { t } = useT()
   return (
     <div className="about-page">
-      <span className="eyebrow">About &amp; safeguards</span>
-      <h1>About E-TIKA Police</h1>
+      <span className="eyebrow">{t('about_title')}</span>
+      <h1>{t('about_heading')}</h1>
 
       <section className="card about-card">
-        <h2>Purpose</h2>
-        <p>
-          A proposed ethical decision-making and professional development tool for research and pilot testing.
-          It offers structured scenarios, immediate debriefs, and a private record of your own reflections.
-        </p>
+        <h2>{t('about_purpose')}</h2>
+        <p>{t('about_purpose_text')}</p>
         <span className="about-muted">Research prototype · Not an official PNP system.</span>
       </section>
 
       <section className="card about-card">
-        <h2>Safeguards</h2>
+        <h2>{t('about_safeguards')}</h2>
         <ul>
-          <li>Not an official PNP application.</li>
-          <li>Participation is for learning and reflection, not personnel evaluation.</li>
-          <li>Do not enter names, real incident details, confidential records, or personal data.</li>
-          <li>Training scenarios and feedback require expert validation and alignment with current policies and law.</li>
-          <li>Records are tied to your account and visible only to you.</li>
+          <li>{t('about_safeguard_1')}</li>
+          <li>{t('about_safeguard_2')}</li>
+          <li>{t('about_safeguard_3')}</li>
+          <li>{t('about_safeguard_4')}</li>
+          <li>{t('about_safeguard_5')}</li>
         </ul>
       </section>
 
       <section className="card about-card">
-        <h2>Proposed research evaluation</h2>
-        <p>
-          Expert validation, usability testing, pre/post knowledge checks, scenario performance, and participant feedback.
-          Field effectiveness should not be claimed without appropriate study evidence.
-        </p>
+        <h2>{t('about_evaluation')}</h2>
+        <p>{t('about_evaluation_text')}</p>
       </section>
 
       <section className="about-grid">
         <article className="card about-card">
-          <h2>Access</h2>
-          <p>
-            The workspace requires an account. Each person sees only their own training records;
-            administrators manage scenarios and aggregate counts, not reflections.
-          </p>
+          <h2>{t('about_access')}</h2>
+          <p>{t('about_access_text')}</p>
         </article>
         <article className="card about-card">
-          <h2>Data minimisation</h2>
-          <p>
-            Keep reflections about your own reasoning. Do not record case files, identities,
-            or anything you would not put in an internal training note.
-          </p>
+          <h2>{t('about_minimisation')}</h2>
+          <p>{t('about_minimisation_text')}</p>
         </article>
       </section>
 
-      <Link className="about-try btn" to="/training">Try training <span aria-hidden="true"> →</span></Link>
-      <p className="about-privacy-link"><PrivacyNoticeLink>Read the privacy notice</PrivacyNoticeLink></p>
+      <Link className="about-try btn" to="/training">{t('about_try')} <span aria-hidden="true"> →</span></Link>
+      <p className="about-privacy-link"><PrivacyNoticeLink>{t('about_read_privacy')}</PrivacyNoticeLink></p>
     </div>
   )
 }

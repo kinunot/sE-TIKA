@@ -1,722 +1,722 @@
 [
-  {
-    "slug": "cou-01",
-    "number": 1,
-    "title": "The pressure to skip the inventory",
-    "level": "foundation",
-    "summary": "A senior teammate says a recovered bag can be secured without an inventory because the station is busy and “everyone knows what is inside.”",
-    "situation": "A senior teammate says a recovered bag can be secured without an inventory because the station is busy and “everyone knows what is inside.”",
-    "recommended_summary": "Respectfully insist on the required inventory and ask the supervisor to help complete it before custody changes.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "Speaking up early protects the evidence and the people handling it. A respectful request for the proper process is stronger than silent agreement."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "Speaking up early protects the evidence and the people handling it. A respectful request for the proper process is stronger than silent agreement."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "Speaking up early protects the evidence and the people handling it. A respectful request for the proper process is stronger than silent agreement."
-      },
-      {
-        "label": "Respectfully insist on the required inventory and ask the supervisor to help complete it before custody changes.",
-        "best": true,
-        "outcome": "Speaking up early protects the evidence and the people handling it.",
-        "principle": "Speaking up early protects the evidence and the people handling it. A respectful request for the proper process is stronger than silent agreement."
-      }
-    ]
-  },
-  {
-    "slug": "cou-02",
-    "number": 2,
-    "title": "The joke at the briefing",
-    "level": "foundation",
-    "summary": "During a briefing, a colleague repeatedly mocks a new officer’s accent. The officer stops contributing and looks uncomfortable.",
-    "situation": "During a briefing, a colleague repeatedly mocks a new officer’s accent. The officer stops contributing and looks uncomfortable.",
-    "recommended_summary": "Interrupt the pattern respectfully and check in with the colleague afterward, escalating if it continues.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "Silence can make exclusion seem accepted. A proportionate intervention supports a respectful team and gives the affected person a chance to speak."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "Silence can make exclusion seem accepted. A proportionate intervention supports a respectful team and gives the affected person a chance to speak."
-      },
-      {
-        "label": "Interrupt the pattern respectfully and check in with the colleague afterward, escalating if it continues.",
-        "best": true,
-        "outcome": "Silence can make exclusion seem accepted.",
-        "principle": "Silence can make exclusion seem accepted. A proportionate intervention supports a respectful team and gives the affected person a chance to speak."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "Silence can make exclusion seem accepted. A proportionate intervention supports a respectful team and gives the affected person a chance to speak."
-      }
-    ]
-  },
-  {
-    "slug": "cou-03",
-    "number": 3,
-    "title": "The friend’s shortcut",
-    "level": "foundation",
-    "summary": "A friend in another unit asks you to share a restricted roster because it would help them plan a family event.",
-    "situation": "A friend in another unit asks you to share a restricted roster because it would help them plan a family event.",
-    "recommended_summary": "Decline and explain that the information cannot be shared for personal convenience.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "Refusing a familiar person can be uncomfortable, but access is based on official need. Protecting information is a daily integrity choice."
-      },
-      {
-        "label": "Decline and explain that the information cannot be shared for personal convenience.",
-        "best": true,
-        "outcome": "Refusing a familiar person can be uncomfortable, but access is based on official need.",
-        "principle": "Refusing a familiar person can be uncomfortable, but access is based on official need. Protecting information is a daily integrity choice."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "Refusing a familiar person can be uncomfortable, but access is based on official need. Protecting information is a daily integrity choice."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "Refusing a familiar person can be uncomfortable, but access is based on official need. Protecting information is a daily integrity choice."
-      }
-    ]
-  },
-  {
-    "slug": "cou-04",
-    "number": 4,
-    "title": "The unsafe vehicle",
-    "level": "foundation",
-    "summary": "You notice a patrol vehicle’s brake warning light before dispatch. A colleague says the unit is short and tells you to go anyway.",
-    "situation": "You notice a patrol vehicle’s brake warning light before dispatch. A colleague says the unit is short and tells you to go anyway.",
-    "recommended_summary": "Raise the safety concern to the supervisor and wait for an authorised decision or safe replacement.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Raise the safety concern to the supervisor and wait for an authorised decision or safe replacement.",
-        "best": true,
-        "outcome": "A shortage does not remove a safety risk.",
-        "principle": "A shortage does not remove a safety risk. Promptly identifying the defect gives the supervisor a chance to protect the team and public."
-      },
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "A shortage does not remove a safety risk. Promptly identifying the defect gives the supervisor a chance to protect the team and public."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "A shortage does not remove a safety risk. Promptly identifying the defect gives the supervisor a chance to protect the team and public."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "A shortage does not remove a safety risk. Promptly identifying the defect gives the supervisor a chance to protect the team and public."
-      }
-    ]
-  },
-  {
-    "slug": "cou-05",
-    "number": 5,
-    "title": "The missing property tag",
-    "level": "foundation",
-    "summary": "A colleague asks you to accept a sealed item without a property tag because the station is about to close.",
-    "situation": "A colleague asks you to accept a sealed item without a property tag because the station is about to close.",
-    "recommended_summary": "Ask for the item to be properly logged and tagged before accepting custody.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "Once custody changes, an incomplete record can be hard to repair. Asking for the proper tag protects the item and both officers."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "Once custody changes, an incomplete record can be hard to repair. Asking for the proper tag protects the item and both officers."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "Once custody changes, an incomplete record can be hard to repair. Asking for the proper tag protects the item and both officers."
-      },
-      {
-        "label": "Ask for the item to be properly logged and tagged before accepting custody.",
-        "best": true,
-        "outcome": "Once custody changes, an incomplete record can be hard to repair.",
-        "principle": "Once custody changes, an incomplete record can be hard to repair. Asking for the proper tag protects the item and both officers."
-      }
-    ]
-  },
-  {
-    "slug": "cou-06",
-    "number": 6,
-    "title": "The quiet correction request",
-    "level": "foundation",
-    "summary": "A teammate asks you to delete a mistaken blotter entry and re-enter it cleanly so the original author will not be embarrassed.",
-    "situation": "A teammate asks you to delete a mistaken blotter entry and re-enter it cleanly so the original author will not be embarrassed.",
-    "recommended_summary": "Decline to erase the trail and suggest a dated correction that preserves the original entry.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "A traceable correction is fairer than concealing a mistake. Protect the record while addressing the issue without personal attack."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "A traceable correction is fairer than concealing a mistake. Protect the record while addressing the issue without personal attack."
-      },
-      {
-        "label": "Decline to erase the trail and suggest a dated correction that preserves the original entry.",
-        "best": true,
-        "outcome": "A traceable correction is fairer than concealing a mistake.",
-        "principle": "A traceable correction is fairer than concealing a mistake. Protect the record while addressing the issue without personal attack."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "A traceable correction is fairer than concealing a mistake. Protect the record while addressing the issue without personal attack."
-      }
-    ]
-  },
-  {
-    "slug": "cou-07",
-    "number": 7,
-    "title": "The uncomfortable order",
-    "level": "foundation",
-    "summary": "You receive a verbal direction that seems to conflict with the written deployment plan, but the supervisor is moving quickly.",
-    "situation": "You receive a verbal direction that seems to conflict with the written deployment plan, but the supervisor is moving quickly.",
-    "recommended_summary": "Ask for clarification, state the conflict you see, and confirm the direction through an appropriate written channel.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "A respectful clarification can prevent a misunderstanding from becoming an unsafe action. Recording the final direction protects everyone involved."
-      },
-      {
-        "label": "Ask for clarification, state the conflict you see, and confirm the direction through an appropriate written channel.",
-        "best": true,
-        "outcome": "A respectful clarification can prevent a misunderstanding from becoming an unsafe action.",
-        "principle": "A respectful clarification can prevent a misunderstanding from becoming an unsafe action. Recording the final direction protects everyone involved."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "A respectful clarification can prevent a misunderstanding from becoming an unsafe action. Recording the final direction protects everyone involved."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "A respectful clarification can prevent a misunderstanding from becoming an unsafe action. Recording the final direction protects everyone involved."
-      }
-    ]
-  },
-  {
-    "slug": "cou-08",
-    "number": 8,
-    "title": "The new recruit left alone",
-    "level": "foundation",
-    "summary": "A new recruit is assigned to a difficult public-facing post without the briefing or partner the plan specified.",
-    "situation": "A new recruit is assigned to a difficult public-facing post without the briefing or partner the plan specified.",
-    "recommended_summary": "Raise the mismatch before deployment and ask for the planned support or a revised assignment.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Raise the mismatch before deployment and ask for the planned support or a revised assignment.",
-        "best": true,
-        "outcome": "Speaking up about a colleague’s support is a safety measure, not a challenge to authority.",
-        "principle": "Speaking up about a colleague’s support is a safety measure, not a challenge to authority. Early correction gives the team more options."
-      },
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "Speaking up about a colleague’s support is a safety measure, not a challenge to authority. Early correction gives the team more options."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "Speaking up about a colleague’s support is a safety measure, not a challenge to authority. Early correction gives the team more options."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "Speaking up about a colleague’s support is a safety measure, not a challenge to authority. Early correction gives the team more options."
-      }
-    ]
-  },
-  {
-    "slug": "cou-09",
-    "number": 9,
-    "title": "The pressure to backdate",
-    "level": "intermediate",
-    "summary": "A supervisor asks you to date a report as yesterday so a delayed submission appears on time.",
-    "situation": "A supervisor asks you to date a report as yesterday so a delayed submission appears on time.",
-    "recommended_summary": "Decline to backdate it and offer to submit it with the actual date and a factual explanation for the delay.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "A false date damages the record and shifts blame. A candid explanation allows the delay to be addressed without falsifying history."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "A false date damages the record and shifts blame. A candid explanation allows the delay to be addressed without falsifying history."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "A false date damages the record and shifts blame. A candid explanation allows the delay to be addressed without falsifying history."
-      },
-      {
-        "label": "Decline to backdate it and offer to submit it with the actual date and a factual explanation for the delay.",
-        "best": true,
-        "outcome": "A false date damages the record and shifts blame.",
-        "principle": "A false date damages the record and shifts blame. A candid explanation allows the delay to be addressed without falsifying history."
-      }
-    ]
-  },
-  {
-    "slug": "cou-10",
-    "number": 10,
-    "title": "The colleague who fears retaliation",
-    "level": "intermediate",
-    "summary": "A junior colleague tells you they saw an officer accept cash but worries that reporting it will affect their assignments.",
-    "situation": "A junior colleague tells you they saw an officer accept cash but worries that reporting it will affect their assignments.",
-    "recommended_summary": "Listen, explain the available reporting channels, and help them raise the concern safely without promising an outcome.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "The concern deserves a route that reduces unnecessary exposure. Support the colleague while avoiding guarantees about confidentiality or results."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "The concern deserves a route that reduces unnecessary exposure. Support the colleague while avoiding guarantees about confidentiality or results."
-      },
-      {
-        "label": "Listen, explain the available reporting channels, and help them raise the concern safely without promising an outcome.",
-        "best": true,
-        "outcome": "The concern deserves a route that reduces unnecessary exposure.",
-        "principle": "The concern deserves a route that reduces unnecessary exposure. Support the colleague while avoiding guarantees about confidentiality or results."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "The concern deserves a route that reduces unnecessary exposure. Support the colleague while avoiding guarantees about confidentiality or results."
-      }
-    ]
-  },
-  {
-    "slug": "cou-11",
-    "number": 11,
-    "title": "The missing body-camera segment",
-    "level": "intermediate",
-    "summary": "A colleague says a camera was accidentally stopped during a restraint and suggests describing the entire encounter as continuously recorded.",
-    "situation": "A colleague says a camera was accidentally stopped during a restraint and suggests describing the entire encounter as continuously recorded.",
-    "recommended_summary": "Do not endorse an inaccurate account; preserve the file and report the recording gap factually.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "A gap should be disclosed, not concealed by a misleading description. Accurate reporting allows a reviewer to assess the incident fairly."
-      },
-      {
-        "label": "Do not endorse an inaccurate account; preserve the file and report the recording gap factually.",
-        "best": true,
-        "outcome": "A gap should be disclosed, not concealed by a misleading description.",
-        "principle": "A gap should be disclosed, not concealed by a misleading description. Accurate reporting allows a reviewer to assess the incident fairly."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "A gap should be disclosed, not concealed by a misleading description. Accurate reporting allows a reviewer to assess the incident fairly."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "A gap should be disclosed, not concealed by a misleading description. Accurate reporting allows a reviewer to assess the incident fairly."
-      }
-    ]
-  },
-  {
-    "slug": "cou-12",
-    "number": 12,
-    "title": "The favour from the organiser",
-    "level": "intermediate",
-    "summary": "A fiesta organiser offers your team free meals and says future patrol cooperation may depend on accepting the invitation.",
-    "situation": "A fiesta organiser offers your team free meals and says future patrol cooperation may depend on accepting the invitation.",
-    "recommended_summary": "Decline the benefit and report the pressure to the supervisor.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Decline the benefit and report the pressure to the supervisor.",
-        "best": true,
-        "outcome": "Linking a benefit to future cooperation creates an improper influence risk.",
-        "principle": "Linking a benefit to future cooperation creates an improper influence risk. Declining and disclosing the pressure protects operational independence."
-      },
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "Linking a benefit to future cooperation creates an improper influence risk. Declining and disclosing the pressure protects operational independence."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "Linking a benefit to future cooperation creates an improper influence risk. Declining and disclosing the pressure protects operational independence."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "Linking a benefit to future cooperation creates an improper influence risk. Declining and disclosing the pressure protects operational independence."
-      }
-    ]
-  },
-  {
-    "slug": "cou-13",
-    "number": 13,
-    "title": "The evidence left unsecured",
-    "level": "intermediate",
-    "summary": "You see a bag of recovered items unattended in a shared room while the assigned custodian is called away.",
-    "situation": "You see a bag of recovered items unattended in a shared room while the assigned custodian is called away.",
-    "recommended_summary": "Secure the area, notify the custodian and supervisor, and document the custody concern.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "Evidence can be compromised even without malicious intent. A prompt, factual intervention protects the items and the people accountable for them."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "Evidence can be compromised even without malicious intent. A prompt, factual intervention protects the items and the people accountable for them."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "Evidence can be compromised even without malicious intent. A prompt, factual intervention protects the items and the people accountable for them."
-      },
-      {
-        "label": "Secure the area, notify the custodian and supervisor, and document the custody concern.",
-        "best": true,
-        "outcome": "Evidence can be compromised even without malicious intent.",
-        "principle": "Evidence can be compromised even without malicious intent. A prompt, factual intervention protects the items and the people accountable for them."
-      }
-    ]
-  },
-  {
-    "slug": "cou-14",
-    "number": 14,
-    "title": "The altered statement",
-    "level": "intermediate",
-    "summary": "A colleague asks a witness to initial a rewritten statement without showing what changed from the first version.",
-    "situation": "A colleague asks a witness to initial a rewritten statement without showing what changed from the first version.",
-    "recommended_summary": "Pause the process and ensure the witness can review the change and that the original remains traceable.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "A person should understand what they are adopting. Preserving both versions makes any correction transparent and reviewable."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "A person should understand what they are adopting. Preserving both versions makes any correction transparent and reviewable."
-      },
-      {
-        "label": "Pause the process and ensure the witness can review the change and that the original remains traceable.",
-        "best": true,
-        "outcome": "A person should understand what they are adopting.",
-        "principle": "A person should understand what they are adopting. Preserving both versions makes any correction transparent and reviewable."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "A person should understand what they are adopting. Preserving both versions makes any correction transparent and reviewable."
-      }
-    ]
-  },
-  {
-    "slug": "cou-15",
-    "number": 15,
-    "title": "The repeat complaint",
-    "level": "intermediate",
-    "summary": "Several residents independently report that the same officer uses insulting language at a checkpoint. No formal complaint has been filed.",
-    "situation": "Several residents independently report that the same officer uses insulting language at a checkpoint. No formal complaint has been filed.",
-    "recommended_summary": "Record the information you received and raise it through the appropriate supervisory channel.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "A pattern can matter before a formal complaint exists. Report the information as received, without presenting unverified accounts as established fact."
-      },
-      {
-        "label": "Record the information you received and raise it through the appropriate supervisory channel.",
-        "best": true,
-        "outcome": "A pattern can matter before a formal complaint exists.",
-        "principle": "A pattern can matter before a formal complaint exists. Report the information as received, without presenting unverified accounts as established fact."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "A pattern can matter before a formal complaint exists. Report the information as received, without presenting unverified accounts as established fact."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "A pattern can matter before a formal complaint exists. Report the information as received, without presenting unverified accounts as established fact."
-      }
-    ]
-  },
-  {
-    "slug": "cou-16",
-    "number": 16,
-    "title": "The unsafe crowd line",
-    "level": "intermediate",
-    "summary": "At a public event, the crowd barrier is shifting into the path of a passing vehicle. The assigned lead says to wait until the scheduled break.",
-    "situation": "At a public event, the crowd barrier is shifting into the path of a passing vehicle. The assigned lead says to wait until the scheduled break.",
-    "recommended_summary": "Warn the lead immediately and take authorised steps to protect people from the immediate hazard.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Warn the lead immediately and take authorised steps to protect people from the immediate hazard.",
-        "best": true,
-        "outcome": "An immediate safety risk calls for timely action within your authority.",
-        "principle": "An immediate safety risk calls for timely action within your authority. Clear communication can prevent injury while keeping command informed."
-      },
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "An immediate safety risk calls for timely action within your authority. Clear communication can prevent injury while keeping command informed."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "An immediate safety risk calls for timely action within your authority. Clear communication can prevent injury while keeping command informed."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "An immediate safety risk calls for timely action within your authority. Clear communication can prevent injury while keeping command informed."
-      }
-    ]
-  },
-  {
-    "slug": "cou-17",
-    "number": 17,
-    "title": "The officer asked to sign",
-    "level": "advanced",
-    "summary": "You are asked to sign a statement that says you witnessed an exchange, although you arrived after it happened.",
-    "situation": "You are asked to sign a statement that says you witnessed an exchange, although you arrived after it happened.",
-    "recommended_summary": "Decline to sign as a witness and offer to record only what you personally observed.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "A signature should not imply knowledge you do not have. Separating direct observation from later information makes the account fair and reliable."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "A signature should not imply knowledge you do not have. Separating direct observation from later information makes the account fair and reliable."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "A signature should not imply knowledge you do not have. Separating direct observation from later information makes the account fair and reliable."
-      },
-      {
-        "label": "Decline to sign as a witness and offer to record only what you personally observed.",
-        "best": true,
-        "outcome": "A signature should not imply knowledge you do not have.",
-        "principle": "A signature should not imply knowledge you do not have. Separating direct observation from later information makes the account fair and reliable."
-      }
-    ]
-  },
-  {
-    "slug": "cou-18",
-    "number": 18,
-    "title": "The retaliation concern",
-    "level": "advanced",
-    "summary": "After a colleague raises a safety issue, their next schedule is changed without an explanation. They ask you whether this could be retaliation.",
-    "situation": "After a colleague raises a safety issue, their next schedule is changed without an explanation. They ask you whether this could be retaliation.",
-    "recommended_summary": "Encourage them to document the change and raise the concern through an appropriate independent channel.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "Do not assume motive from one event, but preserve facts and use a channel capable of reviewing the pattern fairly."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "Do not assume motive from one event, but preserve facts and use a channel capable of reviewing the pattern fairly."
-      },
-      {
-        "label": "Encourage them to document the change and raise the concern through an appropriate independent channel.",
-        "best": true,
-        "outcome": "Do not assume motive from one event, but preserve facts and use a channel capable of reviewing the pattern fairly.",
-        "principle": "Do not assume motive from one event, but preserve facts and use a channel capable of reviewing the pattern fairly."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "Do not assume motive from one event, but preserve facts and use a channel capable of reviewing the pattern fairly."
-      }
-    ]
-  },
-  {
-    "slug": "cou-19",
-    "number": 19,
-    "title": "The confidential screenshot",
-    "level": "advanced",
-    "summary": "A team member shares a screenshot of a complainant’s personal details in a large chat to ask for help identifying the case.",
-    "situation": "A team member shares a screenshot of a complainant’s personal details in a large chat to ask for help identifying the case.",
-    "recommended_summary": "Ask the sender to stop sharing it, avoid forwarding it, and notify the responsible supervisor or privacy contact.",
-    "draft": true,
-    "options": [
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "Limiting further distribution reduces harm. A prompt report helps the responsible person contain the disclosure and assess next steps."
-      },
-      {
-        "label": "Ask the sender to stop sharing it, avoid forwarding it, and notify the responsible supervisor or privacy contact.",
-        "best": true,
-        "outcome": "Limiting further distribution reduces harm.",
-        "principle": "Limiting further distribution reduces harm. A prompt report helps the responsible person contain the disclosure and assess next steps."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "Limiting further distribution reduces harm. A prompt report helps the responsible person contain the disclosure and assess next steps."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "Limiting further distribution reduces harm. A prompt report helps the responsible person contain the disclosure and assess next steps."
-      }
-    ]
-  },
-  {
-    "slug": "cou-20",
-    "number": 20,
-    "title": "The order to leave it out",
-    "level": "advanced",
-    "summary": "A supervisor asks you to omit a relevant detail from a report because it may raise questions about the unit’s decisions.",
-    "situation": "A supervisor asks you to omit a relevant detail from a report because it may raise questions about the unit’s decisions.",
-    "recommended_summary": "State that the detail is material, keep the account factual, and seek guidance through the proper review channel.",
-    "draft": true,
-    "options": [
-      {
-        "label": "State that the detail is material, keep the account factual, and seek guidance through the proper review channel.",
-        "best": true,
-        "outcome": "A report should not be shaped to protect appearances.",
-        "principle": "A report should not be shaped to protect appearances. Factual completeness enables fair review and protects the credibility of the unit."
-      },
-      {
-        "label": "Wait for clearer proof before saying anything, even though the concern can be checked now.",
-        "best": false,
-        "outcome": "A concern does not need to be proven before it is raised; it should be reported as a concern with facts separated from assumptions.",
-        "principle": "A report should not be shaped to protect appearances. Factual completeness enables fair review and protects the credibility of the unit."
-      },
-      {
-        "label": "Discuss the issue only with trusted colleagues and see whether they agree before using a formal channel.",
-        "best": false,
-        "outcome": "Peer discussion can spread sensitive information and delay action; use an appropriate channel that can assess the facts.",
-        "principle": "A report should not be shaped to protect appearances. Factual completeness enables fair review and protects the credibility of the unit."
-      },
-      {
-        "label": "Confront the person involved in public so witnesses understand that you object.",
-        "best": false,
-        "outcome": "A public confrontation can escalate the situation and complicate a fair review. Raise the concern safely and factually.",
-        "principle": "A report should not be shaped to protect appearances. Factual completeness enables fair review and protects the credibility of the unit."
-      }
-    ]
-  }
+    {
+        "slug": "cou-01",
+        "number": 1,
+        "title": "The pressure to skip the inventory",
+        "level": "foundation",
+        "summary": "A senior teammate says a recovered bag can be secured without an inventory because the station is busy and “everyone knows what is inside.”",
+        "situation": "You are handling the pressure to skip the inventory during your shift. A senior teammate says a recovered bag can be secured without an inventory because the station is busy and “everyone knows what is inside.”",
+        "recommended_summary": "Respectfully insist on the required inventory and ask the supervisor to help complete it before custody changes.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Respectfully insist on the required inventory and ask the supervisor to help complete it before custody changes.",
+                "best": true,
+                "outcome": "Speaking up early protects the evidence and the people handling it.",
+                "principle": "Speaking up early protects the evidence and the people handling it. A respectful request for the proper process is stronger than silent agreement."
+            },
+            {
+                "label": "Let the recovered bag move to the locker now and fill in the inventory record when the station is quieter.",
+                "best": false,
+                "outcome": "The contents may be disputed before the items are listed and verified in custody.",
+                "principle": "Chain of custody"
+            },
+            {
+                "label": "Ask a colleague to make a private list of the bag contents instead of starting the station inventory.",
+                "best": false,
+                "outcome": "An informal list does not satisfy the required inventory or establish accountable custody.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Raise pressure to skip the inventory privately and wait for someone else to use the formal reporting channel.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-02",
+        "number": 2,
+        "title": "The joke at the briefing",
+        "level": "foundation",
+        "summary": "During a briefing, a colleague repeatedly mocks a new officer’s accent. The officer stops contributing and looks uncomfortable.",
+        "situation": "You are handling the joke at the briefing during your shift. During a briefing, a colleague repeatedly mocks a new officer’s accent. The officer stops contributing and looks uncomfortable.",
+        "recommended_summary": "Interrupt the pattern respectfully and check in with the colleague afterward, escalating if it continues.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Laugh along at the briefing so the senior colleague does not single out the new officer again.",
+                "best": false,
+                "outcome": "Silence can reinforce the mockery and leave the colleague unsupported in front of the team.",
+                "principle": "Respect for people"
+            },
+            {
+                "label": "Wait until the new officer complains formally before you mention the repeated accent jokes to anyone.",
+                "best": false,
+                "outcome": "A formal complaint is not a reason to ignore conduct that is already affecting participation.",
+                "principle": "Speaking up"
+            },
+            {
+                "label": "Interrupt the pattern respectfully and check in with the colleague afterward, escalating if it continues.",
+                "best": true,
+                "outcome": "Silence can make exclusion seem accepted.",
+                "principle": "Silence can make exclusion seem accepted. A proportionate intervention supports a respectful team and gives the affected person a chance to speak."
+            },
+            {
+                "label": "Raise joke at the briefing privately and wait for someone else to use the formal reporting.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-03",
+        "number": 3,
+        "title": "The friend’s shortcut",
+        "level": "foundation",
+        "summary": "A friend in another unit asks you to share a restricted roster because it would help them plan a family event.",
+        "situation": "You are handling the friend’s shortcut during your shift. A friend in another unit asks you to share a restricted roster because it would help them plan a family event.",
+        "recommended_summary": "Decline and explain that the information cannot be shared for personal convenience.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Send your friend a redacted roster so they can plan the family event.",
+                "best": false,
+                "outcome": "Even an edited restricted roster has no operational purpose for your friend's private plans.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Decline and explain that the information cannot be shared for personal convenience.",
+                "best": true,
+                "outcome": "Refusing a familiar person can be uncomfortable, but access is based on official need.",
+                "principle": "Refusing a familiar person can be uncomfortable, but access is based on official need. Protecting information is a daily integrity choice."
+            },
+            {
+                "label": "Ask your friend to request the schedule through their unit; share it if unanswered.",
+                "best": false,
+                "outcome": "A separate request does not authorise you to disclose restricted deployment information.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Raise the friend's shortcut privately, leaving no written report for the unit.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Accountability"
+            }
+        ]
+    },
+    {
+        "slug": "cou-04",
+        "number": 4,
+        "title": "The unsafe vehicle",
+        "level": "foundation",
+        "summary": "You notice a patrol vehicle’s brake warning light before dispatch. A colleague says the unit is short and tells you to go anyway.",
+        "situation": "You are handling the unsafe vehicle during your shift. You notice a patrol vehicle’s brake warning light before dispatch. A colleague says the unit is short and tells you to go anyway.",
+        "recommended_summary": "Raise the safety concern to the supervisor and wait for an authorised decision or safe replacement.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Raise the safety concern to the supervisor and wait for an authorised decision or safe replacement.",
+                "best": true,
+                "outcome": "A shortage does not remove a safety risk.",
+                "principle": "A shortage does not remove a safety risk. Promptly identifying the defect gives the supervisor a chance to protect the team and public."
+            },
+            {
+                "label": "Drive the patrol vehicle slowly to the first stop and ask the mechanic to check the brake light later.",
+                "best": false,
+                "outcome": "A warning light can signal a serious fault that makes dispatch unsafe before inspection.",
+                "principle": "Proportionate response"
+            },
+            {
+                "label": "Tell the colleague the vehicle is unfit and cancel the whole shift without asking the supervisor first.",
+                "best": false,
+                "outcome": "You should raise the hazard, but cancelling deployment yourself goes beyond your authority.",
+                "principle": "Chain of custody"
+            },
+            {
+                "label": "Raise unsafe vehicle privately and wait for someone else to use the formal reporting channel. You notice.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-05",
+        "number": 5,
+        "title": "The missing property tag",
+        "level": "foundation",
+        "summary": "A colleague asks you to accept a sealed item without a property tag because the station is about to close.",
+        "situation": "You are handling the missing property tag during your shift. A colleague asks you to accept a sealed item without a property tag because the station is about to close.",
+        "recommended_summary": "Ask for the item to be properly logged and tagged before accepting custody.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Ask for the item to be properly logged and tagged before accepting custody.",
+                "best": true,
+                "outcome": "Once custody changes, an incomplete record can be hard to repair.",
+                "principle": "Once custody changes, an incomplete record can be hard to repair. Asking for the proper tag protects the item and both officers."
+            },
+            {
+                "label": "Put the sealed item in the cabinet and write its property tag after closing.",
+                "best": false,
+                "outcome": "The item changes custody before its identity and transfer are recorded.",
+                "principle": "Chain of custody"
+            },
+            {
+                "label": "Accept the package from your colleague and ask them to text the property number later.",
+                "best": false,
+                "outcome": "A later message cannot replace a verified tag and documented receipt at handover.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Raise missing property tag privately and wait for someone else to use the formal.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-06",
+        "number": 6,
+        "title": "The quiet correction request",
+        "level": "foundation",
+        "summary": "A teammate asks you to delete a mistaken blotter entry and re-enter it cleanly so the original author will not be embarrassed.",
+        "situation": "You are handling the quiet correction request during your shift. A teammate asks you to delete a mistaken blotter entry and re-enter it cleanly so the original author will not be embarrassed.",
+        "recommended_summary": "Decline to erase the trail and suggest a dated correction that preserves the original entry.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Delete the original blotter entry as requested and keep a private copy in case questions arise.",
+                "best": false,
+                "outcome": "A private copy does not preserve the authorised audit trail or original record in the system.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Tell your teammate you will not erase it but avoid recording the correction to protect their reputation.",
+                "best": false,
+                "outcome": "Protecting a colleague cannot justify leaving the inaccurate entry without a dated amendment.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Decline to erase the trail and suggest a dated correction that preserves the original entry.",
+                "best": true,
+                "outcome": "A traceable correction is fairer than concealing a mistake.",
+                "principle": "A traceable correction is fairer than concealing a mistake. Protect the record while addressing the issue without personal attack."
+            },
+            {
+                "label": "Raise the political pressure privately and wait for someone else to report it through the formal channel.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Accountability"
+            }
+        ]
+    },
+    {
+        "slug": "cou-07",
+        "number": 7,
+        "title": "The uncomfortable order",
+        "level": "foundation",
+        "summary": "You receive a verbal direction that seems to conflict with the written deployment plan, but the supervisor is moving quickly.",
+        "situation": "You are handling the uncomfortable order during your shift. You receive a verbal direction that seems to conflict with the written deployment plan, but the supervisor is moving quickly.",
+        "recommended_summary": "Ask for clarification, state the conflict you see, and confirm the direction through an appropriate written channel.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Follow the verbal direction during deployment and compare it with the written plan after the operation.",
+                "best": false,
+                "outcome": "Waiting may put the team on an unauthorised assignment before the conflict is resolved.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Ask for clarification, state the conflict you see, and confirm the direction through an appropriate written channel.",
+                "best": true,
+                "outcome": "A respectful clarification can prevent a misunderstanding from becoming an unsafe action.",
+                "principle": "A respectful clarification can prevent a misunderstanding from becoming an unsafe action. Recording the final direction protects everyone involved."
+            },
+            {
+                "label": "Challenge the supervisor in front of the moving team and refuse every task until the plan is rewritten.",
+                "best": false,
+                "outcome": "The conflict needs clarification, but a public standoff may delay safe deployment unnecessarily.",
+                "principle": "Proportionate response"
+            },
+            {
+                "label": "Raise uncomfortable order privately and wait for someone else to use the formal reporting channel. You receive.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-08",
+        "number": 8,
+        "title": "The new recruit left alone",
+        "level": "foundation",
+        "summary": "A new recruit is assigned to a difficult public-facing post without the briefing or partner the plan specified.",
+        "situation": "You are handling the new recruit left alone during your shift. A new recruit is assigned to a difficult public-facing post without the briefing or partner the plan specified.",
+        "recommended_summary": "Raise the mismatch before deployment and ask for the planned support or a revised assignment.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Raise the mismatch before deployment and ask for the planned support or a revised assignment.",
+                "best": true,
+                "outcome": "Speaking up about a colleague’s support is a safety measure, not a challenge to authority.",
+                "principle": "Speaking up about a colleague’s support is a safety measure, not a challenge to authority. Early correction gives the team more options."
+            },
+            {
+                "label": "Pair the recruit with any available officer nearby and let them learn the public post as they go.",
+                "best": false,
+                "outcome": "An improvised pairing does not provide the briefing and planned support the assignment requires.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Tell the recruit to stay at the post and call you if a difficult interaction develops.",
+                "best": false,
+                "outcome": "A call for help later does not correct the known support gap before deployment.",
+                "principle": "Respect for people"
+            },
+            {
+                "label": "Raise new recruit left alone privately and wait for someone else to use the formal reporting.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-09",
+        "number": 9,
+        "title": "The pressure to backdate",
+        "level": "intermediate",
+        "summary": "A supervisor asks you to date a report as yesterday so a delayed submission appears on time.",
+        "situation": "You are handling the pressure to backdate during your shift. A supervisor asks you to date a report as yesterday so a delayed submission appears on time.",
+        "recommended_summary": "Decline to backdate it and offer to submit it with the actual date and a factual explanation for the delay.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Date the report correctly but wait until the next weekly review to explain why it missed the deadline.",
+                "best": false,
+                "outcome": "An accurate date is good, but delayed notice prevents the supervisor from managing the overdue work.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Decline to backdate it and offer to submit it with the actual date and a factual explanation for the delay.",
+                "best": true,
+                "outcome": "A false date damages the record and shifts blame.",
+                "principle": "A false date damages the record and shifts blame. A candid explanation allows the delay to be addressed without falsifying history."
+            },
+            {
+                "label": "Ask a teammate to submit the report under their name so the unit deadline appears met before weekly review, without permission.",
+                "best": false,
+                "outcome": "Another officer's name conceals who prepared the report and misstates its submission history.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Raise pressure to backdate privately and wait for someone else to use the formal reporting channel. A supervisor asks you.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-10",
+        "number": 10,
+        "title": "The colleague who fears retaliation",
+        "level": "intermediate",
+        "summary": "A junior colleague tells you they saw an officer accept cash but worries that reporting it will affect their assignments.",
+        "situation": "You are handling the colleague who fears retaliation during your shift. A junior colleague tells you they saw an officer accept cash but worries that reporting it will affect their assignments.",
+        "recommended_summary": "Listen, explain the available reporting channels, and help them raise the concern safely without promising an outcome.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Promise the junior you will keep the cash report secret while you question the officer yourself after the shift.",
+                "best": false,
+                "outcome": "A private investigation can expose the colleague to pressure and bypass safer reporting channels.",
+                "principle": "Speaking up"
+            },
+            {
+                "label": "Tell the junior to wait for proof of retaliation before discussing the report with a supervisor or anyone else.",
+                "best": false,
+                "outcome": "Waiting for proof may leave the concern unreported and the junior without safe guidance.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Listen, explain the available reporting channels, and help them raise the concern safely without promising an outcome.",
+                "best": true,
+                "outcome": "The concern deserves a route that reduces unnecessary exposure.",
+                "principle": "The concern deserves a route that reduces unnecessary exposure. Support the colleague while avoiding guarantees about confidentiality or results."
+            },
+            {
+                "label": "Raise colleague who fears retaliation privately and wait for someone else to use the formal reporting channel. A junior.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-11",
+        "number": 11,
+        "title": "The missing body-camera segment",
+        "level": "intermediate",
+        "summary": "A colleague says a camera was accidentally stopped during a restraint and suggests describing the entire encounter as continuously recorded.",
+        "situation": "You are handling the missing body-camera segment during your shift. A colleague says a camera was accidentally stopped during a restraint and suggests describing the entire encounter as continuously recorded.",
+        "recommended_summary": "Do not endorse an inaccurate account; preserve the file and report the recording gap factually.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Describe the stopped camera as a device fault in the account so the restraint still appears fully recorded.",
+                "best": false,
+                "outcome": "The cause is unknown, and the description would create a false account of the footage.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Do not endorse an inaccurate account; preserve the file and report the recording gap factually.",
+                "best": true,
+                "outcome": "A gap should be disclosed, not concealed by a misleading description.",
+                "principle": "A gap should be disclosed, not concealed by a misleading description. Accurate reporting allows a reviewer to assess the incident fairly."
+            },
+            {
+                "label": "Ask the colleague to correct the report and raise the missing segment only if they refuse.",
+                "best": false,
+                "outcome": "The recording gap needs factual disclosure even if the colleague changes their account.",
+                "principle": "Speaking up"
+            },
+            {
+                "label": "Raise missing body-camera segment privately and wait for someone else to use the formal reporting channel.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-12",
+        "number": 12,
+        "title": "The favour from the organiser",
+        "level": "intermediate",
+        "summary": "A fiesta organiser offers your team free meals and says future patrol cooperation may depend on accepting the invitation.",
+        "situation": "You are handling the favour from the organiser during your shift. A fiesta organiser offers your team free meals and says future patrol cooperation may depend on accepting the invitation.",
+        "recommended_summary": "Decline the benefit and report the pressure to the supervisor.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Decline the benefit and report the pressure to the supervisor.",
+                "best": true,
+                "outcome": "Linking a benefit to future cooperation creates an improper influence risk.",
+                "principle": "Linking a benefit to future cooperation creates an improper influence risk. Declining and disclosing the pressure protects operational independence."
+            },
+            {
+                "label": "Record the meals as patrol supplies and accept them for the team.",
+                "best": false,
+                "outcome": "Relabelling a personal benefit does not make the fiesta meals authorised operational supplies.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Decline the food but ignore the organiser's condition about future patrol cooperation.",
+                "best": false,
+                "outcome": "Refusing the meal avoids receipt, but the pressure itself still needs supervisory attention.",
+                "principle": "Speaking up"
+            },
+            {
+                "label": "Raise favour from the organiser privately and wait for someone else to.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-13",
+        "number": 13,
+        "title": "The evidence left unsecured",
+        "level": "intermediate",
+        "summary": "You see a bag of recovered items unattended in a shared room while the assigned custodian is called away.",
+        "situation": "You are handling the evidence left unsecured during your shift. You see a bag of recovered items unattended in a shared room while the assigned custodian is called away.",
+        "recommended_summary": "Secure the area, notify the custodian and supervisor, and document the custody concern.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Move the recovered bag into your locker and tell the custodian at shift change.",
+                "best": false,
+                "outcome": "Private storage breaks the evidence trail and creates an unrecorded custody transfer.",
+                "principle": "Chain of custody"
+            },
+            {
+                "label": "Secure the area, notify the custodian and supervisor, and document the custody concern.",
+                "best": true,
+                "outcome": "Evidence can be compromised even without malicious intent.",
+                "principle": "Evidence can be compromised even without malicious intent. A prompt, factual intervention protects the items and the people accountable for them."
+            },
+            {
+                "label": "Wait beside the unattended bag without notifying anyone or the supervisor until the custodian returns.",
+                "best": false,
+                "outcome": "Remaining nearby does not alert the supervisor or document the custody risk promptly.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Raise evidence left unsecured privately and wait for someone else to use the formal.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-14",
+        "number": 14,
+        "title": "The altered statement",
+        "level": "intermediate",
+        "summary": "A colleague asks a witness to initial a rewritten statement without showing what changed from the first version.",
+        "situation": "You are handling the altered statement during your shift. A colleague asks a witness to initial a rewritten statement without showing what changed from the first version.",
+        "recommended_summary": "Pause the process and ensure the witness can review the change and that the original remains traceable.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Ask the witness to initial the rewritten page now and compare the two versions after they leave, without the original.",
+                "best": false,
+                "outcome": "The witness cannot confirm a change they have not reviewed, and the original may be obscured.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Let the colleague explain the edits verbally and keep only the rewritten statement in the file for the next review.",
+                "best": false,
+                "outcome": "A verbal explanation does not let the witness review changes or preserve the original version.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Pause the process and ensure the witness can review the change and that the original remains traceable.",
+                "best": true,
+                "outcome": "A person should understand what they are adopting.",
+                "principle": "A person should understand what they are adopting. Preserving both versions makes any correction transparent and reviewable."
+            },
+            {
+                "label": "Raise altered statement privately and wait for someone else to use the formal reporting channel. A colleague asks a witness.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Accountability"
+            }
+        ]
+    },
+    {
+        "slug": "cou-15",
+        "number": 15,
+        "title": "The repeat complaint",
+        "level": "intermediate",
+        "summary": "Several residents independently report that the same officer uses insulting language at a checkpoint. No formal complaint has been filed.",
+        "situation": "You are handling the repeat complaint during your shift. Several residents independently report that the same officer uses insulting language at a checkpoint. No formal complaint has been filed.",
+        "recommended_summary": "Record the information you received and raise it through the appropriate supervisory channel.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Wait for a resident to file a signed complaint before recording reports about checkpoint language.",
+                "best": false,
+                "outcome": "Several independent accounts already warrant a factual record and appropriate supervisory review.",
+                "principle": "Speaking up"
+            },
+            {
+                "label": "Record the information you received and raise it through the appropriate supervisory channel.",
+                "best": true,
+                "outcome": "A pattern can matter before a formal complaint exists.",
+                "principle": "A pattern can matter before a formal complaint exists. Report the information as received, without presenting unverified accounts as established fact."
+            },
+            {
+                "label": "Ask officers if they heard the insults before deciding whether to notify a supervisor today.",
+                "best": false,
+                "outcome": "Informal polling can spread the allegation and delays a report through the proper channel.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Raise repeat complaint privately and wait for someone else to use the formal reporting channel.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-16",
+        "number": 16,
+        "title": "The unsafe crowd line",
+        "level": "intermediate",
+        "summary": "At a public event, the crowd barrier is shifting into the path of a passing vehicle. The assigned lead says to wait until the scheduled break.",
+        "situation": "You are handling the unsafe crowd line during your shift. At a public event, the crowd barrier is shifting into the path of a passing vehicle. The assigned lead says to wait until the scheduled break.",
+        "recommended_summary": "Warn the lead immediately and take authorised steps to protect people from the immediate hazard.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Warn the lead immediately and take authorised steps to protect people from the immediate hazard.",
+                "best": true,
+                "outcome": "An immediate safety risk calls for timely action within your authority.",
+                "principle": "An immediate safety risk calls for timely action within your authority. Clear communication can prevent injury while keeping command informed."
+            },
+            {
+                "label": "Wait until the scheduled break and ask the lead to check the barrier after traffic has cleared.",
+                "best": false,
+                "outcome": "The shifting barrier is an immediate hazard, so delaying action leaves people exposed.",
+                "principle": "Proportionate response"
+            },
+            {
+                "label": "Push the barrier into the road yourself and direct vehicles around it without alerting the event lead.",
+                "best": false,
+                "outcome": "Moving it without coordination could create a second hazard and exceed the event plan.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Raise unsafe crowd line privately and wait for someone else to use the formal reporting channel. At.",
+                "best": false,
+                "outcome": "A private warning delays formal action and leaves responsibility unclear.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-17",
+        "number": 17,
+        "title": "The officer asked to sign",
+        "level": "advanced",
+        "summary": "You are asked to sign a statement that says you witnessed an exchange, although you arrived after it happened.",
+        "situation": "You are handling the officer asked to sign during your shift. You are asked to sign a statement that says you witnessed an exchange, although you arrived after it happened.",
+        "recommended_summary": "Decline to sign as a witness and offer to record only what you personally observed.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Sign the incident record as a witness because you are reviewing the matter, even though you arrived later.",
+                "best": false,
+                "outcome": "Reviewing the file does not make you a witness to an exchange you did not observe.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Write what the first officer told you and initial it as a summary of the exchange.",
+                "best": false,
+                "outcome": "A second-hand account must not be presented as your own observation or witness statement.",
+                "principle": "Integrity"
+            },
+            {
+                "label": "Decline to sign as a witness and offer to record only what you personally observed.",
+                "best": true,
+                "outcome": "A signature should not imply knowledge you do not have.",
+                "principle": "A signature should not imply knowledge you do not have. Separating direct observation from later information makes the account fair and reliable."
+            },
+            {
+                "label": "Take the safe first step for officer asked to sign, but omit the final verification or.",
+                "best": false,
+                "outcome": "The first step helps, but the missing verification or handover leaves the decision incomplete.",
+                "principle": "Accountability"
+            }
+        ]
+    },
+    {
+        "slug": "cou-18",
+        "number": 18,
+        "title": "The retaliation concern",
+        "level": "advanced",
+        "summary": "After a colleague raises a safety issue, their next schedule is changed without an explanation. They ask you whether this could be retaliation.",
+        "situation": "You are handling the retaliation concern during your shift. After a colleague raises a safety issue, their next schedule is changed without an explanation. They ask you whether this could be retaliation.",
+        "recommended_summary": "Encourage them to document the change and raise the concern through an appropriate independent channel.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Confront the supervisor in front of the team and demand an explanation for the changed schedule.",
+                "best": false,
+                "outcome": "A public accusation may escalate the situation without documenting or safely reviewing the change.",
+                "principle": "Proportionate response"
+            },
+            {
+                "label": "Tell your colleague the schedule is probably routine and advise them not to raise it formally.",
+                "best": false,
+                "outcome": "Dismissal may discourage reporting a possible retaliation concern before it can be assessed.",
+                "principle": "Speaking up"
+            },
+            {
+                "label": "Encourage them to document the change and raise the concern through an appropriate independent channel.",
+                "best": true,
+                "outcome": "Do not assume motive from one event, but preserve facts and use a channel capable of reviewing the pattern fairly.",
+                "principle": "Do not assume motive from one event, but preserve facts and use a channel capable of reviewing the pattern fairly."
+            },
+            {
+                "label": "Take the safe first step for retaliation concern, but omit the final verification or written handover.",
+                "best": false,
+                "outcome": "The first step helps, but the missing verification or handover leaves the decision incomplete.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-19",
+        "number": 19,
+        "title": "The confidential screenshot",
+        "level": "advanced",
+        "summary": "A team member shares a screenshot of a complainant’s personal details in a large chat to ask for help identifying the case.",
+        "situation": "You are handling the confidential screenshot during your shift. A team member shares a screenshot of a complainant’s personal details in a large chat to ask for help identifying the case.",
+        "recommended_summary": "Ask the sender to stop sharing it, avoid forwarding it, and notify the responsible supervisor or privacy contact.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Ask the sender to crop out the complainant's name, then forward the screenshot to the whole team for context.",
+                "best": false,
+                "outcome": "The image may remain identifiable, and a wider share increases the privacy exposure.",
+                "principle": "Confidentiality"
+            },
+            {
+                "label": "Ask the sender to stop sharing it, avoid forwarding it, and notify the responsible supervisor or privacy contact.",
+                "best": true,
+                "outcome": "Limiting further distribution reduces harm.",
+                "principle": "Limiting further distribution reduces harm. A prompt report helps the responsible person contain the disclosure and assess next steps."
+            },
+            {
+                "label": "Delete your copy and wait for the supervisor to decide whether the large chat needs a correction before handover.",
+                "best": false,
+                "outcome": "Deleting one copy does not stop circulation or notify the responsible privacy contact.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "Take the safe first step for confidential screenshot, but omit the final verification or written handover. A team member.",
+                "best": false,
+                "outcome": "The first step helps, but the missing verification or handover leaves the decision incomplete.",
+                "principle": "Integrity"
+            }
+        ]
+    },
+    {
+        "slug": "cou-20",
+        "number": 20,
+        "title": "The order to leave it out",
+        "level": "advanced",
+        "summary": "A supervisor asks you to omit a relevant detail from a report because it may raise questions about the unit’s decisions.",
+        "situation": "You are handling the order to leave it out during your shift. A supervisor asks you to omit a relevant detail from a report because it may raise questions about the unit’s decisions.",
+        "recommended_summary": "State that the detail is material, keep the account factual, and seek guidance through the proper review channel.",
+        "draft": true,
+        "options": [
+            {
+                "label": "Leave the material detail out of the report and keep a separate personal note for any later internal review.",
+                "best": false,
+                "outcome": "A private note does not correct an official account that omits material information.",
+                "principle": "Accurate records"
+            },
+            {
+                "label": "Tell the supervisor privately that the detail may matter but submit the report without it until the final review.",
+                "best": false,
+                "outcome": "The report remains incomplete unless the material fact is included or formally addressed.",
+                "principle": "Accountability"
+            },
+            {
+                "label": "State that the detail is material, keep the account factual, and seek guidance through the proper review channel.",
+                "best": true,
+                "outcome": "A report should not be shaped to protect appearances.",
+                "principle": "A report should not be shaped to protect appearances. Factual completeness enables fair review and protects the credibility of the unit."
+            },
+            {
+                "label": "Take the safe first step for order to leave it out, but omit the final verification or written handover.",
+                "best": false,
+                "outcome": "The first step helps, but the missing verification or handover leaves the decision incomplete.",
+                "principle": "Integrity"
+            }
+        ]
+    }
 ]

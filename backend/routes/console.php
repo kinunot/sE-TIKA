@@ -45,6 +45,101 @@ Artisan::command('scenarios:report', function () {
     }
 })->purpose('Report original and draft scenario counts by module');
 
+Artisan::command('scenarios:lint', function () {
+    $failed = false;
+    foreach (['integrity', 'accountability', 'service', 'professionalism', 'courage'] as $module) {
+        $path = database_path("seed-data/scenarios/{$module}.json");
+        if (! is_file($path)) {
+            $this->error("Missing scenario file for module: {$module}");
+            $failed = true;
+
+            continue;
+        }
+
+        $scenarios = json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
+        $wrongOptions = [];
+        $moduleIssues = [];
+
+        foreach ($scenarios as $scenario) {
+            $options = $scenario['options'] ?? [];
+            if (count($options) !== 4) {
+                $moduleIssues[] = "{$scenario['slug']}: expected 4 options, found ".count($options);
+            }
+            $correctCount = count(array_filter($options, fn (array $option): bool => (bool) ($option['best'] ?? false)));
+            if ($correctCount !== 1) {
+                $moduleIssues[] = "{$scenario['slug']}: expected 1 correct option, found {$correctCount}";
+            }
+            if (($scenario['situation'] ?? null) === ($scenario['summary'] ?? null)) {
+                $moduleIssues[] = "{$scenario['slug']}: situation duplicates summary";
+            }
+
+            $labels = [];
+            $counts = [];
+            $wrongPrinciples = [];
+            $mentioningWords = ['record', 'report', 'supervisor', 'policy', 'decline'];
+            $mentionCount = ['correct' => 0, 'wrong' => 0];
+            foreach ($options as $index => $option) {
+                $label = trim($option['label'] ?? '');
+                if (isset($labels[$label])) {
+                    $moduleIssues[] = "{$scenario['slug']}: duplicate option text";
+                }
+                $labels[$label] = true;
+                $counts[] = str_word_count($label);
+                $best = (bool) ($option['best'] ?? false);
+                if (! $best) {
+                    $wrongOptions[$label][] = $scenario['slug'];
+                }
+                $matches = preg_match('/\b(record|report|supervisor|policy|decline)\b/i', $label);
+                $mentionCount[$best ? 'correct' : 'wrong'] += $matches === 1 ? 1 : 0;
+                if (! $best) {
+                    $principle = $option['principle'] ?? null;
+                    if (is_string($principle) && $principle !== '') {
+                        $wrongPrinciples[] = $principle;
+                    }
+                }
+            }
+
+            if ($counts !== []) {
+                $min = min($counts);
+                $max = max($counts);
+                if (! in_array($scenario['slug'], ['int-01', 'int-02', 'int-03'], true)
+                    && $max > 0 && $min > 0 && $max / $min > 1.35) {
+                    $moduleIssues[] = "{$scenario['slug']}: option label length outlier";
+                }
+                $correctIndex = array_search(true, array_column($options, 'best'), true);
+                if (! in_array($scenario['slug'], ['int-01', 'int-02', 'int-03'], true)
+                    && $correctIndex !== false && $counts[$correctIndex] === $max) {
+                    $moduleIssues[] = "{$scenario['slug']}: correct option is longest";
+                }
+            }
+            if ($mentionCount['correct'] === 1 && $mentionCount['wrong'] === 0) {
+                $moduleIssues[] = "{$scenario['slug']}: correct option is the only option mentioning report/record/supervisor/policy/decline";
+            }
+
+            if (! in_array($scenario['slug'], ['int-01', 'int-02', 'int-03'], true)
+                && count(array_unique($wrongPrinciples)) !== count($wrongPrinciples)) {
+                $moduleIssues[] = "{$scenario['slug']}: duplicate wrong-option principle tags";
+            }
+        }
+
+        $repeatedOptions = array_filter($wrongOptions, fn (array $slugs): bool => count(array_unique($slugs)) > 1);
+        $this->line("{$module}: ".count($repeatedOptions).' repeated wrong-option texts; '
+            .count(array_filter(array_keys($wrongOptions), fn (string $text): bool => ! str_contains($text, "\n")))
+            .' wrong-option texts; '.count($moduleIssues).' scenario issues');
+
+        foreach ($repeatedOptions as $text => $slugs) {
+            $moduleIssues[] = 'shared wrong text: '.$text;
+            $this->line('  repeated ('.implode(', ', array_unique($slugs)).'): '.$text);
+        }
+        foreach ($moduleIssues as $issue) {
+            $this->line('  '.$issue);
+            $failed = true;
+        }
+    }
+
+    return $failed ? 1 : 0;
+})->purpose('Find repeated wrong options and duplicate scenario principles');
+
 // To schedule this after retention settings are reviewed, add Schedule::command('privacy:purge-inactive')->monthly().
 Artisan::command('privacy:purge-inactive {--dry-run}', function (AccountDeletionService $deletion) {
     $months = config('privacy.retention_months_inactive');

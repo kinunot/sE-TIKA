@@ -8,18 +8,7 @@ import { errorMessage, resendRegistrationCode } from '../lib/api'
 import AuthShell from '../components/AuthShell'
 import PasswordField from '../components/PasswordField'
 import PrivacyNoticeLink from '../components/PrivacyNoticeLink'
-
-const schema = z.object({
-  name: z.string().min(1, 'Name is required').max(100),
-  email: z.string().min(1, 'Email is required').email('Enter a valid email'),
-  password: z.string().min(12, 'At least 12 characters')
-    .regex(/[A-Za-z]/, 'Include a letter').regex(/[0-9]/, 'Include a number'),
-  password_confirmation: z.string(),
-  privacy_consent: z.boolean().refine((accepted) => accepted, 'You must agree to the privacy notice.'),
-}).refine((v) => v.password === v.password_confirmation, {
-  path: ['password_confirmation'], message: 'Passwords do not match',
-})
-type Form = z.infer<typeof schema>
+import { useT } from '../i18n/LanguageContext'
 
 function responseDetails(error: unknown) {
   if (typeof error !== 'object' || error === null || !('response' in error)) {
@@ -36,6 +25,18 @@ function responseDetails(error: unknown) {
 }
 
 export default function Register() {
+  const { t } = useT()
+  const schema = z.object({
+    name: z.string().min(1, t('register_name_required')).max(100),
+    email: z.string().min(1, t('login_email_required')).email(t('login_email_valid')),
+    password: z.string().min(12, t('register_password_min'))
+      .regex(/[A-Za-z]/, t('register_password_letter')).regex(/[0-9]/, t('register_password_number')),
+    password_confirmation: z.string(),
+    privacy_consent: z.boolean().refine((accepted) => accepted, t('register_consent_required')),
+  }).refine((v) => v.password === v.password_confirmation, {
+    path: ['password_confirmation'], message: t('register_password_match'),
+  })
+  type Form = z.infer<typeof schema>
   const { user, register: signUp, verifyEmail } = useAuth()
   const nav = useNavigate()
   const [step, setStep] = useState<'details' | 'verification'>('details')
@@ -93,7 +94,7 @@ export default function Register() {
     setCodeError('')
 
     if (!/^\d{6}$/.test(code)) {
-      setCodeError('Enter the 6-digit code.')
+      setCodeError(t('register_enter_code'))
       return
     }
 
@@ -146,23 +147,23 @@ export default function Register() {
     <AuthShell>
       {step === 'details' ? (
         <form className="card auth" onSubmit={handleSubmit(onSubmit)} noValidate>
-          <span className="eyebrow">Create account</span>
-          <h1>Create your account</h1>
-          <p className="lede small">Use a work-neutral name. Do not enter real incident details or personal data.</p>
+          <span className="eyebrow">{t('register_create')}</span>
+          <h1>{t('register_heading')}</h1>
+          <p className="lede small">{t('register_lede')}</p>
           {error && <p className="error" role="alert">{error}</p>}
-          <label>Full name<input autoComplete="name" {...register('name')} /></label>
+          <label>{t('register_full_name')}<input autoComplete="name" {...register('name')} /></label>
           {errors.name && <span className="error">{errors.name.message}</span>}
-          <label>Email<input type="email" autoComplete="email" {...register('email')} /></label>
+          <label>{t('login_email')}<input type="email" autoComplete="email" {...register('email')} /></label>
           {errors.email && <span className="error">{errors.email.message}</span>}
           <PasswordField
-            label="Password"
+            label={t('login_password')}
             autoComplete="new-password"
             error={errors.password?.message}
             resetKey={passwordResetKey}
             {...register('password')}
           />
           <PasswordField
-            label="Confirm password"
+            label={t('register_confirm_password')}
             autoComplete="new-password"
             error={errors.password_confirmation?.message}
             resetKey={passwordResetKey}
@@ -171,22 +172,22 @@ export default function Register() {
           <label className="privacy-consent-check">
             <input type="checkbox" {...register('privacy_consent')} />
             <span>
-              I have read the privacy notice and I freely and knowingly agree to the processing of my personal data as described.
-              {' '}<PrivacyNoticeLink>Read the privacy notice</PrivacyNoticeLink>.
+              {t('register_consent')}
+              {' '}<PrivacyNoticeLink>{t('settings_read_privacy')}</PrivacyNoticeLink>.
             </span>
           </label>
           {errors.privacy_consent && <span className="error">{errors.privacy_consent.message}</span>}
-          <div><button disabled={isSubmitting}>{isSubmitting ? 'Sending code...' : 'Continue'}</button></div>
-          <p className="muted">Already registered? <Link to="/login">Sign in</Link></p>
+          <div><button disabled={isSubmitting}>{isSubmitting ? t('register_sending') : t('common_continue')}</button></div>
+          <p className="muted">{t('register_already')} <Link to="/login">{t('register_sign_in')}</Link></p>
         </form>
       ) : (
         <section className="card auth">
-          <span className="eyebrow">Email verification</span>
-          <h1>Check your email</h1>
-          <p className="lede small">We sent a 6-digit code to {email}. It expires in 10 minutes.</p>
+          <span className="eyebrow">{t('register_verification')}</span>
+          <h1>{t('register_check_email')}</h1>
+          <p className="lede small">{t('register_code_sent', { email })}</p>
           {error && <p className="error" role="alert">{error}</p>}
           <form onSubmit={onVerify} noValidate>
-            <label htmlFor="verification-code">Verification code</label>
+            <label htmlFor="verification-code">{t('register_verification_code')}</label>
             <input
               id="verification-code"
               className="verification-code-input"
@@ -205,7 +206,7 @@ export default function Register() {
             {codeError && <span className="error" id="verification-code-error" role="alert">{codeError}</span>}
             <div className="verification-actions">
               <button type="submit" disabled={isVerifying || code.length !== 6}>
-                {isVerifying ? 'Verifying...' : 'Verify and create account'}
+                {isVerifying ? t('register_verifying') : t('register_verify')}
               </button>
               <button
                 type="button"
@@ -213,7 +214,7 @@ export default function Register() {
                 onClick={onResend}
                 disabled={isResending || resendSeconds > 0}
               >
-                {isResending ? 'Sending...' : resendSeconds > 0 ? `Resend in ${resendSeconds}s` : 'Resend code'}
+                {isResending ? t('register_resend_sending') : resendSeconds > 0 ? t('register_resend_in', { seconds: resendSeconds }) : t('register_resend')}
               </button>
             </div>
           </form>
@@ -221,7 +222,7 @@ export default function Register() {
             event.preventDefault()
             returnToDetails()
           }}>
-            Use a different email
+            {t('register_different_email')}
           </a>
         </section>
       )}

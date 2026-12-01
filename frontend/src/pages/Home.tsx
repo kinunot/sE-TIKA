@@ -3,12 +3,14 @@ import { useQuery } from '@tanstack/react-query'
 import { api } from '../lib/api'
 import type { Dashboard } from '../lib/types'
 import Icon from '../components/Icon'
+import { useT } from '../i18n/LanguageContext'
 
-function ago(iso: string | null) {
-  if (!iso) return 'no attempts yet'
+function ago(iso: string | null, locale: string) {
+  if (!iso) return ''
   const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000)
-  if (d < 0) return 'today'
-  return d <= 0 ? 'today' : d === 1 ? '1 day ago' : `${d} days ago`
+  if (d < 0) return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(0, 'day')
+  if (d <= 0) return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(0, 'day')
+  return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(-d, 'day')
 }
 
 function Ring({ pct, done, total }: { pct: number; done: number; total: number }) {
@@ -26,13 +28,14 @@ function Ring({ pct, done, total }: { pct: number; done: number; total: number }
 }
 
 export default function Home() {
+  const { t, locale } = useT()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['dashboard'],
     queryFn: async () => (await api.get<Dashboard>('/dashboard')).data,
   })
 
-  if (isLoading) return <p className="muted">Loading...</p>
-  if (isError || !data) return <p className="error">Could not load your dashboard.</p>
+  if (isLoading) return <p className="muted">{t('common_loading')}</p>
+  if (isError || !data) return <p className="error">{t('dashboard_load_error')}</p>
 
   const total = data.scenario_total
   const done = data.attempts_total
@@ -44,46 +47,46 @@ export default function Home() {
 
   return (
     <div className="dashboard-page">
-      <h1>Welcome to E-TIKA</h1>
-      <p className="lede">Practice ethical judgment through realistic scenarios and reflect on professional decision-making.</p>
+      <h1>{t('dashboard_welcome')}</h1>
+      <p className="lede">{t('dashboard_lede')}</p>
 
       <section className="stats">
         <div className="card">
-          <h3 className="stat-title">Training attempts</h3>
+          <h3 className="stat-title">{t('dashboard_training_attempts')}</h3>
           <div className="big">{done}</div>
           <div className="meter"><div style={{ width: `${pct}%` }} /></div>
           <p className="muted small">
-            {done} of {total}{data.last_attempt_at ? ` \u00b7 last attempt ${ago(data.last_attempt_at)}` : ' \u00b7 no attempts yet'}
+            {done} of {total}{data.last_attempt_at ? ` · ${t('dashboard_last_attempt', { time: ago(data.last_attempt_at, locale) })}` : ` · ${t('dashboard_no_attempts')}`}
           </p>
         </div>
         <div className="card">
-          <h3 className="stat-title">Best-practice choice, first try</h3>
+          <h3 className="stat-title">{t('dashboard_first_try')}</h3>
           <div className="big">{firstTryPct}%</div>
           <p className="muted small">{data.first_try_best} of {done} scenarios</p>
         </div>
         <div className="card">
-          <h3 className="stat-title">Reflections saved</h3>
+          <h3 className="stat-title">{t('dashboard_reflections')}</h3>
           <div className="big">{data.reflections_saved}</div>
-          {data.waiting_for_reflection > 0 && <span className="chip orange">{data.waiting_for_reflection} waiting for a reflection</span>}
+          {data.waiting_for_reflection > 0 && <span className="chip orange">{t('dashboard_waiting_reflection', { count: data.waiting_for_reflection })}</span>}
         </div>
       </section>
 
       <section className="upnext">
         <div className="upnext-copy">
-          <span className="small-label">{data.next ? 'Up next' : 'All done'}</span>
+          <span className="small-label">{data.next ? t('dashboard_up_next') : t('dashboard_all_done')}</span>
           {data.next ? (
             <>
-              <h2>Scenario {data.next.position}: {data.next.title}</h2>
+              <h2>{t('dashboard_scenario', { position: data.next.position, title: data.next.title })}</h2>
               <p className="tagline-row"><Icon name="tag" size={16} /> {data.next.module}</p>
               <div className="btn-row">
-                <Link className="btn light" to={`/training/${data.next.slug}`}>Start scenario</Link>
-                <Link className="btn ghost" to="/knowledge">Knowledge check</Link>
+                <Link className="btn light" to={`/training/${data.next.slug}`}>{t('dashboard_start_scenario')}</Link>
+                <Link className="btn ghost" to="/knowledge">{t('dashboard_knowledge_check')}</Link>
               </div>
             </>
           ) : (
             <>
-              <h2>You have completed every available scenario.</h2>
-              <div className="btn-row"><Link className="btn ghost" to="/knowledge">Knowledge check</Link></div>
+              <h2>{t('dashboard_completed_every')}</h2>
+              <div className="btn-row"><Link className="btn ghost" to="/knowledge">{t('dashboard_knowledge_check')}</Link></div>
             </>
           )}
         </div>
@@ -93,26 +96,26 @@ export default function Home() {
       {data.milestone ? (
         <section className="card milestone">
           <span className="m-icon"><Icon name="trophy" size={24} /></span>
-          <strong className="m-title">Next milestone: {data.milestone.target} scenarios</strong>
+          <strong className="m-title">{t('dashboard_next_milestone', { target: data.milestone.target })}</strong>
           <div className="m-bar"><div style={{ width: `${msPct}%` }} /></div>
           <span className="m-togo">{data.milestone.to_go} to go</span>
-          <Link to="/achievements" className="m-link">View achievements</Link>
+          <Link to="/achievements" className="m-link">{t('dashboard_view_achievements')}</Link>
         </section>
       ) : (
         <section className="card milestone">
           <span className="m-icon"><Icon name="trophy" size={24} /></span>
-          <strong className="m-title">All milestones completed</strong>
-          <Link to="/achievements" className="m-link">View achievements</Link>
+          <strong className="m-title">{t('dashboard_all_milestones')}</strong>
+          <Link to="/achievements" className="m-link">{t('dashboard_view_achievements')}</Link>
         </section>
       )}
 
-      <h2 className="section">Your progress</h2>
-      <p className="muted">Continue with the next unanswered scenario in any module.</p>
+      <h2 className="section">{t('dashboard_progress')}</h2>
+      <p className="muted">{t('dashboard_progress_lede')}</p>
 
       <section className="modgrid">
         {data.modules.map((m) => {
           const p = m.total ? Math.round((m.completed / m.total) * 100) : 0
-          const label = m.total === 0 ? 'Coming soon' : m.completed >= m.total ? 'Review' : m.completed === 0 ? 'Start' : 'Continue'
+          const label = m.total === 0 ? t('dashboard_coming_soon') : m.completed >= m.total ? t('dashboard_review') : m.completed === 0 ? t('dashboard_start') : t('dashboard_continue')
           return (
             <div className="card modcard" key={m.slug}>
               <h3>{m.title}</h3>
@@ -131,19 +134,16 @@ export default function Home() {
 
       <section className="linkgrid">
         <Link to="/training" className="card linkcard">
-          <h3>Scenario training</h3>
-          <p className="muted">Work through ethical dilemmas with structured debriefs.</p>
+          <h3>{t('dashboard_scenario_training')}</h3>
+          <p className="muted">{t('dashboard_scenario_training_lede')}</p>
         </Link>
         <Link to="/records" className="card linkcard">
-          <h3>My training records</h3>
-          <p className="muted">Review past decisions, feedback, and written reflections.</p>
+          <h3>{t('dashboard_records')}</h3>
+          <p className="muted">{t('dashboard_records_lede')}</p>
         </Link>
       </section>
 
-      <p className="notice-box">
-        Not a disciplinary or individual ranking system. Do not enter names, real incident details,
-        confidential records, or personal data. Progress is saved to your account for training purposes only.
-      </p>
+      <p className="notice-box">{t('dashboard_notice')}</p>
     </div>
   )
 }

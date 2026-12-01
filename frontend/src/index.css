@@ -510,6 +510,29 @@ textarea { width: 100%; resize: vertical; }
 .settings-card-heading { margin-bottom: 20px; }
 .settings-card-heading h2 { margin-bottom: 6px; }
 .settings-card-heading p { margin: 0; color: var(--muted); font-size: 15px; }
+.settings-language-control {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.settings-language-control legend { margin-bottom: 8px; }
+.settings-language-control label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.settings-language-control input { width: 18px; height: 18px; accent-color: var(--teal); }
 .settings-form { display: grid; gap: 16px; }
 .settings-field { display: grid; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; }
 .settings-field input { width: 100%; height: 44px; min-height: 44px; padding: 10px 14px; border-radius: 12px; font-size: 16px; font-weight: 400; }
@@ -712,6 +735,9 @@ textarea { width: 100%; resize: vertical; }
 
 @media (max-width: 375px) {
   .header { gap: 3px; padding: 0 4px; }
+  .settings-language-control { grid-template-columns: minmax(0, 1fr); }
+  .settings-card, .card { min-width: 0; }
+  .opt { padding: 12px; overflow-wrap: anywhere; }
   .logo-cell { gap: 5px; }
   .logo-text { font-size: 10px; letter-spacing: .04em; }
   .side-note { font-size: 10.5px; }

@@ -21,6 +21,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $last_login_at
  * @property Carbon|null $privacy_consented_at
  * @property string|null $privacy_notice_version
+ * @property string|null $locale
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */

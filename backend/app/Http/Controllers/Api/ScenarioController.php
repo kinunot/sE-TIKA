@@ -16,7 +16,12 @@ class ScenarioController extends Controller
 {
     public function show(Request $request, Scenario $scenario)
     {
-        $scenario->load(['module:id,slug,title', 'options']);
+        $scenario->load('module:id,slug,title');
+        $options = $scenario->options()
+            ->whereBetween('sort', [1, 4])
+            ->get()
+            ->shuffle()
+            ->values();
 
         return [
             'id' => $scenario->id,
@@ -27,7 +32,7 @@ class ScenarioController extends Controller
             'situation' => $scenario->situation,
             'module' => ['slug' => $scenario->module->slug, 'title' => $scenario->module->title],
             // Only id and label: the correct answer is never sent before answering.
-            'options' => $scenario->options->map(fn ($o) => ['id' => $o->id, 'label' => $o->label])->values(),
+            'options' => $options->map(fn ($o) => ['id' => $o->id, 'label' => $o->label])->values(),
             'attempted' => Attempt::where('user_id', $request->user()->id)
                 ->where('scenario_id', $scenario->id)->exists(),
         ];
@@ -42,7 +47,9 @@ class ScenarioController extends Controller
         $data = $request->validate([
             'option_id' => [
                 'required', 'integer',
-                Rule::exists('scenario_options', 'id')->where('scenario_id', $scenario->id),
+                Rule::exists('scenario_options', 'id')
+                    ->where('scenario_id', $scenario->id)
+                    ->whereIn('sort', [1, 2, 3, 4]),
             ],
         ]);
 
@@ -50,7 +57,7 @@ class ScenarioController extends Controller
             $user = $request->user();
             $option = ScenarioOption::findOrFail($data['option_id']);
 
-            $isFirstTry = !Attempt::where('user_id', $user->id)
+            $isFirstTry = ! Attempt::where('user_id', $user->id)
                 ->where('scenario_id', $scenario->id)->exists();
 
             $attempt = Attempt::create([
@@ -63,7 +70,10 @@ class ScenarioController extends Controller
 
             $achievements->evaluate($user);
 
-            $best = $scenario->options()->where('is_best_practice', true)->first();
+            $best = $scenario->options()
+                ->whereBetween('sort', [1, 4])
+                ->where('is_best_practice', true)
+                ->first();
             $next = $progress->nextScenario($user, $scenario);
 
             return [
