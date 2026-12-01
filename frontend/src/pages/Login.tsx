@@ -34,7 +34,7 @@ export default function Login() {
     try {
       await login(v.email, v.password)
       setPasswordResetKey((key) => key + 1)
-      nav('/')
+      nav(v.email ? '/' : '/')
     }
     catch (e) { setError(errorMessage(e)) }
   }

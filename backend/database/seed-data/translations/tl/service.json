@@ -1,0 +1,665 @@
+{
+  "_note": "Machine-assisted draft. Needs review by a native Filipino speaker.",
+  "scenarios": {
+    "ser-01": {
+      "title": "Reklamong walang nakasaad na tirahan",
+      "summary": "Isang taong walang permanenteng tirahan ang gustong mag-ulat ng banta ngunit wala itong maibigay na numero ng bahay. Sinasabi ng reception desk na hindi maaaring simulan ang ulat nang wala ito.",
+      "situation": "Isang taong walang permanenteng tirahan ang gustong mag-ulat ng banta ngunit wala itong maibigay na numero ng bahay. Sinasabi ng reception desk na hindi maaaring simulan ang ulat nang wala ito.",
+      "recommended_summary": "Makinig sa kuwento, itala ang magagamit na datos ng pagkakakilanlan, at ipaliwanag kung anong impormasyon ang maaaring idagdag sa ibang pagkakataon.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Pakinggan ang kuwento, itala ang mga detalye ng pagkakakilanlan, at ipaliwanag kung ano ang maaaring idagdag mamaya.",
+          "outcome": "Hindi dapat mawalan ng pagkakataong marinig ang isang tao dahil kulang ang tirahan.",
+          "principle": "Hindi dapat mawalan ng pagkakataong marinig ang isang tao dahil kulang ang tirahan. Itala ang anumang magagamit na impormasyon at ipaliwanag nang malinaw ang susunod na hakbang.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Tumangging simulan ang ulat ng banta hangga?t walang maibigay na numero ng bahay ang taong walang tirahan.",
+          "outcome": "Hindi hadlang ang kulang na tirahan sa pagtatala ngayon ng kuwento at mga magagamit na detalye.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Ipahanap sa isang dumaraan ang pagkakakilanlan ng tao bago magtala ng anuman sa talaarawan ng pulisya.",
+          "outcome": "Hindi puwedeng magbigay ang di-kilalang tao ng napatunayang pagkakakilanlan at maaaring ilantad ang kalagayan ng tao nang walang pahintulot.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa reklamo ngunit laktawan ang awtorisadong proseso o ang kinakailangang suporta sa komunikasyon.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-02": {
+      "title": "Drayber ng traysikel na hindi makabasa ng form",
+      "summary": "Naghihingi ng tulong ang isang drayber ng traysikel na maunawaan ang form tungkol sa nasirang side mirror pagkatapos ng insidente sa kalsada. Lumalaki ang pila.",
+      "situation": "Naghihingi ng tulong ang isang drayber ng traysikel na maunawaan ang form tungkol sa nasirang side mirror pagkatapos ng insidente sa kalsada. Lumalaki ang pila.",
+      "recommended_summary": "Ipaliwanag ang form sa simpleng salita, tiyakin ang pag-unawa, at ialok ang karaniwang tulong na available.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ituro ang mga kahon at papirmahin ang drayber bago pa dumami ang naghihintay sa pila.",
+          "outcome": "Hindi ipinapakita ng isang pirma na nauunawaan ng drayber ang ulat ng pinsala o ang kanyang isinasaad.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Isulat ang detalye ng sira sa salamin at ipatango sa drayber bilang kumpirmasyon ng iyong isinulat.",
+          "outcome": "Kung huhulaan ang salaysay, maaaring maitala ang mga detalyeng hindi naunawaan o ibinigay ng drayber.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Ipaliwanag ang form sa payak na salita, tiyakin ang pag-unawa, at ialok ang karaniwang tulong.",
+          "outcome": "Bahagi ng makatarungang paglilingkod ang malinaw na komunikasyon.",
+          "principle": "Bahagi ng makatarungang paglilingkod ang malinaw na komunikasyon. Maaaring maiwasan ng pagkumpirma sa pag-unawa ang mga pagkakamali at hindi kailangang pagbalik.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tulungan agad ang drayber sa form ngunit laktawan ang awtorisadong proseso ng paglilingkod.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-03": {
+      "title": "Saksing balisa",
+      "summary": "Dumating ang isang saksi na halatang nabagabag matapos makakita ng pananakit sa gabi malapit sa palengke at nahihirapang magsalita sa mataong lobby.",
+      "situation": "Dumating ang isang saksi na halatang nabagabag matapos makakita ng pananakit sa gabi malapit sa palengke at nahihirapang magsalita sa mataong lobby.",
+      "recommended_summary": "Ilipat ang pag-uusap sa angkop at pribadong lugar at hayaan ang saksi na magsalita sa sariling bilis.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Pagkuwentuhin ang saksi tungkol sa pagsalakay sa mataong counter upang hindi bumagal ang pila.",
+          "outcome": "Maaaring magdulot ng mas maraming pagkabalisa ang pampublikong lugar at ilantad ang saksi sa mga taong malapit.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Hayaan ang kaibigan na magsalaysay tungkol sa pagsalakay habang nakikinig ang saksi sa lobby.",
+          "outcome": "Maaaring hindi sinasadyang baguhin ng kasama ang mga detalye, at hindi direktang narinig ang saksi.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Ilipat ang usapan sa angkop na pribadong lugar at hayaang magpaliwanag ang saksi sa sariling bilis.",
+          "outcome": "Makakatulong ang kalmado at pribadong lugar upang mas malinaw na maibahagi ng isang tao ang kaniyang kuwento.",
+          "principle": "Makakatulong ang kalmado at pribadong lugar upang mas malinaw na maibahagi ng isang tao ang kaniyang kuwento. Sinusuportahan ng magalang na pakikinig ang dignidad at kapaki-pakinabang na impormasyon.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tulungan agad ang saksi ngunit laktawan ang awtorisadong proseso o suporta sa komunikasyon.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-04": {
+      "title": "Tao na nagsasalita ng ibang wika",
+      "summary": "Nagbigay ang isang bisita ng pahayag sa wikang hindi mo gaanong nauunawaan, at nag-alok ang isang kaibigan na magsalin habang naghihintay sa malapit.",
+      "situation": "Nagbigay ang isang bisita ng pahayag sa wikang hindi mo gaanong nauunawaan, at nag-alok ang isang kaibigan na magsalin habang naghihintay sa malapit.",
+      "recommended_summary": "Maghanap ng angkop na tagasalin-wika o suporta sa wika at ipaliwanag ang anumang pagkaantala.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Humanap ng angkop na tagasalin o suporta sa wika at ipaliwanag kung magkakaroon ng pagkaantala.",
+          "outcome": "Maaaring hindi sinasadyang maimpluwensiyahan ng kaibigan ang kuwento o ilantad ang pribadong detalye.",
+          "principle": "Maaaring hindi sinasadyang maimpluwensiyahan ng kaibigan ang kuwento o ilantad ang pribadong detalye. Nakakatulong ang maaasahang suporta sa wika upang malayang makilahok ang tao.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Gamitin ang naghihintay na kaibigan bilang tagasalin at itala kaagad ang pahayag ng bisita.",
+          "outcome": "Maaaring hindi walang kinikilingan o sapat na tumpak ang kaibigan para sa isang opisyal na pahayag.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Hilingin sa bisita na siya mismo ang sumulat at pumirma ng pahayag sa sarili niyang wika.",
+          "outcome": "Maaaring hindi pa rin maintindihan nang tama ang pirmahang pahayag kung walang makapagpapatunay kung ano ang nakasaad nito.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tulungan agad ang bisitang nagsasalita ng ibang wika ngunit laktawan ang awtorisadong proseso.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-05": {
+      "title": "Hindi naasikaso ang tawag-balitaan",
+      "summary": "Nangako kang tatawag sa nagsasampang reklamo bago matapos ang shift, ngunit nakabinbin pa rin ang imbestigasyon.",
+      "situation": "Nangako kang tatawag sa nagsasampang reklamo bago matapos ang shift, ngunit nakabinbin pa rin ang imbestigasyon.",
+      "recommended_summary": "Makipag-ugnayan sa nagsasampang reklamo bago matapos ang shift, ipaliwanag ang nalalaman, at magbigay ng makatotohanang susunod na balita.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Tawagan ang nagsampa bago matapos ang shift, sabihin ang nalalaman, at itakda kung kailan ang susunod na balita.",
+          "outcome": "Iginagalang ng maagap na balita ang oras ng tao nang hindi ipinapangako ang isang resulta na hindi mo makokontrol.",
+          "principle": "Iginagalang ng maagap na balita ang oras ng tao nang hindi ipinapangako ang isang resulta na hindi mo makokontrol. Pinapababa ng malinaw na inaasahan ang maiiwasang pagkabalisa.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Hintaying makumpleto ang imbestigasyon bago tumawag sa nagsampa, kahit matapos na ang iyong shift.",
+          "outcome": "Maaaring ipaliwanag ng pangakong balita kung ano ang nakabinbin nang hindi sinasabing tapos na ang imbestigasyon.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Ipaubaya sa susunod na shift ang tawag matapos nilang mabasa ang rekord at malaman ang resulta.",
+          "outcome": "Nalalagpasan ng pagpapasa ng tawag ang pangako at nag-iiwan sa tao nang walang maagap na balita.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa kahilingan ngunit laktawan ang awtorisadong proseso o suporta sa pakikipag-ugnayan.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-06": {
+      "title": "Ang pila sa counter",
+      "summary": "Isang nakatatandang residente ang matagal nang naghihintay habang ang mga dumating mamaya ay dinadala sa ibang counter. Hindi niya alam kung saan pupunta.",
+      "situation": "Isang nakatatandang residente ang matagal nang naghihintay habang ang mga dumating mamaya ay dinadala sa ibang counter. Hindi niya alam kung saan pupunta.",
+      "recommended_summary": "Kilalanin ang residente, linawin ang pila, at ituro siya sa tamang lugar ng serbisyo.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Paghintaying matapos ang kabilang counter ang nakatatandang residente bago magbigay ng direksyon.",
+          "outcome": "Matagal nang naghihintay ang residente at kailangan ng malinaw na direksyon sa tamang lugar ng serbisyo.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ipadala ang residente sa hulihan ng pila dahil dumating siya bago magbukas ang counter na iyon.",
+          "outcome": "Hindi nakatutulong ang patakaran sa pila kung nasa maling lugar ng serbisyo ang residente nang walang paliwanag.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Kilalanin ang residente, linawin kung saan siya dapat pumila, at ituro ang tamang lugar ng paglilingkod.",
+          "outcome": "Kasama sa pagiging patas ang pagtulong sa mga tao na maunawaan ang isang nakakalitong proseso.",
+          "principle": "Kasama sa pagiging patas ang pagtulong sa mga tao na maunawaan ang isang nakakalitong proseso. Maaaring maiwasan ng maikling paliwanag na hindi napansin ang isang tao.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa pila ngunit laktawan ang awtorisadong proseso o kinakailangang tulong sa komunikasyon.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-07": {
+      "title": "Sugatang nagtitinda sa kalye",
+      "summary": "May bahagyang pinsala ang isang nagtitinda sa kalye matapos ang kaguluhan at nais niyang magbigay ng impormasyon, ngunit hindi niya kayang mawalan ng kita sa araw na iyon.",
+      "situation": "May bahagyang pinsala ang isang nagtitinda sa kalye matapos ang kaguluhan at nais niyang magbigay ng impormasyon, ngunit hindi niya kayang mawalan ng kita sa araw na iyon.",
+      "recommended_summary": "Tiyakin kung kailangan ng agarang pangangalagang medikal, ipaliwanag ang magagamit na paraan ng pag-uulat, at huwag pilitin ang nagtitinda.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Kunin muna ang buong salaysay bago alamin kung kailangan ng medikal na lunas ang sugat ng tindera.",
+          "outcome": "Maaaring maantala ng pagkuha muna ng mga detalye ang agarang pangangalaga at hindi pinapansin ang kaligtasan ng tindera.",
+          "principle": "Proporsyonal na tugon",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Tiyakin kung kailangan ng agarang lunas, ipaliwanag ang mga paraan ng pag-uulat, at huwag siyang pilitin.",
+          "outcome": "Hindi dapat kailangang pumili ang tao sa pagitan ng agarang kaligtasan at pagkakataong marinig.",
+          "principle": "Hindi dapat kailangang pumili ang tao sa pagitan ng agarang kaligtasan at pagkakataong marinig. Ipaliwanag ang mga opsyon at hayaan ang tao na gumawa ng may kaalamang desisyon.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Pabalikin ang tindera matapos magsara ang puwesto upang hindi siya mawalan ng kita ngayong araw.",
+          "outcome": "Naantala ng mungkahing ito ang magagamit na paraan ng pag-uulat at hindi tinugunan ang sugat at pag-aalala.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa sugatang tindera ngunit laktawan ang awtorisadong proseso o suporta sa komunikasyon.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-08": {
+      "title": "Pamilya na humihingi ng balita",
+      "summary": "Dumating ang isang miyembro ng pamilya upang itanong kung saan dinala ang isang nasa hustong gulang na kamag-anak matapos ang insidente. Limitado ang iyong impormasyon at hindi mo puwedeng kumpirmahin ang kalagayan ng tao.",
+      "situation": "Dumating ang isang miyembro ng pamilya upang itanong kung saan dinala ang isang nasa hustong gulang na kamag-anak matapos ang insidente. Limitado ang iyong impormasyon at hindi mo puwedeng kumpirmahin ang kalagayan ng tao.",
+      "recommended_summary": "Ipaliwanag ang maaari mong patotohanan, protektahan ang pribadong impormasyon, at ituro ang pamilya sa awtorisadong punto ng pakikipag-ugnayan.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ibahagi ang napatotohanan, ingatan ang pribadong impormasyon, at ituro ang pamilya sa awtorisadong tanggapan.",
+          "outcome": "Puwedeng magkasabay ang malasakit at pagiging kumpidensyal.",
+          "principle": "Puwedeng magkasabay ang malasakit at pagiging kumpidensyal. Magbigay ng tumpak na gabay nang hindi nagbabahagi ng impormasyong wala kang awtorisasyon na isiwalat.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ihayag kung sinong nasa hustong gulang ang dinala sa himpilan batay lamang sa pangalang ibinigay sa reception.",
+          "outcome": "Hindi napatutunayan ng pangalan lamang ang kalagayan, at maaaring ilantad ng hindi kumpirmadong pagbibigay ng impormasyon ang pribadong detalye.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Huwag ipaliwanag kung ano ang maaaring alamin at pauwiin ang pamilya hanggang matapos ang pagsisiyasat.",
+          "outcome": "Kung pipigilin ang lahat ng gabay, wala silang awtorisadong punto ng pakikipag-ugnayan o susunod na hakbang.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa pamilyang nagtatanong ngunit laktawan ang awtorisadong proseso o suporta sa komunikasyon.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-09": {
+      "title": "Reklamo tungkol sa maingay na pista",
+      "summary": "Nag-ulat ang isang residente ng paulit-ulit na ingay sa gabi habang may pista sa barangay. Kabilang sa mga sangkot ang isang lokal na tagapag-ayos na humihiling na ituring itong minsanang pangyayari lamang.",
+      "situation": "Nag-ulat ang isang residente ng paulit-ulit na ingay sa gabi habang may pista sa barangay. Kabilang sa mga sangkot ang isang lokal na tagapag-ayos na humihiling na ituring itong minsanang pangyayari lamang.",
+      "recommended_summary": "Pakinggan ang pag-aalala ng residente, itala ang ulat, at gamitin ang parehong proseso ng pagtugon sa iba.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Iwaksi ang reklamo dahil tiniyak ng tagaayos na titigil ang tugtog matapos ang susunod na kanta.",
+          "outcome": "Hindi kapalit ng pakikinig at pagtatala ng pag-aalala ng residente ang paninindigan ng lokal na tagaayos.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Pakinggan ang residente, itala ang reklamo, at sundin ang prosesong ginagamit sa iba pang ulat.",
+          "outcome": "Hindi dapat ididikta ng ugnayan sa komunidad kung kaninong pag-aalala ang dapat pakinggan.",
+          "principle": "Hindi dapat ididikta ng ugnayan sa komunidad kung kaninong pag-aalala ang dapat pakinggan. Makatarungan sa mga residente at tagaayos ng pista ang tuluy-tuloy na proseso.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Paharapin nang mag-isa ang residente sa tagaayos at pabalikin lamang kung magpatuloy ang ingay.",
+          "outcome": "Maaaring lumala ang alitan at maantala ang tugon sa serbisyo kung pipilitin siyang sarili na lutasin ito.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa reklamo ngunit laktawan ang awtorisadong proseso o suporta sa pakikipag-ugnayan.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-10": {
+      "title": "Ang tinedyer sa istasyon",
+      "summary": "Pumunta nang mag-isa ang isang tinedyer upang iulat ang mga banta sa internet at nag-aalala na makikita ng kaniyang pamilya ang mga mensahe.",
+      "situation": "Pumunta nang mag-isa ang isang tinedyer upang iulat ang mga banta sa internet at nag-aalala na makikita ng kaniyang pamilya ang mga mensahe.",
+      "recommended_summary": "Makipag-usap nang may paggalang, ipaliwanag ang mga limitasyon sa privacy at opsyon sa proteksyon, at isali ang angkop na proseso ng suporta.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ipakita muna sa mga taong naghihintay sa lobby ang mga mensaheng may banta upang sila ang magsuri sa panganib.",
+          "outcome": "Inilalantad ng pampublikong pagpapakita ang mga pribadong mensahe ng menor de edad at maaaring dagdagan ang takot.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Kausapin nang magalang ang kabataan, linawin ang hangganan ng pagiging pribado, at isaayos ang nararapat na proteksyon.",
+          "outcome": "Kailangan ng mga kabataan ang malinaw na paliwanag kung ano ang puwedeng manatiling pribado at anong suporta ang maaaring kailanganin.",
+          "principle": "Kailangan ng mga kabataan ang malinaw na paliwanag kung ano ang puwedeng manatiling pribado at anong suporta ang maaaring kailanganin. Iwasan ang mga pangakong hindi mo matutupad.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tawagan ang pamilya ng tinedyer at basahin nang malakas ang mga mensahe bago linawin ang pagiging pribado o pakinggan ang kagustuhan niya.",
+          "outcome": "Maaaring masira ng agarang pagbabahagi ang tiwala at lampasan ang proseso ng proteksyon para sa isang kabataan.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa kabataan ngunit laktawan ang awtorisadong proseso o kinakailangang suporta sa komunikasyon.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-11": {
+      "title": "Wheelchair sa pasukan",
+      "summary": "Dumating sa pasukan ng himpilan ang isang gumagamit ng wheelchair, ngunit hindi niya magamit ang karaniwang silid ng panayam. Iminungkahi ng mga tauhan na kunin ang pahayag sa labas.",
+      "situation": "Dumating sa pasukan ng himpilan ang isang gumagamit ng wheelchair, ngunit hindi niya magamit ang karaniwang silid ng panayam. Iminungkahi ng mga tauhan na kunin ang pahayag sa labas.",
+      "recommended_summary": "Humanap ng pribado at accessible na lugar at itanong sa tao kung anong akomodasyon ang makakabuti sa kaniya.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Humanap ng pribado at naaabot na lugar at itanong kung anong akomodasyon ang kailangan ng tao.",
+          "outcome": "Maaaring makasira sa privacy at dignidad ang paglipat ng talakayan sa labas.",
+          "principle": "Maaaring makasira sa pagiging kumpidensyal at dignidad ang paglipat ng talakayan sa labas. Tanungin ang tao at gumawa ng makatarungang accessible na pagsasaayos.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Kunin ang pahayag sa labas ng pasukan ng himpilan, kung saan maririnig ito ng mga tauhan at ibang tao.",
+          "outcome": "Maaaring ilantad ng panayam sa labas ang pribadong impormasyon at hindi magbigay ng accessible na pakikilahok.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Buhatin ang gumagamit ng wheelchair paakyat sa silid nang hindi muna tinatanong ang kaniyang kagustuhan.",
+          "outcome": "Hindi iginagalang ng paglipat sa tao nang walang pahintulot ang kaniyang pagpapasiya at maaaring magdulot ng panganib sa kaligtasan.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa gumagamit ng wheelchair ngunit laktawan ang awtorisadong proseso o suporta sa komunikasyon.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-12": {
+      "title": "Tindera na natatakot sa paghihiganti",
+      "summary": "Nag-ulat ng panliligalig ang isang tindera sa palengke ngunit nag-aatubiling magbigay ng pangalan dahil regular na bumibisita sa kaniyang puwesto ang taong inirereklamo.",
+      "situation": "Nag-ulat ng panliligalig ang isang tindera sa palengke ngunit nag-aatubiling magbigay ng pangalan dahil regular na bumibisita sa kaniyang puwesto ang taong inirereklamo.",
+      "recommended_summary": "Makinig nang walang pamimilit, ipaliwanag ang magagamit na opsyon sa kaligtasan at pag-uulat, at itala lamang ang kusang ibibigay ng tao.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Piliting pangalanan ng tindera ang nanliligalig bago talakayin ang mga paraan ng pag-uulat at kaligtasan.",
+          "outcome": "Puwedeng makatanggap ang tindera ng impormasyon nang hindi pinipilit na agad ibunyag ang pagkakakilanlan.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Pakinggan siya nang walang pamimilit, ipaliwanag ang mga pagpipilian, at itala lamang ang kusang ibinahagi.",
+          "outcome": "Maaaring patahimikin ng pamimilit ang tao o magbunga ng impormasyong hindi maaasahan.",
+          "principle": "Maaaring pagpatahimikin ng pamimilit ang isang tao o makagawa ng hindi maaasahang impormasyon. Nakakatulong ang malinaw na opsyon at magalang na bilis upang makagawa ang tao ng may kaalamang desisyon.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Ipangakong isusulat na poprotektahan ang puwesto niya kapalit ng buong pahayag ngayong araw, nang hindi sinusuri ang patakaran.",
+          "outcome": "Hindi mo puwedeng garantiya ang proteksyon, at maaaring pilitin ng pangako ang tindera na magbunyag.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa tindera ngunit laktawan ang awtorisadong proseso at suportang kailangan sa pakikipag-ugnayan.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-13": {
+      "title": "Paulit-ulit na ipinapasa sa maling opisina",
+      "summary": "Tatlong beses nang ipinapasa ang isang tao sa pagitan ng dalawang opisina habang humihingi ng tulong sa nawawalang dokumento. Walang opisina ang nagpaliwanag kung sino ang humahawak nito.",
+      "situation": "Tatlong beses nang ipinapasa ang isang tao sa pagitan ng dalawang opisina habang humihingi ng tulong sa nawawalang dokumento. Walang opisina ang nagpaliwanag kung sino ang humahawak nito.",
+      "recommended_summary": "Makipag-ugnayan sa nararapat na opisina upang tiyakin kung sino ang responsable at maayos na maipasa ang kaso.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Pabalikin sa unang opisina ang taong nawalan ng dokumento upang kumuha ng panibagong referral slip.",
+          "outcome": "Hindi natutukoy ng isa pang paglalakbay ang responsibilidad o nagbibigay sa tao ng kumpirmadong pagpasa.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Tawagan ang nararapat na opisina, tiyakin kung sino ang responsable, at malinaw na ipasa ang kaso.",
+          "outcome": "Inililipat ng paulit-ulit na pagtuturo ang pasanin sa taong humihingi ng tulong.",
+          "principle": "Inililipat ng paulit-ulit na pagtuturo ang pasanin sa taong humihingi ng tulong. Mas magalang at mas malamang malutas ang kaso ng kumpirmadong pagpasa.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Isama ang bisita sa ikalawang opisina at umalis nang hindi tinitiyak kung tatanggapin nito ang kaso.",
+          "outcome": "Maaaring magdulot ng isa pang pagtanggi at maulit ang pagkaantala ang hindi kumpirmadong pagtuturo.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa maling referral ngunit laktawan ang awtorisadong proseso o suporta sa komunikasyon.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-14": {
+      "title": "Karamihang kumukuha ng video sa nagrereklamo",
+      "summary": "Kumukuha ng video ang mga tao sa mataong lobby ng istasyon sa isang nagsasampang reklamo na sinusubukang ilarawan ang sensitibong alitan sa pamilya.",
+      "situation": "Kumukuha ng video ang mga tao sa mataong lobby ng istasyon sa isang nagsasampang reklamo na sinusubukang ilarawan ang sensitibong alitan sa pamilya.",
+      "recommended_summary": "Protektahan ang privacy ng nagsasampa, ilipat siya sa angkop na lugar, at ipaliwanag ang mga hakbang na ginagawa.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ingatan ang privacy ng nagsampa, ilipat siya sa angkop na lugar, at ipaliwanag ang mga hakbang na ginagawa.",
+          "outcome": "Maaaring ilantad ng pampublikong pagfi-film ang sensitibong impormasyon at makapagpigil sa pag-uulat.",
+          "principle": "Maaaring ilantad ng pagkuha ng video sa publiko ang sensitibong impormasyon at makahadlang sa pag-uulat. Gumamit ng mahinahong paraan upang mapangalagaan ang privacy nang hindi hinahadlangan ang legal na gawain.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Paghintayin siya sa lobby na kinukunan ng video hanggang magsawa ang mga nagre-record bago siya kausapin nang pribado.",
+          "outcome": "Nananatiling lantad sa mga manonood at kamera ang sensitibong salaysay habang naghihintay.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Ipahayag na bawal magrekord at ilarawan sa karamihan ang alitan habang naghihintay ang nagsampa sa reception.",
+          "outcome": "Inuulit ng pagbabahagi sa publiko ang mga pribadong detalye at maaaring lalong magdulot ng atensyon.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa nagsampa ngunit laktawan ang awtorisadong proseso o ang kinakailangang suporta sa pakikipag-ugnayan.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-15": {
+      "title": "Residente na walang telepono",
+      "summary": "Walang gumaganang telepono ang isang residente at nagtatanong kung paano siya makakatanggap ng balita tungkol sa ulat na ginawa niya.",
+      "situation": "Walang gumaganang telepono ang isang residente at nagtatanong kung paano siya makakatanggap ng balita tungkol sa ulat na ginawa niya.",
+      "recommended_summary": "Magkasundo sa praktikal na paraan ng pakikipag-ugnayan at ipaliwanag kung kailan at saan puwede siyang ligtas na bumalik.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ipaabot sa kapitbahay ang balita at hilinging sabihin nito sa residente ang mga detalye ng ulat.",
+          "outcome": "Maaaring ilantad ng kapitbahay ang pribadong impormasyon at hindi ito napagkasunduang paraan ng pakikipag-ugnayan.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Pagkasunduan ang praktikal na paraan ng pakikipag-ugnayan at ligtas na oras at lugar para sa susunod na balita.",
+          "outcome": "Maaaring maibukod ang mga tao kapag ipinapalagay ng proseso na may telepono ang lahat.",
+          "principle": "Maaaring maibukod ang mga tao kapag ipinapalagay ng proseso na may telepono ang lahat. Ginagawang makatotohanan ng pinagkasunduang alternatibo ang kasunod na pakikipag-ugnayan.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihan ang residente na bumalik sa himpilan anumang oras na inaakala niyang dapat may balita na.",
+          "outcome": "Walang ligtas na lugar o maaasahang oras ang bukas na tagubilin para sa kasunod na pakikipag-ugnayan.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa residente ngunit laktawan ang awtorisadong proseso o suportang kailangan sa pakikipag-ugnayan.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-16": {
+      "title": "Mataong evacuation point",
+      "summary": "Pagkatapos ng malakas na ulan, humihingi ng tulong ang mga residente sa evacuation point na hanapin ang kanilang mga hiwalay na kamag-anak habang humaharap sa maraming kahilingan ang mga tauhan.",
+      "situation": "Pagkatapos ng malakas na ulan, humihingi ng tulong ang mga residente sa evacuation point na hanapin ang kanilang mga hiwalay na kamag-anak habang humaharap sa maraming kahilingan ang mga tauhan.",
+      "recommended_summary": "Pag-ukulan ng prayoridad ang agarang pangangailangang pangkaligtasan, itala ang mga kahilingan, at iugnay ang balita sa itinalagang relief point.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Unahin ang agarang panganib, itala ang mga kahilingan, at iugnay ang balita sa itinalagang sentro ng ayuda.",
+          "outcome": "Nakakatulong ang malinaw na pag-uuna at nakatalang kahilingan upang hindi mawala ang mga agarang kaso sa karamihan.",
+          "principle": "Nakakatulong ang malinaw na pag-uuna at nakatalang kahilingan upang hindi mawala ang mga agarang kaso sa karamihan. Huwag mangako ng muling pagkikita bago mapatunayang tama ang impormasyon.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Isulat sa pampublikong pisara ang pangalan ng magkakahiwalay na pamilya upang madaling mahanap sila ng lahat.",
+          "outcome": "Maaaring ilantad ng pampublikong talaan ang personal na impormasyon at makalikha ng kalituhan sa panahon ng pagtugon.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tulungan lamang ang mga pamilyang nasa counter at sabihan ang iba na pumila muli sa ibang pagkakataon.",
+          "outcome": "Maaaring hindi makita ng nakatakdang pila ang agarang pangangailangang pangkaligtasan ng mga naghihintay sa ibang lugar.",
+          "principle": "Proporsyonal na tugon",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Tumulong agad sa evacuation point ngunit laktawan ang awtorisadong proseso o suporta sa pakikipag-ugnayan.",
+          "outcome": "Nakakatulong ang tulong, ngunit maaaring mawalan ang tao ng nararapat na suporta kung lalampasan ang awtorisadong paraan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-17": {
+      "title": "Ang tagasalin ay kapitbahay",
+      "summary": "May taong nag-uulat ng pang-aabuso at inalok siyang tulungan ng kapitbahay na nakakakilala sa magkabilang panig bilang tagasalin. Iginiit ng kapitbahay na manatili sa silid.",
+      "situation": "May taong nag-uulat ng pang-aabuso at inalok siyang tulungan ng kapitbahay na nakakakilala sa magkabilang panig bilang tagasalin. Iginiit ng kapitbahay na manatili sa silid.",
+      "recommended_summary": "Mag-alok ng walang kinikilingang tagasalin at pribadong pag-uusap, at ipaliwanag ang dahilan nang hindi sinisisi ang kapitbahay.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Hayaan ang kapitbahay na magsalin ng ulat dahil kilala niya ang mga taong sangkot sa pang-aabuso.",
+          "outcome": "Nagdaragdag ang kanilang ugnayan ng panganib ng bias at pumipigil sa pribadong pag-uusap.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Gumamit ng awtomatikong salin sa sensitibong pahayag sa halip na maghanap ng walang kinikilingang tagasalin.",
+          "outcome": "Maaaring makaligtaan ng awtomatikong pagsasalin ang mahalagang kahulugan at hindi ito nagbibigay ng angkop na kumpidensyal na suporta.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Humanap ng walang kinikilingang tagasalin at pribadong lugar, at ipaliwanag ang dahilan nang mahinahon.",
+          "outcome": "Nakakatulong ang neutral na tagasalin na protektahan ang katumpakan at kaligtasan.",
+          "principle": "Nakakatulong ang neutral na tagasalin na protektahan ang katumpakan at kaligtasan. Dapat makapagsalita ang nag-uulat nang walang kasamang may kaugnayan sa kabilang panig.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang unang ligtas na hakbang ngunit laktawan ang panghuling pagsusuri o pagpasa ng tungkulin.",
+          "outcome": "Nakakatulong ang unang hakbang, ngunit hindi kumpleto ang desisyon dahil kulang ang pagpapatunay o malinaw na pagpasa.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-18": {
+      "title": "Nagsasampong reklamo na nagagalit",
+      "summary": "Bumalik ang isang nagsasampa na galit dahil walang nagpaliwanag kung ano ang nangyari pagkatapos ng kaniyang unang ulat. Tumaas ang kaniyang boses sa counter.",
+      "situation": "Bumalik ang isang nagsasampa na galit dahil walang nagpaliwanag kung ano ang nangyari pagkatapos ng kaniyang unang ulat. Tumaas ang kaniyang boses sa counter.",
+      "recommended_summary": "Kilalanin ang pagkaantala, makinig nang hindi lumalala ang sitwasyon, at magbigay ng malinaw at napatunayang balita o susunod na hakbang.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Pagsabihan ang galit na nagsampa na hinaan ang boses bago hanapin ang naantalang ulat niya.",
+          "outcome": "Maaaring lalong lumala ng pagsita ang palitan sa counter nang hindi kinikilala ang hindi naipaliwanag na pagkaantala.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Kilalanin ang pagkaantala, makinig nang mahinahon, at magbigay ng napatunayang balita o susunod na hakbang.",
+          "outcome": "Maaaring tanda ng hindi nalutas na pagkukulang sa serbisyo ang galit.",
+          "principle": "Maaaring tanda ng hindi nalutas na pagkukulang sa serbisyo ang galit. Maaaring maibalik ng kalmadong paliwanag at tiyak na susunod na hakbang ang tiwala nang walang di-napatunayang pangako.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Ipangakong malulutas ang kaso ngayong araw bago suriin sa rekord ang kasalukuyang kalagayan nito.",
+          "outcome": "Maaaring malinlang ng hindi napatunayang takdang panahon at makalikha ng isa pang napalampas na pangako.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang unang ligtas na hakbang ngunit laktawan ang panghuling pagsusuri o pagpasa ng tungkulin.",
+          "outcome": "Nakakatulong ang unang hakbang, ngunit hindi kumpleto ang desisyon dahil kulang ang pagpapatunay o malinaw na pagpasa.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-19": {
+      "title": "Taong may kapansanan na ipinagpapalagay na naguguluhan",
+      "summary": "Sa isang pagsusuri sa komunidad, sinusubukang ipaliwanag ang isang pag-aalala ng taong may kapansanan sa pagsasalita. Sinasagot ng ibang residente ang bawat tanong para sa kaniya.",
+      "situation": "Sa isang pagsusuri sa komunidad, sinusubukang ipaliwanag ang isang pag-aalala ng taong may kapansanan sa pagsasalita. Sinasagot ng ibang residente ang bawat tanong para sa kaniya.",
+      "recommended_summary": "Direktang kausapin ang tao, bigyan siya ng oras sa komunikasyon, at itanong kung anong suporta ang gusto niya.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Pagsagutin ang ibang residente sa mga tanong ng taong may kapansanan upang matapos agad ang pagsusuri.",
+          "outcome": "Dapat direktang kausapin ang tao at hayaan siyang ilahad ang sarili niyang pag-aalala.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Kausapin mismo ang tao, bigyan siya ng sapat na oras, at itanong kung anong tulong ang nais niya.",
+          "outcome": "Dapat manatili ang taong kasangkot bilang pangunahing pinagmulan ng sarili niyang kuwento.",
+          "principle": "Dapat manatili ang taong kasangkot bilang pangunahing pinagmulan ng sarili niyang kuwento. Iginagalang ng pasensyosong komunikasyon ang awtonomiya at nagpapahusay sa katumpakan.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Itigil ang usapan kapag sinabi ng kasama na walang dapat iulat na suliranin ang taong may kapansanan.",
+          "outcome": "Hindi pinapatunayan ng sagot ng kasama kung ano ang gustong sabihin ng taong may kapansanan.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang unang ligtas na hakbang ngunit laktawan ang panghuling pagsusuri o pagpasa ng tungkulin.",
+          "outcome": "Nakakatulong ang unang hakbang, ngunit hindi kumpleto ang desisyon dahil kulang ang pagpapatunay o malinaw na pagpasa.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "ser-20": {
+      "title": "Pamilya sa gate ng istasyon",
+      "summary": "Maraming kamag-anak ang dumating matapos ang isang malubhang insidente at humihingi ang bawat isa ng iba’t ibang detalye habang kinukumpirma pa ng mga tauhan ang nangyari.",
+      "situation": "Maraming kamag-anak ang dumating matapos ang isang malubhang insidente at humihingi ang bawat isa ng iba’t ibang detalye habang kinukumpirma pa ng mga tauhan ang nangyari.",
+      "recommended_summary": "Maglaan ng iisang punto ng pakikipag-ugnayan, ibahagi lamang ang napatunayang impormasyon, at ipaliwanag kung kailan ibibigay ang susunod na balita.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ibahagi sa lahat ng kamag-anak ang hindi pa kumpirmadong salaysay upang matimbang nila kung alin ang kapani-paniwala.",
+          "outcome": "Maaaring magdulot ng pagkabalisa sa pamilya at magpakalat ng maling impormasyon tungkol sa insidente ang pag-uulit ng mga usap-usapan.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Paalisin ang mga kamag-anak at pabalikin bukas nang walang itinalagang makakausap o oras ng balita.",
+          "outcome": "Walang maaasahang paraan ang pag-alis sa kanila nang walang susunod na hakbang upang makatanggap ng napatunayang impormasyon.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Magtalaga ng iisang makakausap, magbahagi lamang ng napatunayan, at tukuyin kung kailan ang susunod na balita.",
+          "outcome": "Nababawasan ng pare-pareho at napatunayang balita ang kalituhan at pinoprotektahan ang privacy.",
+          "principle": "Nababawasan ng pare-pareho at napatunayang balita ang kalituhan at pinoprotektahan ang pagiging kumpidensyal. Nararapat ang magalang na komunikasyon sa mga pamilya kahit kinukumpirma pa ang mga katotohanan.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang unang ligtas na hakbang ngunit laktawan ang panghuling pagsusuri o nakasulat na pagpasa.",
+          "outcome": "Nakakatulong ang unang hakbang, ngunit hindi kumpleto ang desisyon dahil kulang ang pagpapatunay o malinaw na pagpasa.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    }
+  }
+}

@@ -14,14 +14,14 @@ use Illuminate\Http\Request;
 class AchievementController extends Controller
 {
     private const DESCRIPTIONS = [
-        'first_scenario'    => 'Complete your first scenario.',
-        'scenarios_10'      => 'Complete 10 different scenarios.',
-        'scenarios_25'      => 'Complete 25 different scenarios.',
-        'scenarios_50'      => 'Complete 50 different scenarios.',
-        'scenarios_100'     => 'Complete all 100 scenarios.',
+        'first_scenario' => 'Complete your first scenario.',
+        'scenarios_10' => 'Complete 10 different scenarios.',
+        'scenarios_25' => 'Complete 25 different scenarios.',
+        'scenarios_50' => 'Complete 50 different scenarios.',
+        'scenarios_100' => 'Complete all 100 scenarios.',
         'first_certificate' => 'Earn a certificate in any module.',
-        'knowledge_80'      => 'Score at least 80% on a knowledge check.',
-        'all_certificates'  => 'Earn a certificate in every module.',
+        'knowledge_80' => 'Score at least 80% on a knowledge check.',
+        'all_certificates' => 'Earn a certificate in every module.',
     ];
 
     public function __invoke(Request $request, ProgressService $progress)
@@ -32,7 +32,8 @@ class AchievementController extends Controller
 
         $certificates = Module::withCount('scenarios')->orderBy('sort')->get()
             ->map(function ($module) use ($earned, $done) {
-                $key = 'cert_' . $module->slug;
+                $key = 'cert_'.$module->slug;
+
                 return [
                     'slug' => $module->slug,
                     'title' => $module->title,

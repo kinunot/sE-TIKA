@@ -16,6 +16,7 @@ class ScenarioController extends Controller
 {
     public function show(Request $request, Scenario $scenario)
     {
+        abort_if($scenario->draft && $request->user()->role !== 'admin', 404);
         $scenario->load('module:id,slug,title');
         $options = $scenario->options()
             ->whereBetween('sort', [1, 4])
@@ -44,6 +45,7 @@ class ScenarioController extends Controller
         ProgressService $progress,
         AchievementService $achievements
     ) {
+        abort_if($scenario->draft && $request->user()->role !== 'admin', 404);
         $data = $request->validate([
             'option_id' => [
                 'required', 'integer',

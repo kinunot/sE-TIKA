@@ -248,6 +248,16 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         $user = $request->user();
+        if (! $user->is_active) {
+            Auth::guard('web')->logout();
+            if ($request->hasSession()) {
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+            }
+            throw ValidationException::withMessages([
+                'email' => 'This account is inactive. Contact the administrator.',
+            ]);
+        }
         $user->forceFill(['last_login_at' => now()])->save();
         $notifications->notifyPrivacyNoticeIfOutdated($user);
         AuditLog::record('login', $user->id, $request);

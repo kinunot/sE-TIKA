@@ -38,4 +38,9 @@ class Attempt extends Model
     {
         return $this->hasOne(Reflection::class);
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

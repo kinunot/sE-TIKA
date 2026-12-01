@@ -6,7 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Attempt;
 use App\Models\KnowledgeResult;
 use App\Models\Module;
+use App\Models\Reflection;
+use App\Models\Scenario;
 use App\Models\User;
+use App\Models\UserAchievement;
 
 class SummaryController extends Controller
 {
@@ -20,7 +23,12 @@ class SummaryController extends Controller
 
         return [
             'trainees' => User::where('role', 'trainee')->count(),
+            'active_trainees' => User::where('role', 'trainee')->where('is_active', true)->count(),
+            'scenarios' => Scenario::count(),
             'attempts' => Attempt::count(),
+            'average_performance' => (int) round(Attempt::count() ? Attempt::where('is_best_practice', true)->count() * 100 / Attempt::count() : 0),
+            'pending_reflections' => Reflection::where('reviewed', false)->count(),
+            'achievements_earned' => UserAchievement::count(),
             'modules' => Module::withCount('scenarios')->orderBy('sort')->get()->map(fn ($m) => [
                 'title' => $m->title,
                 'scenarios' => $m->scenarios_count,

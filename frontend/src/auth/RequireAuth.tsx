@@ -6,5 +6,11 @@ export default function RequireAuth() {
   const loc = useLocation()
   if (loading) return <p className="center">Loading…</p>
   if (!user) return <Navigate to="/login" state={{ from: loc }} replace />
+  if (loc.pathname.startsWith('/admin') && user.role !== 'admin') {
+    return <Navigate to="/" replace />
+  }
+  if (!loc.pathname.startsWith('/admin') && user.role === 'admin') {
+    return <Navigate to="/admin/dashboard" replace />
+  }
   return <Outlet />
 }

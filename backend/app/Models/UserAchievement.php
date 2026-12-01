@@ -18,4 +18,9 @@ class UserAchievement extends Model
     public $timestamps = false;
 
     protected $casts = ['earned_at' => 'datetime'];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

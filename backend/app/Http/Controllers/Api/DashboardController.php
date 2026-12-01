@@ -27,10 +27,10 @@ class DashboardController extends Controller
             $position = Scenario::join('modules', 'modules.id', '=', 'scenarios.module_id')
                 ->where(function ($q) use ($next) {
                     $q->where('modules.sort', '<', $next->module->sort)
-                      ->orWhere(function ($q2) use ($next) {
-                          $q2->where('modules.sort', $next->module->sort)
-                             ->where('scenarios.sort', '<=', $next->sort);
-                      });
+                        ->orWhere(function ($q2) use ($next) {
+                            $q2->where('modules.sort', $next->module->sort)
+                                ->where('scenarios.sort', '<=', $next->sort);
+                        });
                 })->count();
 
             $nextPayload = [

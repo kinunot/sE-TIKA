@@ -1,0 +1,93 @@
+{
+  "_note": "Machine-assisted draft. Needs review by a native Filipino speaker.",
+  "questions": {
+    "q1": {
+      "question": "Aling pahayag ang pinakamainam na naglalarawan sa pananagutan sa pagpupulis?",
+      "explanation": "Ibig sabihin ng pananagutan ay kaya mong ipakita anumang oras kung ano ang ipinasiya mo at kung bakit, hindi lamang kapag may nagtanong.",
+      "reviewed": false,
+      "options": {
+        "1": "Iwasan ang pagkakamali sa pamamagitan ng hindi pagsubok ng anumang bago.",
+        "2": "Ipaubaya sa mga superbisor ang pananagutan sa mga kinalabasan.",
+        "3": "Panagutan ang iyong mga pasiya at kilos, at mag-ingat ng mga rekord na magpapatunay sa mga ito.",
+        "4": "Ipaliwanag lamang ang iyong mga pasiya kapag may nagsampa ng reklamo."
+      }
+    },
+    "q2": {
+      "question": "May nakita kang pagkakamali sa naisumiteng ulat. Ano ang wastong paraan para itama ito?",
+      "explanation": "Dapat makita at may petsa ang mga pagwawasto upang mapanatili ng rekord ang integridad nito.",
+      "reviewed": false,
+      "options": {
+        "1": "Palitan ang orihinal na ulat para maging malinis tingnan ang rekord.",
+        "2": "Magdagdag ng pagwawastong may petsa at iwanang nakikita ang orihinal.",
+        "3": "Huwag itong galawin maliban kung may makapansin.",
+        "4": "Pakiusapan nang palihim ang katrabaho na baguhin ito."
+      }
+    },
+    "q3": {
+      "question": "Nag-alok ng libreng biyahe sa inyong unit ang kontratistang naghihintay ng pag-renew ng kontrata. Ano ang dapat mong gawin?",
+      "explanation": "Salungatan ng interes ang pagtanggap ng benepisyo mula sa taong may nakabinbing pasiya, kahit ibabahagi ito ng buong unit.",
+      "reviewed": false,
+      "options": {
+        "1": "Tanggapin ito kung buong unit ang sasama.",
+        "2": "Tanggapin ito at ideklara pagkatapos.",
+        "3": "Tumanggi at iulat ang alok sa iyong superbisor.",
+        "4": "Tanggapin ito pero bayaran ang sarili mong pagkain."
+      }
+    },
+    "q4": {
+      "question": "Kailan nararapat gamitin ang iyong access sa sistema ng mga rekord?",
+      "explanation": "Itinatala sa pangalan mo ang bawat paghahanap. Para lamang sa opisyal na tungkulin ang access.",
+      "reviewed": false,
+      "options": {
+        "1": "Kapag humiling ang katrabaho at mapagkakatiwalaan siya.",
+        "2": "Kapag interesado ka sa isang kilalang tao.",
+        "3": "Kapag gusto mong alamin ang tungkol sa kapitbahay.",
+        "4": "Para lamang sa opisyal na layuning may kaugnayan sa iyong mga tungkulin."
+      }
+    },
+    "q5": {
+      "question": "Nakita mong may nilalaktawang hakbang ang iginagalang na nakatataas na katrabaho, at maaari itong magdulot ng pinsala sa hinaharap. Ano ang pinakamainam na tugon?",
+      "explanation": "Hindi nagbabago ang tungkuling magsabi ng alalahanin dahil lamang sa katandaan sa serbisyo o pagiging popular. Makatutulong ang mga katotohanan at wastong proseso para maging patas sa lahat.",
+      "reviewed": false,
+      "options": {
+        "1": "Maghintay hanggang may mangyaring problema.",
+        "2": "Sabihin lamang ito sa iba pang nakababata.",
+        "3": "Ipaabot ang alalahanin sa tamang proseso at ilahad ang mga katotohanan.",
+        "4": "Gawin din iyon para makibagay."
+      }
+    },
+    "q6": {
+      "question": "Paano mo dapat pag-isipan ang mga inilalathala mo sa personal na social media habang nasa serbisyo?",
+      "explanation": "Maaaring makarating ang mga post sa lampas sa nilalayong mambabasa at maiugnay sa tungkulin mo o sa isang kaso, anuman ang intensiyon.",
+      "reviewed": false,
+      "options": {
+        "1": "Maaaring isipin ng iba na sumasalamin ito sa serbisyo, kaya mag-post nang isinasaalang-alang iyon.",
+        "2": "Pribado ito kung pribado ang account.",
+        "3": "Ayos lang ito basta walang pangalan.",
+        "4": "Mahalaga lamang ito kapag naka-uniporme ka."
+      }
+    },
+    "q7": {
+      "question": "Nagbigay nang pasalita ang superbisor mo ng mahalagang tagubilin. Ano ang makatuwirang hakbang?",
+      "explanation": "Makakatulong ang maikling kumpirmasyong nakasulat para maprotektahan ka, ang superbisor at ang kaso.",
+      "reviewed": false,
+      "options": {
+        "1": "Ipagpalagay na tama ang pagkakaalala mo.",
+        "2": "Tanungin ang katrabaho kung ano sa palagay niya ang sinabi.",
+        "3": "Walang gawin at hintaying ulitin ang tagubilin.",
+        "4": "Kumpirmahin ito sa maikli at may-petsang mensaheng nakasulat."
+      }
+    },
+    "q8": {
+      "question": "Napagtanto mong nakagawa ka ng pagkakamaling nakaaapekto sa isang kaso. Ano ang dapat mong unang gawin?",
+      "explanation": "Nakakatulong sa kaso at sa iyong kredibilidad ang maagap at makatotohanang pagsisiwalat, kasama ang mungkahing pagwawasto.",
+      "reviewed": false,
+      "options": {
+        "1": "Maghintay at tingnan kung magkakaroon ito ng epekto.",
+        "2": "Sabihan agad ang superbisor, ilahad ang mga katotohanan, at magmungkahi kung paano ito itatama.",
+        "3": "Tahimik itong itama para walang maabala.",
+        "4": "Pakiusapan ang iba na akuin din ang sisi."
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ class KnowledgeController extends Controller
     public function index(Request $request)
     {
         return [
-            'questions' => KnowledgeQuestion::count(),
+            'questions' => KnowledgeQuestion::where('is_active', true)->count(),
             'results' => KnowledgeResult::where('user_id', $request->user()->id)
                 ->whereNotNull('completed_at')
                 ->latest('completed_at')
@@ -24,14 +24,15 @@ class KnowledgeController extends Controller
 
     public function start(Request $request)
     {
+        $questionCount = KnowledgeQuestion::where('is_active', true)->count();
         $result = KnowledgeResult::create([
             'user_id' => $request->user()->id,
-            'total' => KnowledgeQuestion::count(),
+            'total' => $questionCount,
             'answers' => [],
         ]);
 
         // is_correct is hidden on the model, so it is not sent here.
-        $questions = KnowledgeQuestion::with('options')->orderBy('sort')->get()
+        $questions = KnowledgeQuestion::where('is_active', true)->with('options')->orderBy('sort')->get()
             ->map(fn ($q) => [
                 'id' => $q->id,
                 'question' => $q->question,

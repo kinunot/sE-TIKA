@@ -21,4 +21,14 @@ class Reflection extends Model
     {
         return $this->belongsTo(Attempt::class);
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    protected $casts = [
+        'reviewed' => 'boolean',
+        'reviewed_at' => 'datetime',
+    ];
 }

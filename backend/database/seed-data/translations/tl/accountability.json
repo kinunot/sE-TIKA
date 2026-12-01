@@ -1,0 +1,665 @@
+{
+  "_note": "Machine-assisted draft. Needs review by a native Filipino speaker.",
+  "scenarios": {
+    "acc-01": {
+      "title": "Ang password sa mesa",
+      "summary": "Madalas mong isulat ang password ng iyong sistema sa isang tala na nakadikit sa ilalim ng keyboard para mabilis kang makapag-login sa abalang shift. May bisitang naiwan nang ilang minuto sa opisina nang walang bantay.",
+      "situation": "Pinapangasiwaan mo ang password sa mesa sa iyong shift. Madalas mong isulat ang password ng iyong sistema sa isang tala na nakadikit sa ilalim ng keyboard para mabilis kang makapag-login sa abalang shift. May bisitang naiwan nang ilang minuto sa opisina nang walang bantay.",
+      "recommended_summary": "Sirain ang tala, palitan ang password kung may maaaring nakakita nito, at i-lock ang iyong screen sa tuwing lalabas ka.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Sirain ang tala, palitan ang password kung may nakakita nito, at i-lock ang iyong screen sa tuwing lilisan ka ng mesa.",
+          "outcome": "Kapag inalis ang nakasulat na kopya at ni-lock ang session, nananatili sa isip mo ang credential at ikaw lang ang may kontrol sa iyong mga gawain.",
+          "principle": "Maiuugnay sa iyo ang bawat pagkilos na ginawa sa ilalim ng iyong login. Bahagi ng pag-angkin sa iyong mga pagpapasya ang pagprotekta sa credential, at ang pinakaligtas na tala ay yaong hindi maaaring isulat ng ibang tao.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ibaba lamang ang password note at ipagpatuloy ang paggamit nito habang nasa opisina ang bisita, hanggang maisaulo mo ang password.",
+          "outcome": "Posible pa ring makita o kunan ng larawan ng bisita ang tala, kaya nananatiling nalantad ang password.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihin sa bisita na umalis bago ayusin ang login, pero iwan ang tala sa ilalim ng keyboard hanggang matapos ang susunod na shift.",
+          "outcome": "Kung maghihintay, mananatiling madaling makuha ang credential kahit pagkatapos ng sandaling mag-isa ang bisita sa opisina.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang password nang hindi sinusuri ang kaugnay na log o nakasulat na rekord ng login.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-02": {
+      "title": "Ang reklamo sa maling kategorya",
+      "summary": "Isang reklamo sa counter tungkol sa pagbabanta ng isang kapitbahay ang nailagay sa blotter bilang kahilingan ng tulong. Umalis ang nagreklamo nang walang reference number.",
+      "situation": "Pinapangasiwaan mo ang reklamo sa maling kategorya sa iyong shift. Isang reklamo sa counter tungkol sa pagbabanta ng isang kapitbahay ang nailagay sa blotter bilang kahilingan ng tulong. Umalis ang nagreklamo nang walang reference number.",
+      "recommended_summary": "Ayusin ang entry sa tamang kategorya kasama ang may petsang tala ng pagwawasto, at tawagan ang nagreklamo at ibigay ang reference number.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Burahin ang dating entry at gumawa ng bagong ulat tungkol sa pagbabanta nang hindi itinatala ang pagwawasto sa file ng nagreklamo.",
+          "outcome": "Kapag binura ang unang entry, nabubura rin ang tala ng pagbabago at maaaring maging mahirap patunayan ang ulat ng nagreklamo.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Tawagan ang nagreklamo para magbigay ng update, pero iwan ang maling kategorya at nawawalang numero ng sanggunian sa blotter.",
+          "outcome": "Nakakatulong ang pakikipag-ugnayan, pero nananatiling maling nakategorya at hindi wastong masusubaybayan ang opisyal na entry.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Ayusin ang entry sa tamang kategorya, maglagay ng may petsang tala ng pagwawasto, at ibigay sa nagreklamo ang numero ng sanggunian.",
+          "outcome": "Malinaw at bukas ang pagwawasto sa rekord, at natatanggap ng taong apektado ang nararapat sa kanya.",
+          "principle": "Ipinapakita ng rekord na kayang suriin ang pagwawasto, hindi lang ang panghuling estado. Ayusin ito nang malinaw, ipaalam sa taong apektado, at tiyaking makikita sa trail ang pagbabago.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang reklamo nang hindi sinusuri ang kaugnay na log o nakasulat na rekord ng pagpasa.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-03": {
+      "title": "Ang log ng kagamitan",
+      "summary": "Sa handover, napansin mong nawawala ang isang radio sa rack. Sa log ng nakaraang shift, nakasaad na ito ay ibinalik at isinuring-kasama.",
+      "situation": "Pinapangasiwaan mo ang log ng kagamitan sa iyong shift. Sa handover, napansin mong nawawala ang isang radio sa rack. Sa log ng nakaraang shift, nakasaad na ito ay ibinalik at isinuring-kasama.",
+      "recommended_summary": "Iulat sa superbisor ang pagkakaiba ngayon, itala sa handover log na wala ang radio sa rack, at magsimula ng paghahanap.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Lagdaan ang rack ng radio bilang kumpleto at hanapin ang nawawalang unit pagkatapos ng susunod na team, bago isulat ang handover log.",
+          "outcome": "Kung sasabihin sa handover na present ang radio, maling papatotohanan ang katayuan nito at ililipat sa iba ang hindi nalutas na panganib.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Humiram ng radio sa ibang unit para punuan ang rack nang hindi ina-update ang log, at ibalik ito bago matapos ang turno nang walang ulat.",
+          "outcome": "Natatago ng hindi nakaulat na pagpapalit ang nawawalang radio at lumilikha ito ng pangalawang diperensya sa imbentaryo.",
+          "principle": "Pagpangangasiwa sa ari-arian",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Iulat sa superbisor ang pagkakaiba ngayon at itala sa handover log na wala ang radio sa rack bago magsimula ng paghahanap.",
+          "outcome": "Itinatala mo ang totoong nakita at inilalagay mo ang problema sa taong may kapangyarihang lutasin ito.",
+          "principle": "Ang paglagda sa handover ay pahayag ng katotohanan. Iulat ang totoong nakita, iwanang hindi nababago ang mas naunang entry, at ipaalam ang pagkakaiba sa wastong opisyal na proseso.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang log ng kagamitan nang hindi sinusuri ang kaugnay na rekord o nakasulat na tala ng paghahatid.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-04": {
+      "title": "Ang deadline na nalampasan",
+      "summary": "Hindi pa kompleto ang dokumentong dapat isumite noong tanghali hanggang alas-dos ng hapon dahil mali ang pagkaunawa mo sa iskedyul. Wala pang nagtatanong tungkol dito.",
+      "situation": "Pinapangasiwaan mo ang deadline na nalampasan sa iyong shift. Hindi pa kompleto ang dokumentong dapat isumite noong tanghali hanggang alas-dos ng hapon dahil mali ang pagkaunawa mo sa iskedyul. Wala pang nagtatanong tungkol dito.",
+      "recommended_summary": "Sabihin ngayon sa superbisor, magbigay ng makatotohanang oras ng pagkumpleto, at tapusin ito sa lalong madaling panahon.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Sabihin ngayon sa superbisor, magbigay ng makatotohanang oras ng pagkumpleto, at tapusin ito sa lalong madaling panahon.",
+          "outcome": "Nakakahabol pa ang mga iba pang tao sa kinakailangang pagsasaayos kung maagang ihahayag ang pagkadelay at ipinapakita mong tinatanggap mo ang pagkakamali.",
+          "principle": "Nagsisimula ang pananagutan bago ka pa tanungin. Ang maagang pag-ulat ay nagbibigay-daan sa iba na makapag-adjust, at pinipigilan ang maliit na pagkakamali na maging tanong sa katapatan.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Tapusin nang tahimik ang huling dokumento at lagyan ito ng petsang tanghali para mukhang natugunan ang takdang oras.",
+          "outcome": "Itinatago ng pag-backdate ang pagkaantala at ginagawang hindi maaasahan ang opisyal na timeline.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Maghintay hanggang magtanong ang superbisor, pagkatapos ay ipaliwanag na hindi malinaw ang iskedyul at humiling ng karagdagang oras.",
+          "outcome": "Naantala ng paghihintay ang paunawa sa nalampasang deadline at wala itong makatotohanang plano sa pagkumpleto.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang nalampasang takdang oras nang hindi sinusuri ang kaugnay na log o nakasulat na iskedyul.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-05": {
+      "title": "Ang nawawalang pirma",
+      "summary": "Kailangan ng ulat ng pirma ng superbisor. Tatlong araw na leave ang superbisor at dapat isumite ang ulat ngayon.",
+      "situation": "Pinapangasiwaan mo ang nawawalang pirma sa iyong shift. Kailangan ng ulat ng pirma ng superbisor. Tatlong araw na leave ang superbisor at dapat isumite ang ulat ngayon.",
+      "recommended_summary": "Isumite sa takdang oras kasama ang paunawa na naka-leave ang superbisor, at hilingin sa itinalagang officer-in-charge na pumirma o aprubahan ang pagpapalawig.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Isulat ang pangalan ng absenteng superbisor sa ulat para maisumite bago ang deadline ngayon, nang hindi kinukumpirma kung sino ang may awtoridad.",
+          "outcome": "Maling paglagda para sa ibang tao ang nagpapanggap na may approval at nilalampasan ang itinalagang kapalit.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Isumite sa takdang oras kasama ang paunawa na naka-leave ang superbisor, at hilingin sa officer-in-charge na pumirma o aprubahan ang pagpapalawig.",
+          "outcome": "Ginagamit mo ang delegasyon na mayroon na ang unit at malinaw sa rekord ang dahilan ng pagbabago.",
+          "principle": "Maaaring i-delegate ang awtoridad, ngunit hindi maaaring humiram ng pirma. Gamitin ang delegasyon ng unit at gawing nakikita ang dahilan ng anumang pagbabago.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Isumite ang walang-pirmang ulat at ipaalam sa receiving desk ang nawawalang approval nang hindi muna kinokontak ang officer-in-charge.",
+          "outcome": "Nananatiling hindi ipinaliwanag ang nawawalang approval, kaya maaaring tanggihan o ituring na kumpleto ang ulat.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang nawawalang pirma nang hindi sinusuri ang kaugnay na ulat o nakasulat na rekord ng awtorisadong pagapruba.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Pagsasalita",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-06": {
+      "title": "Ang radio na nahulog",
+      "summary": "Habang tumatakbo sa habulan, nahulog ang iyong radio at nabasag ang antenna. Gumagana pa rin ito pero putol-putol ang transmission. Kulang ng unit ang susunod na shift.",
+      "situation": "Pinapangasiwaan mo ang nahulog na radio sa iyong shift. Habang tumatakbo sa habulan, nahulog ang iyong radio at nabasag ang antenna. Gumagana pa rin ito pero putol-putol ang transmission. Kulang ng unit ang susunod na shift.",
+      "recommended_summary": "Iulat sa superbisor ang pinsala ngayon, lagyan ng tag ang radio bilang may sira, at humiling ng kapalit.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Iulat sa superbisor ang pinsala ngayon, markahan ang radio bilang may sira, at humiling ng kapalit sa lalong madaling panahon.",
+          "outcome": "Nakasulat sa rekord ang sira, hindi na gagamitin ang radio, at malilinaw na maayos ang kakulangan.",
+          "principle": "May aksidente sa larangan; ang pagtatago nito ay isang pagpili. Protektado ng maagap na pag-ulat ang susunod na shift, at ang kakulangan ng unit ang dahilan upang pabilisin ang kapalit, hindi upang patuloy na gamitin ang may sira na radio.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Patuloy na gamitin ang radio na may basag na antenna at itala ang putol-putol na signal sa oras ng turnover lamang.",
+          "outcome": "Maaaring umasa ang susunod na unit sa may sira na kagamitan bago ito maitala o mapalitan.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Palihim na magpalit ng radio sa kalapit na unit para may gumaganang kagamitan ang iyong maikling shift, nang walang pahintulot.",
+          "outcome": "Natatago ng hindi naka-log na pagpapalit ang sira at ginagawang maling ang dalawang inventory ng unit.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang radio nang hindi sinusuri ang kaugnay na log o nakasulat na rekord ng kagamitan.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-07": {
+      "title": "Ang magkakasabay na detalye",
+      "summary": "Tinanggap mo ang bayad na security detail sa Sabado, ngunit napansin mong sumasabay ito sa araw ng training na dati mo nang nakumpirmang dadalo.",
+      "situation": "Pinapangasiwaan mo ang magkakasabay na detalye sa iyong shift. Tinanggap mo ang bayad na security detail sa Sabado, ngunit napansin mong sumasabay ito sa araw ng training na dati mo nang nakumpirmang dadalo.",
+      "recommended_summary": "Sabihin sa kliyente at sa unit sa lalong madaling panahon, suriin ang patakaran sa outside work, at panatilihin ang araw ng training na una mong nakumpirma.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Gawin ang bayad na Sabado detail at hilingin sa training officer na markahan ang araw na hindi mo mapupuntahan bilang naroroon sa roster.",
+          "outcome": "Itatala nito ang training na hindi mo talaga inasikaso at itatago ang salungatan sa pagitan ng dalawang pangako.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Sabihin sa kliyente at sa unit sa lalong madaling panahon, suriin ang patakaran sa outside work, at panatilihin ang araw ng training na una mong nakumpirma.",
+          "outcome": "Agad na nabibigyan ang kliyente ng panahon upang humanap ng kapalit at nananatiling totoo ang parehong pangako.",
+          "principle": "Ang dobleng pag-iskedyul ay karaniwang pagkakamali; ang pagtatago nito ay hindi. Bigyan ang mga taong maaapektuhan ng abiso sa abot ng makakaya, at tuparin ang pangakong unang nakumpirma.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihin sa kliyente ang salungatan sa training pero panatilihin ang parehong booking hanggang may mag-cancel nang hindi nililinaw sa unit ang tutuparin.",
+          "outcome": "Hindi nalulutas ng pag-amyenda ang panganib na ma-miss ang alinmang pangako.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang magkakasabay na detalye nang hindi sinusuri ang kaugnay na log o nakasulat na tala ng iskedyul.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-08": {
+      "title": "Ang paghahanap na hindi hiniling",
+      "summary": "Hinihiling sa iyo ng isang kasamahan na hanapin ang address ng isang tao sa sistema ng rekord, ang sabi ay para lang tingnan. Walang numero ng kaso at opisyal na layunin. May access ka sa sistema; wala ang kasamahan mo.",
+      "situation": "Pinapangasiwaan mo ang paghahanap na hindi hiniling sa iyong shift. Hinihiling sa iyo ng isang kasamahan na hanapin ang address ng isang tao sa sistema ng rekord, ang sabi ay para lang tingnan. Walang numero ng kaso at opisyal na layunin. May access ka sa sistema; wala ang kasamahan mo.",
+      "recommended_summary": "Tumanggi, ipaliwanag na kailangang may numero ng kaso at opisyal na layunin ang access sa rekord, at imungkahi ang pormal na kahilingan.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Tumanggi, ipaliwanag na kailangang may numero ng kaso at opisyal na layunin ang access sa rekord, at imungkahi ang pormal na kahilingan.",
+          "outcome": "Pinoprotektahan mo ang taong pinangangalagaan ang datos at nabibigyan ang kasamahan ng lehitimong paraan.",
+          "principle": "Ang access sa sistema ay para sa opisyal na layunin at naka-log ang bawat paghahanap sa ilalim ng iyong pangalan. Ang para lang tingnan ay hindi isang opisyal na layunin. Protektado ang taong pinagmulan ng datos kung mahinahong tatanggi at ituturo ang pormal na paraan.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Gamitin ang iyong login para tingnan ang address at ipadala sa kasamahan ang resulta lamang, nang walang screenshot, sa personal niyang telepono.",
+          "outcome": "Wala pa ring numero ng kaso at opisyal na layunin ang access, kahit hindi kinopya ang rekord.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Hilingin sa kasamahan na ibigay mamaya ang numero ng kaso, pagkatapos ay hanapin ang address ngayon sa ngalan niya para makatipid ng oras.",
+          "outcome": "Hindi awtorisa ng posibleng hinaharap na case reference ang access bago may wastong layunin.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang isang kasamahan na informal na pangasiwaan ang paghahanap na hindi hiniling nang hindi sinusuri ang kaugnay na log o nakasulat na rekord.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-09": {
+      "title": "Ang camera na hindi gumana",
+      "summary": "Sa pagtugon sa isang mainit na away, nakalimutan mong i-activate ang iyong kamera na isinusuot sa katawan hanggang malapit nang matapos ang sitwasyon. Walang anumang maling nangyari.",
+      "situation": "Pinapangasiwaan mo ang camera na hindi gumana sa iyong shift. Sa pagtugon sa isang mainit na away, nakalimutan mong i-activate ang iyong kamera na isinusuot sa katawan hanggang malapit nang matapos ang sitwasyon. Walang anumang maling nangyari.",
+      "recommended_summary": "Iulat nang nakasulat na na-late ang activation ng camera, sabihin kung kailan at bakit, tiyaking napanatili ang umiiral na footage, at sundin ang procedure ng unit.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Huwag isama sa ulat ang late activation dahil ligtas na natapos ang mainit na away at walang nagreklamo sa handover.",
+          "outcome": "Nananatiling hindi ipinaliwanag ang gap sa recording at kulang sa tumpak na tala kung kailan nagsimula ang pag-film.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Iulat nang nakasulat ang late activation, sabihin kung kailan at bakit, at panatilihin ang footage ayon sa procedure ng unit.",
+          "outcome": "Pwede nang basahin nang magkakasama ang nakasulat na ulat at footage nang walang pagtatago.",
+          "principle": "Hindi paglabag ang gap sa recording kung ito ay hindi sinadya; ang hindi ipinaliwanag o itinagong gap ang problema. Sabihin nang malinaw ang nangyari para sabay na mabasa ang ulat at footage.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihin na aktibo ang camera mula sa simula upang tumugma ang ulat sa recording procedure at maiwasan ang pagbanggit sa handover.",
+          "outcome": "Maling sasabihin nito na may footage para sa bahagi ng sitwasyon na hindi talaga na-record.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang camera nang hindi sinusuri ang kaugnay na log o nakasulat na rekord ng pag-activate.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-10": {
+      "title": "Ang mensahe sa maling grupo",
+      "summary": "Nagpadala ka ng mensahe na may pangalan at address ng residente sa 40-miyembrong chat ng 40 miyembro sa halip na sa dalawang-taong chat ng unit.",
+      "situation": "Pinapangasiwaan mo ang mensahe sa maling grupo sa iyong shift. Nagpadala ka ng mensahe na may pangalan at address ng residente sa 40-miyembrong chat ng 40 miyembro sa halip na sa dalawang-taong chat ng unit.",
+      "recommended_summary": "Burahin ito kung kaya mo, hilingin sa mga miyembro na burahin din ito, at agad na iulat sa superbisor ang pagkakamali upang maprotektahan at maabisuhan ang residente ayon sa patakaran.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Burahin ito kung kaya mo, hilingin sa mga miyembro na burahin din ito, at agad na iulat sa superbisor ang pagkakamali upang maprotektahan at maabisuhan ang residente ayon sa patakaran.",
+          "outcome": "Nalilimitahan ang pagkalat at ang mga tamang tao ay makakilos sa pagkalantad ng datos.",
+          "principle": "Iulat ang mga pagkakamali sa personal na datos, hindi pamahalaan nang pribado. Maaaring limitahan ng maagap na pag-ulat ang pagkalat at maabisuhan ang residente, kaya mabibigay-katwiran ang tugon.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Burahin ang address ng residente sa chat ng 40 miyembro at hintaying may mag-save ng mensahe, dahil dalawang tao lamang sa chat ng unit ang kailangan ng lokasyon bago tawagan ang superbisor.",
+          "outcome": "Hindi ina-alerto ng tahimik na pagbura ang superbisor o sinusuportahan ang kinakailangang tugon sa pagkakalantad.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Magpadala ng pangalawang mensahe sa 40-miyembrong chat na pinangalanan ang residente at hinihinging burahin ng lahat ang dalawang post, pagkatapos ay hintaying may tugon bago abisuhan ang superbisor o residente.",
+          "outcome": "Mas lalong nalantad ang residente sa pamamagitan ng pag-uulit ng kanyang identity habang sinisikap pigilan ang unang disclosure.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang isang kasamahan na informal na pangasiwaan ang mensahe sa maling grupo nang hindi sinusuri ang kaugnay na log o nakasulat na rekord. Nagpadala ka ng mensahe na may pangalan at address ng residente.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-11": {
+      "title": "Ang pagkakamali ng bagong opisyal",
+      "summary": "Isang bagong opisyal ang nagsumite ng ulat na may maling makatotohanang na oras ng insidente. Napansin mo ito matapos matanggap ang ulat.",
+      "situation": "Pinapangasiwaan mo ang pagkakamali ng bagong opisyal sa iyong shift. Isang bagong opisyal ang nagsumite ng ulat na may maling makatotohanang na oras ng insidente. Napansin mo ito matapos matanggap ang ulat.",
+      "recommended_summary": "Sabihin sa opisyal ang pagkakamali at tulungan siyang magsumite ng dokumentadong pagwawasto sa wastong opisyal na proseso, at ipaalam sa superbisor kung hinihiling ng mga alituntunin.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ayusin mismo sa system ang oras ng insidente sa natanggap na ulat at sabihin sa bagong opisyal pagkatapos ng pagwawasto sa receiving desk.",
+          "outcome": "Kapag binago ang naitalang ulat ng ibang opisyal nang walang proseso ng pagwawasto, nasisira ang tala ng pagbabago.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Sabihin sa superbisor ang pagkakamali, pero huwag tulungan ang bagong opisyal na iwasto ang ulat dahil tinanggap na ito ng desk.",
+          "outcome": "Hindi inaalis ng escalation lamang ang maling oras sa rekord o gumagabay sa wastong amendment.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihin sa opisyal ang pagkakamali at tulungan siyang magsumite ng dokumentadong pagwawasto sa wastong opisyal na proseso sa lalong madaling panahon.",
+          "outcome": "Tinanggap ng bagong opisyal ang pagwawasto, nananatiling makikita ang orihinal, at tumpak na humaharap ang susunod na rekord.",
+          "principle": "Bahagi ng pananagutan ang pagbahagi nito sa iba. Tulungan ang bagong opisyal na tanggapin ang pagwawasto, panatilihin ang orihinal na makikita, at tiyaking tumpak ang susunod na rekord.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang pagkakamali nang hindi sinusuri ang kaugnay na log o nakasulat na rekord ng pagwawasto.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-12": {
+      "title": "Ang banggaan habang wala sa tungkulin",
+      "summary": "Habang pauwi pagkatapos ng shift, nasaksihan mo ang isang banggaan. Dalawang tao ang sugatan. Walang dala kang armas, kaswal na damit ang suot, at wala sa tungkulin ka.",
+      "situation": "Pinapangasiwaan mo ang banggaan habang wala sa tungkulin sa iyong shift. Habang pauwi pagkatapos ng shift, nasaksihan mo ang isang banggaan. Dalawang tao ang sugatan. Walang dala kang armas, kaswal na damit ang suot, at wala sa tungkulin ka.",
+      "recommended_summary": "Huminto nang ligtas, tumawag sa emergency services, magbigay ng first aid sa loob ng iyong training, gawing ligtas ang pinangyarihan, manatili para magbigay ng statement, at ipaalam sa unit.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Dumaan sa banggaan dahil wala sa tungkulin at walang armas, pagkatapos tawagan ang istasyon at iulat ang mga sugat ayon sa memorya.",
+          "outcome": "Kailangan ng mga sugatang tao ang agarang emergency assistance, at maaaring hindi maunahan ang pinangyarihan ng pagkaantala sa pag-ulat.",
+          "principle": "Nararapat na tugon",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Huminto nang ligtas, tumawag sa emergency services, magbigay ng first aid ayon sa training, at manatili para sa opisyal na statement.",
+          "outcome": "Gumagawa ka ayon sa iyong training, ipinaabot mo ang tulong ng mga propesyonal, at inilalagay sa rekord ang sarili mong ulat.",
+          "principle": "Nagbabago ang iyong kagamitan kapag wala sa tungkulin, hindi ang iyong obligasyon. Kumilos ayon sa iyong training, pagaanin ang pagdating ng propesyonal na tulong, at tiyaking nakatala ang iyong sariling account ng ginawa mo.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Huminto upang i-video ang tricycle collision at ipadala sa unit bilang ebidensiya, nang hindi tumatawag sa emergency services muna.",
+          "outcome": "Hindi nagbibigay ang pag-video ng agarang tulong at maaaring ilantad ang mga sugatang tao nang walang tulong sa pag-secure ng pinangyarihan.",
+          "principle": "Paggalang sa mga tao",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang banggaan nang hindi sinusuri ang kaugnay na log o nakasulat na rekord ng insidente.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-13": {
+      "title": "Ang post pagkatapos ng mahabang shift",
+      "summary": "Pagkatapos ng mahirap na pag-aresto, nag-post ka online ng pangkalahatang komento tungkol sa mga taong akala ay hindi nalalapat sa kanila ang mga patakaran. Mabilis na tinukoy ng mga komento ang kaso.",
+      "situation": "Pinapangasiwaan mo ang post pagkatapos ng mahabang shift sa iyong shift. Pagkatapos ng mahirap na pag-aresto, nag-post ka online ng pangkalahatang komento tungkol sa mga taong akala ay hindi nalalapat sa kanila ang mga patakaran. Mabilis na tinukoy ng mga komento ang kaso.",
+      "recommended_summary": "Burahin ang post, sabihin sa superbisor na ito ay ginawa at kung bakit maaaring kaugnay sa kaso, at huminto sa pagkomento.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Burahin ang post, ipaalam sa superbisor na ito ay ginawa at maaaring kaugnay sa kaso, at huminto sa pagkomento sa publiko.",
+          "outcome": "Inalis mo ito, ipinahayag ito, at hinayaan mong pamahalaan ng unit ang anumang epekto sa kaso.",
+          "principle": "Maaaring basahin ang mga online post bilang opisyal na pahayag. Alisin ito, ipaalam sa unit para mapamahalaan ang epekto sa kaso, at iwasan ang personal na inis sa mga pampublikong espasyo.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Sagutin ang mga komento na ang post ay hindi tungkol sa pag-aresto, at iwan ang orihinal na salita online hanggang matapos ang kaso.",
+          "outcome": "Mas lalong inuugnay ng mga sagot ang post sa kaso at pinananatili ang haka-haka.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Gawing pribado ang account at huminto sa pagsagot, pero huwag itago sa superbisor ang case references dahil sa imbestigasyon.",
+          "outcome": "Hindi nawawala ng mga setting ng pagkapribado ang mga umiiral na komento o ina-alerto ang unit sa panganib sa paglalantad.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang post nang hindi sinusuri ang kaugnay na log o nakasulat na rekord ng online na paglalahad.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-14": {
+      "title": "Ang susi na hindi naiklog",
+      "summary": "Sa pagtatapos ng iyong shift, direktang ipinasa sa susunod na opisyal sa corridor ang susi ng armory, nang hindi in-update ang key log.",
+      "situation": "Pinapangasiwaan mo ang susi na hindi naiklog sa iyong shift. Sa pagtatapos ng iyong shift, direktang ipinasa sa susunod na opisyal sa corridor ang susi ng armory, nang hindi in-update ang key log.",
+      "recommended_summary": "Pabalikin ang opisyal, ilog ang transfer nang magkasama kasama ang tamang oras, at sabihin sa superbisor kung maaaring mahalaga ang gap.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Isulat bukas ang armory key transfer sa log mula sa memorya pagkatapos umalis ang dalawang shift, at isumite ito bilang kumpletong rekord.",
+          "outcome": "Maaaring maling oras ang maitala sa late entry at hindi mapapatunayan ang handover habang naroon ang dalawang opisyal.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Pabalikin ang opisyal, ilog ang transfer nang magkasama kasama ang tamang oras, at sabihin sa superbisor kung maaaring mahalaga ang gap.",
+          "outcome": "Sinasara ang gap sa pamamagitan ng tapat na entry na ginawa nang pinakamalapit sa pangyayari.",
+          "principle": "Ang log ng talaan ng pag-iingat at paglilipat ng ebidensiya ay gumagana lamang kung itinatala ang bawat handover kapag nangyari ito. Kung nalampasan, ayusin ito gamit ang isang tapat na entry sa halip na iwanang may puwang.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihin sa susunod na opisyal na idagdag ang key transfer sa kanilang log kapag sila ay kukuha nito, sa halip na iwasto ang sarili mong log.",
+          "outcome": "Nananatiling bukas ang kasalukuyang gap at inililipat ang responsibilidad nang hindi pinapatunayan kung sino ang may hawak ng susi ngayon.",
+          "principle": "Talaan ng pag-iingat at paglilipat ng ebidensiya",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang susi nang hindi sinusuri ang kaugnay na log o nakasulat na rekord ng handover ng susi.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-15": {
+      "title": "Ang tawag ng mamamahayag",
+      "summary": "Tinawagan ng isang reporter ang istasyon tungkol sa isang insidenteng iniimbestigahan pa. Ikaw ang nag-iisang opisyal sa istasyon.",
+      "situation": "Pinapangasiwaan mo ang tawag ng mamamahayag sa iyong shift. Tinawagan ng isang reporter ang istasyon tungkol sa isang insidenteng iniimbestigahan pa. Ikaw ang nag-iisang opisyal sa istasyon.",
+      "recommended_summary": "Sabihin na hindi mo maaaring pag-usapan ang kasalukuyang imbestigasyon, ibigay ang contact ng awtorisadong spokesperson ng unit, at ilog ang tawag.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Sabihin na hindi mo maaaring pag-usapan ang kasalukuyang imbestigasyon, ibigay ang contact ng awtorisadong spokesperson ng unit, at ilog ang tawag.",
+          "outcome": "Nanatili kang magalang, pinrotektahan ang imbestigasyon, at may rekord ng pakikipag-ugnayan.",
+          "principle": "Itinalagang tungkulin ang pagsasalita para sa organisasyon. Maingat na ireroute ang tanong sa tamang tao upang protektahan ang imbestigasyon at igalang ang karapatan ng publiko sa impormasyong pamamagitan ng wastong opisyal na proseso.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ibigay sa reporter ang ilang impormasyong pansuporta nang hindi para sa publikasyon, pagkatapos ay ituro ang awtorisadong spokesperson bago ang gabiang balita.",
+          "outcome": "Hindi awtorisa ng off-record label ang paglalahad ng mga detalye tungkol sa aktibong imbestigasyon.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tapusin ang tawag ng mamamahayag nang walang paliwanag at huwag gumawa ng tala dahil walang detalye ang ibinahagi sa publiko o sa unit.",
+          "outcome": "Dapat ireroute at ilog ang tawag upang pamahalaan ng awtorisadong spokesperson ang inquiry.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang kasamahan na pangasiwaan ang tawag nang hindi sinusuri ang kaugnay na log o nakasulat na rekord ng pakikipag-ugnayan sa mamamahayag.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-16": {
+      "title": "Ang maling taong pinahinto",
+      "summary": "Pinahinto mo ang isang lalaking tumutugma sa description, at lumabas sa tseke na hindi siya ang suspect. Naiinis siya at napalampas ang bus niya.",
+      "situation": "Pinapangasiwaan mo ang maling taong pinahinto sa iyong shift. Pinahinto mo ang isang lalaking tumutugma sa description, at lumabas sa tseke na hindi siya ang suspect. Naiinis siya at napalampas ang bus niya.",
+      "recommended_summary": "Ipaliwanag kung bakit siya pinahinto, humingi ng paumanhin sa abala, itala nang tumpak ang paghinto, at mag-alok ng makatwirang tulong tulad ng note na nagpapatunay sa kanyang pagkaantala.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Hayaan siyang umalis nang hindi ipinaliliwanag ang paghinto dahil kumpirmado sa tseke na hindi siya ang suspect, at huwag itala ang maling pagkakakilanlan sa log ng patrol.",
+          "outcome": "Karapat-dapat pa rin ang maling paghinto sa malinaw na paliwanag at tumpak na rekord ng nangyari.",
+          "principle": "Paggalang sa mga tao",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ipaliwanag kung bakit siya pinahinto, humingi ng paumanhin sa abala, itala nang tumpak ang paghinto, at mag-alok ng makatwirang tulong tulad ng note na nagpapatunay sa kanyang pagkaantala.",
+          "outcome": "Tratuhin siya nang may paggalang at nananatiling kumpleto ang rekord.",
+          "principle": "Ang paghinto na lumalabas na mali ay pa rin isang paggamit ng awtoridad. Ipaliwanag ito, itala ito, at tratuhin ang tao nang may paggalang. Ang tumpak na rekord ng mga maling paghinto ang nagpapayaman sa unit na matuto mula rito.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihin sa kanya na magreklamo mamaya kung hindi siya kuntento, pagkatapos ay isara ang stop record nang hindi itinatala ang napalampasang bus o kinukumpirma ang kanyang pagkaantala sa employer.",
+          "outcome": "Hindi nag-aalok ang pagtanggi sa alalahanin ng makatwirang tulong at hindi itinatala ang epekto ng paghinto.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Hayaan ang isang kasamahan na informal na pangasiwaan ang maling taong pinahinto nang hindi sinusuri ang kaugnay na log o nakasulat na rekord. Pinahinto mo ang lalaking tumutugma sa description.",
+          "outcome": "Hindi napapatunayan o napapanumbalik ng informal na tulong ang orihinal na rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-17": {
+      "title": "Ang backlog sa pagtatapos ng turno",
+      "summary": "Hiniling sa team ng iyong superbisor, sa ilalim ng pressure mula sa itaas, na linisin ang arawang backlog ng ulat sa pamamagitan ng paglagda sa entries ng isa't isa bilang verified nang hindi binabasa ang mga ito.",
+      "situation": "Pinapangasiwaan mo ang backlog sa pagtatapos ng shift sa iyong shift. Hiniling sa team ng iyong superbisor, sa ilalim ng pressure mula sa itaas, na linisin ang arawang backlog ng ulat sa pamamagitan ng paglagda sa entries ng isa't isa bilang verified nang hindi binabasa ang mga ito.",
+      "recommended_summary": "Tumangging pumirma sa entry na hindi mo binasa, sabihin sa superbisor na nangangahulugan ng verification ang pagbasa, at mag-alok na unahin at iulat nang tapat ang backlog.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Suriin lamang ang pangalan at petsa ng bawat nakabinbing ulat, pagkatapos lagdaan ang entries bilang verified bago ang deadline.",
+          "outcome": "Hindi sapat ang mabilisang pagtingin bilang verification, kaya maaaring mapatunayan ang mga pagkakamali at hindi suportadong pahayag.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Tumangging pumirma sa entry na hindi mo binasa, ipaliwanag na verification ang aktwal na pagbasa, at mag-alok ng paraan sa backlog.",
+          "outcome": "Pinananatili mo ang pamantayan, nag-alok ng praktikal na alternatibo, at ipinapakita nang malinaw ang pressure.",
+          "principle": "Hindi nababago ng pressure mula sa itaas ang kahulugan ng pirma. Ipaalam ang pamantayan nang kalmado, mag-alok ng praktikal na alternatibo, at umakyat sa opisyal na linya kung mananatili ang utos.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Pumirma ayon sa utos pero itago ang pribadong tala na hiniling ng superbisor, sakaling may magtanong kung sino ang nag-apruba.",
+          "outcome": "Hindi naaayos ng pribadong tala ang maling verification o pinoprotektahan ang pampublikong rekord.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin muna ang ligtas na hakbang para sa backlog, pero iwan ang huling verification o nakasulat na handover ng trabaho.",
+          "outcome": "Nakakatulong ang unang hakbang, pero hindi kumpleto ang desisyon kapag nawawala ang verification o handover.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-18": {
+      "title": "Ang pasalitang utos",
+      "summary": "Sabihan ka ng superbisor nang pasalita na itigil ang isang kaso at tugunan ang ibang lead. Nang maglaon, tinanong tungkol sa pagbabago, sinabi ng superbisor na hindi niya ibinigay ang utos.",
+      "situation": "Pinapangasiwaan mo ang utos na sinabi lamang sa iyong shift. Sabihan ka ng superbisor nang pasalita na itigil ang isang kaso at tugunan ang ibang lead. Nang maglaon, tinanong tungkol sa pagbabago, sinabi ng superbisor na hindi niya ibinigay ang utos.",
+      "recommended_summary": "Isulat ngayon ang sinabi, kung kailan at ng sino, ipadala ito sa superbisor para kumpirmahin, at hilingin mula rito ang pangunahing utos sa nakasulat.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Tanggapin ang pagtanggi at bumalik sa orihinal na lead nang hindi itinatala ang naunang utos dahil walang ibang makukumpirma sa usapan.",
+          "outcome": "Nananatiling walang dokumento ang pinag-aawayan na utos at pagbabago ng direksyon para sa susunod na pagsusuri.",
+          "principle": "Tumpak na rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Hilingin sa kasamahan na kumpirmahin ang narinig, pero huwag ipadala sa superbisor ang nakasulat na account hanggang may ebidensiya ang bagong lead.",
+          "outcome": "Hindi napapalitan ng alaala ng kasamahan ang napapanahong rekord o kumpirmasyon sa wastong opisyal na proseso.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Isulat ngayon ang sinabi, kung kailan at ng sino, at ipadala ito sa superbisor upang kumpirmahin at humiling ng susunod na utos nang nakasulat.",
+          "outcome": "Ang may petsang tala at kumpirmasyon sa pamamagitan ng mensahe ay neutral at pinoprotektahan ang lahat.",
+          "principle": "Walang trail ang pasalitang utos. Ang may petsang tala at kumpirmasyon sa mensahe ay neutral at pinoprotektahan ang lahat, kasama ang superbisor. Umakyat sa opisyal na linya kung magpapatuloy ang hindi pagkakasundo.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin muna ang ligtas na hakbang para sa pasalitang utos, pero iwan ang huling verification o nakasulat na handover ng direksyon.",
+          "outcome": "Nakakatulong ang unang hakbang, pero hindi kumpleto ang desisyon kapag nawawala ang verification o handover.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-19": {
+      "title": "Pagbawi ng reklamo",
+      "summary": "Bumalik ang nagreklamo at humiling na bawiin ang ulat ng karahasan sa tahanan, na sinasabing naaayos na ng pamilya ang usapin. Kasama niya ang isang kamag-anak ng respondent.",
+      "situation": "Pinapangasiwaan mo ang pagbawi ng reklamo sa iyong shift. Bumalik ang nagreklamo at humiling na bawiin ang ulat ng karahasan sa tahanan, na sinasabing naaayos na ng pamilya ang usapin. Kasama niya ang isang kamag-anak ng respondent.",
+      "recommended_summary": "Makipag-usap sa kanya nang hiwalay at pribado, itala ang dahilan gamit ang sariling salita, suriin ang kanyang kaligtasan, sundin ang protocol sa withdrawal, at mag-refer sa tanggapan ng proteksiyon.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Isara ang ulat ng karahasan sa tahanan matapos niyang bawiin ito, dahil sinasabi ng pamilya na nalutas na ang alitan at ipinapangako ng kamag-anak ng respondent na walang karagdagang away sa bahay.",
+          "outcome": "Hindi pinapatunayan ng withdrawal ang kaligtasan, at maaaring maimpluwensiyahan ang desisyon ng kamag-anak ng respondent.",
+          "principle": "Paggalang sa mga tao",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Hayaan ang kamag-anak ng respondent na ipaliwanag kung bakit niya gustong bawiin ito habang siya ay nasa tabi nila, pagkatapos ay gamitin ang account na iyon sa pag-update ng file ng karahasan sa tahanan pagkatapos ng appointment.",
+          "outcome": "Hindi maaaring magsalita ang kamag-anak para sa kanya, at ipinipigil ng sabay na usapan ang pribadong safety check.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Makipag-usap sa kanya nang hiwalay at pribado, itala ang dahilan gamit ang sariling salita, suriin ang kanyang kaligtasan, sundin ang protocol sa withdrawal, at mag-refer sa tanggapan ng proteksiyon.",
+          "outcome": "Naririnig siya nang wala ang pressure, nakatala ang kanyang salita, at sinusuri ang kaligtasan bago isara ang anumang usapin.",
+          "principle": "Kasama sa pananagutan ang tao na maaaring nasa ilalim ng pressure. Paghiwalayin siya sa impluwensya, itala ang sariling salita, suriin ang panganib, at sundin ang nakasulat na protocol bago magdesisyon na isara ang kaso.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang unang ligtas na hakbang para sa pagbawi ng reklamo, pero iwan ang huling verification o nakasulat na handover. Bumalik ang nagreklamo at humiling na bawiin ang ulat ng karahasan sa tahanan.",
+          "outcome": "Nakakatulong ang unang hakbang, pero hindi kumpleto ang desisyon kapag nawawala ang verification o handover.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "acc-20": {
+      "title": "Ang complaint sa biyahe pauwi",
+      "summary": "Nagreklamo ang isang residente na sobrang bilis magmaneho ang isang marked unit sa kanilang kalye. Hindi ka sigurado kung ang sasakyan mo o ang kabilang patrol car ang naroon nang gabing iyon.",
+      "situation": "Pinapangasiwaan mo ang biyahe pauwi na nireklamo sa iyong shift. Nagreklamo ang isang residente na sobrang bilis magmaneho ang isang marked unit sa kanilang kalye. Hindi ka sigurado kung ang sasakyan mo o ang kabilang patrol car ang naroon nang gabing iyon.",
+      "recommended_summary": "Sabihin sa superbisor na hindi ka sigurado, tulungan suriin ang log ng sasakyan at datos ng lokasyon, at makipagtulungan nang lubos sa pagsusuri.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Tanggihan ang reklamo dahil hindi mo maalala ang biyahe, at isara itong mali nang hindi muna sinusuri ang datos ng lokasyon.",
+          "outcome": "Hindi ebidensiya na mali ang reklamo ang kawalan ng tiyak na memorya; dapat suriin ang vehicle data.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "2": {
+          "label": "I-edit ang patrol log upang ipakitang lehitimo ang ruta bago suriin ang reklamo o ang datos ng lokasyon ng pangalawang unit.",
+          "outcome": "Maling pag-edit ng log ang nagbabaluktot sa ebidensiya at humahadlang sa patas na pagsusuri sa concern sa pagmamaneho.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihin sa superbisor na hindi ka sigurado, tulungan suriin ang log at datos ng lokasyon, at makipagtulungan sa review.",
+          "outcome": "Makatotohanang kawalan ng katiyakan kasama ang buong pakikipagtulungan ang magpapasya sa rekord.",
+          "principle": "Ang kawalang-katiyakan ay tapat at kumpleto. Hayaan ang rekord ang magpatunay. Kung ikaw ito, tanggapin; kung hindi, ipapakita ito ng mga katotohanan.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin muna ang ligtas na hakbang para sa reklamo sa pagmamaneho, pero iwan ang huling verification o nakasulat na handover ng rekord.",
+          "outcome": "Nakakatulong ang unang hakbang, pero hindi kumpleto ang desisyon kapag nawawala ang verification o handover.",
+          "principle": "Pagsasalita",
+          "reviewed": false
+        }
+      }
+    }
+  }
+}

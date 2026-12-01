@@ -1,0 +1,122 @@
+{
+  "_note": "Machine-assisted draft. Needs review by a native Filipino speaker.",
+  "achievements": {
+    "first_scenario": {
+      "name_en": "First scenario completed",
+      "description_en": "Complete your first scenario.",
+      "unlock_message_en": "First scenario completed",
+      "name": "Unang sitwasyong natapos",
+      "description": "Tapusin ang iyong unang sitwasyon.",
+      "unlock_message": "Natapos mo ang iyong unang sitwasyon.",
+      "reviewed": false
+    },
+    "scenarios_10": {
+      "name_en": "10 scenarios",
+      "description_en": "Complete 10 different scenarios.",
+      "unlock_message_en": "10 scenarios",
+      "name": "10 sitwasyong natapos",
+      "description": "Tapusin ang 10 magkakaibang sitwasyon.",
+      "unlock_message": "Natapos mo ang 10 magkakaibang sitwasyon.",
+      "reviewed": false
+    },
+    "scenarios_25": {
+      "name_en": "25 scenarios",
+      "description_en": "Complete 25 different scenarios.",
+      "unlock_message_en": "25 scenarios",
+      "name": "25 sitwasyong natapos",
+      "description": "Tapusin ang 25 magkakaibang sitwasyon.",
+      "unlock_message": "Natapos mo ang 25 magkakaibang sitwasyon.",
+      "reviewed": false
+    },
+    "scenarios_50": {
+      "name_en": "50 scenarios",
+      "description_en": "Complete 50 different scenarios.",
+      "unlock_message_en": "50 scenarios",
+      "name": "50 sitwasyong natapos",
+      "description": "Tapusin ang 50 magkakaibang sitwasyon.",
+      "unlock_message": "Natapos mo ang 50 magkakaibang sitwasyon.",
+      "reviewed": false
+    },
+    "scenarios_100": {
+      "name_en": "All 100 scenarios",
+      "description_en": "Complete all 100 scenarios.",
+      "unlock_message_en": "All 100 scenarios",
+      "name": "Lahat ng 100 sitwasyon",
+      "description": "Tapusin ang lahat ng 100 sitwasyon.",
+      "unlock_message": "Natapos mo ang lahat ng 100 sitwasyon.",
+      "reviewed": false
+    },
+    "first_certificate": {
+      "name_en": "First module certificate",
+      "description_en": "Earn a certificate in any module.",
+      "unlock_message_en": "First module certificate",
+      "name": "Unang sertipiko sa module",
+      "description": "Makakuha ng sertipiko sa alinmang module.",
+      "unlock_message": "Nakuha mo ang sertipiko sa isang module.",
+      "reviewed": false
+    },
+    "knowledge_80": {
+      "name_en": "Knowledge check score of 80% or higher",
+      "description_en": "Score at least 80% on a knowledge check.",
+      "unlock_message_en": "You scored {percent}% on a knowledge check.",
+      "name": "Markang 80% o higit pa sa pagsusulit sa kaalaman",
+      "description": "Makakuha ng markang hindi bababa sa 80% sa pagsusulit sa kaalaman.",
+      "unlock_message": "Nakakuha ka ng {percent}% sa pagsusulit sa kaalaman.",
+      "reviewed": false
+    },
+    "all_certificates": {
+      "name_en": "All five certificates",
+      "description_en": "Earn a certificate in every module.",
+      "unlock_message_en": "All five certificates",
+      "name": "Lahat ng limang sertipiko",
+      "description": "Makakuha ng sertipiko sa bawat module.",
+      "unlock_message": "Nakuha mo na ang sertipiko sa lahat ng limang module.",
+      "reviewed": false
+    },
+    "cert_integrity": {
+      "name_en": "Integrity Certificate",
+      "description_en": "Earn a certificate in the Integrity module.",
+      "unlock_message_en": "You completed every Integrity scenario.",
+      "name": "Sertipiko sa Integridad",
+      "description": "Tapusin ang lahat ng sitwasyon sa module ng Integridad upang makuha ang sertipiko.",
+      "unlock_message": "Natapos mo ang lahat ng sitwasyon sa module ng Integridad.",
+      "reviewed": false
+    },
+    "cert_accountability": {
+      "name_en": "Accountability Certificate",
+      "description_en": "Earn a certificate in the Accountability module.",
+      "unlock_message_en": "You completed every Accountability scenario.",
+      "name": "Sertipiko sa Pananagutan",
+      "description": "Tapusin ang lahat ng sitwasyon sa module ng Pananagutan upang makuha ang sertipiko.",
+      "unlock_message": "Natapos mo ang lahat ng sitwasyon sa module ng Pananagutan.",
+      "reviewed": false
+    },
+    "cert_service": {
+      "name_en": "Service Certificate",
+      "description_en": "Earn a certificate in the Service module.",
+      "unlock_message_en": "You completed every Service scenario.",
+      "name": "Sertipiko sa Paglilingkod",
+      "description": "Tapusin ang lahat ng sitwasyon sa module ng Paglilingkod upang makuha ang sertipiko.",
+      "unlock_message": "Natapos mo ang lahat ng sitwasyon sa module ng Paglilingkod.",
+      "reviewed": false
+    },
+    "cert_professionalism": {
+      "name_en": "Professionalism Certificate",
+      "description_en": "Earn a certificate in the Professionalism module.",
+      "unlock_message_en": "You completed every Professionalism scenario.",
+      "name": "Sertipiko sa Propesyonalismo",
+      "description": "Tapusin ang lahat ng sitwasyon sa module ng Propesyonalismo upang makuha ang sertipiko.",
+      "unlock_message": "Natapos mo ang lahat ng sitwasyon sa module ng Propesyonalismo.",
+      "reviewed": false
+    },
+    "cert_courage": {
+      "name_en": "Courage Certificate",
+      "description_en": "Earn a certificate in the Courage module.",
+      "unlock_message_en": "You completed every Courage scenario.",
+      "name": "Sertipiko sa Katapangan",
+      "description": "Tapusin ang lahat ng sitwasyon sa module ng Katapangan upang makuha ang sertipiko.",
+      "unlock_message": "Natapos mo ang lahat ng sitwasyon sa module ng Katapangan.",
+      "reviewed": false
+    }
+  }
+}

@@ -12,7 +12,7 @@ class CertificateController extends Controller
     public function __invoke(Request $request, Module $module)
     {
         $row = UserAchievement::where('user_id', $request->user()->id)
-            ->where('key', 'cert_' . $module->slug)
+            ->where('key', 'cert_'.$module->slug)
             ->first();
 
         abort_unless($row, 403, 'Certificate not earned yet.');

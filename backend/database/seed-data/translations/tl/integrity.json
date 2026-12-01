@@ -1,0 +1,665 @@
+{
+  "_note": "Machine-assisted draft. Needs review by a native Filipino speaker.",
+  "scenarios": {
+    "int-01": {
+      "title": "Ang pitakang natagpuan na walang rekord",
+      "summary": "Pagkatapos ng tawag para sa tulong sa kalsada, may iniwang pitaka ang isang motorista sa iyong sasakyang patrol. Walang ibang tao sa sasakyan at wala na ang motorista.",
+      "situation": "Tinulungan mo ang isang motorista na may nabutas na gulong. Pagkaalis niya, napansin mong may pitaka sa likurang upuan. Walang nakakita rito at wala na ang motorista sa paningin.",
+      "recommended_summary": "Itala ito bilang ari-ariang natagpuan, ingatan, at iulat sa iyong superbisor upang maibalik ito sa may-ari.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Itago muna ang pitaka sa lalagyan sa harapan at hintayin na bumalik ang motorista.",
+          "outcome": "Kapag walang rekord ang paghawak sa ari-arian, lalong mahirap ipaliwanag kung may mawawala at walang paraan para makamtan ito ng may-ari.",
+          "principle": "Paghawak ng ari-arian",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Itala ang pitaka bilang ari-ariang natagpuan, ingatan, at ipaalam sa superbisor.",
+          "outcome": "Protektado ang may-ari, ikaw, at ang serbisyo dahil may nakasulat na rekord at may ibang taong nakaaalam sa ari-arian.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tingnan ang ID at isauli ang pitaka nang pribado pagkatapos ng iyong turno.",
+          "outcome": "Hindi sapat na kapalit ng rekord ang mabuting hangarin. Hindi mapapatunayang muli ang pribadong pagpasa nito.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin ang natagpuang pitaka nang pribado at huwag gumawa ng nakasulat na rekord.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-02": {
+      "title": "Isang maliit na pabuya",
+      "summary": "Nag-alok ang isang tindero ng maliit na pasasalamat na pera sa iyong patrol matapos kayong tumulong sa paglilinis ng nakaharang na tricycle sa kalye.",
+      "situation": "Naharangan ang kalye at tinulungan mo itong maalis. Nag-abot sa inyong grupo ang tindero ng maliit na sobre bilang pasasalamat at sinabi nitong tanda lang ito ng pasasalamat.",
+      "recommended_summary": "Mahinahong tumanggi, ipaliwanag na hindi ka puwedeng tumanggap ng regalo, at itala ang alok kung kailangan ng iyong unit.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Tanggapin ang munting pabuya at hatiin ito sa mga kasamahan sa patrol.",
+          "outcome": "Maging maliit man ang regalo, maaari itong magtanim ng inaasahan at sa kalaunan ay maituring na impluwensya sa pagtrato sa tindahan.",
+          "principle": "Salungatan ng interes",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Mahinahon na tumanggi at magpasalamat; itala ang alok kung kinakailangan.",
+          "outcome": "Nananatiling maayos ang ugnayan sa mahinahong pagtanggi at hindi napapailalim sa obligasyon ang iyong pagpapasiya.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tanggapin ang pera at ibigay ito mamaya sa isang organisasyon ng kawanggawa.",
+          "outcome": "Ang pagtanggap ng pera ang isyu, hindi kung ano ang gagawin mo rito pagkatapos.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin ang maliit na pabuya nang pribado at huwag magtala sa unit.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        }
+      }
+    },
+    "int-03": {
+      "title": "Ang talaan ng dagdag na oras",
+      "summary": "Nagtrabaho nang gabi ang iyong grupo, ngunit may dagdag na isang oras sa talaan ng pagpasok para sa iyo na hindi mo naman tinrabaho. Hiniling ng superbisor na pumirma ang lahat bago umalis.",
+      "situation": "Habang umaalis ang grupo, pinapasa ang talaan ng superbisor. Napansin mong may kredito sa iyo na isang oras na higit sa aktuwal mong oras ng trabaho.",
+      "recommended_summary": "Huwag pumirma hanggang maitama ang tala at mahinahon at malinaw na ipaalam ito sa superbisor.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Pumirma kahit may dagdag na oras na hindi mo tinrabaho dahil maliit ang diperensya.",
+          "outcome": "Kapag pumirma ka sa rekord na alam mong mali, bahagi ka na ng pagkakamali, gaano man kaliit.",
+          "principle": "Wastong rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Hilingin sa superbisor na itama ang maling tala bago ka pumirma sa listahan.",
+          "outcome": "Nananatiling tapat at maayos ang rekord kapag itinama ito sa pinagmulan at ipinapakita nito ang tamang bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Pumirma muna at ipaalam sa isang kasamahan ang pagkakamali sa ibang pagkakataon.",
+          "outcome": "Hindi inaayos ng pribadong pagbanggit ang rekord, at nananatili ang pagkakamali.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin nang pribado ang talaan at huwag gumawa ng nakasulat na rekord.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-04": {
+      "title": "Ang hiniram na gasolina",
+      "summary": "Humihiling ang isang kasamahan na gumamit ka ng gasolina mula sa sasakyang patrol para sa personal na gawain, at ipinangakong papalitan ito bago ang susunod na turno.",
+      "situation": "Ito ang tungkulin mo sa turno. Humihiling ang isang kasamahan na gumamit ka ng gasolina mula sa sasakyang patrol para sa personal na gawain, at ipinangakong papalitan ito bago ang susunod na turno.",
+      "recommended_summary": "Tumanggi at iulat ang kahilingan sa superbisor upang manatiling napapabilang ang opisyal na gasolina.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Pahintulutan ang kasamahan na gumamit ng gasolina at itala ito bilang personal na pautang.",
+          "outcome": "Hindi awtorisa ng tala ang personal na paggamit ng gasolina, kaya nananatiling ginagawang maling paggamit ang imbentaryo ng unit.",
+          "principle": "Paghawak ng ari-arian",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Tumanggi sa kahilingan ngunit huwag ilahok ito sa ulat hanggang sa susunod na pagpasa.",
+          "outcome": "Pinipigilan ng pagtanggi ang agarang paggamit, ngunit hindi malinaw o maaaksyunan ito ng superbisor.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tumanggi at iulat ang kahilingan sa superbisor upang mapanatili ang wastong paggamit ng gasolina.",
+          "outcome": "Ang pampublikong yaman ay ipinagkakatiwala para sa opisyal na tungkulin.",
+          "principle": "Ang yaman ng publiko ay ipinagkakatiwala para sa opisyal na tungkulin. Hindi katanggap-tanggap ang personal na paggamit na hindi naitala kahit pangakong papalitan ito sa ibang araw.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin ang hiniram na gasolina nang pribado at huwag gumawa ng rekord sa unit.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-05": {
+      "title": "Ang lagdang hindi iyo",
+      "summary": "Naghihintay ng lagda ng superbisor ang isang regular na pormularyo ng ari-arian. Umalis na ang superbisor at iminumungkahi ng kasamahan na gayahin ang pangalan nito para makiusad ang papeles.",
+      "situation": "Asikasuhin mo ang pormularyong may lagdang hindi iyo sa iyong turno. Naghihintay ito ng lagda ng superbisor na umalis na noong araw na iyon. Iminumungkahi ng kasamahan na gayahin ang pangalan ng superbisor para makiusad ang papeles.",
+      "recommended_summary": "Huwag lagyan at humanap ng awtorisadong kapalit o nakasulat na pahintulot.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Walang lagda muna; humanap ng awtorisadong kapalit o nakasulat na pahintulot.",
+          "outcome": "Kinikilala at pinatutunayan ng lagda kung sino ang nagsuri at nag-apruba ng rekord.",
+          "principle": "Kinakikilala at pinapatunayan ng lagda kung sino ang nagsuri at nag-apruba. Huwag magpanggap na nag-apruba ang isang tao sa bagay na hindi niya nakita.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Pirmahan ang pangalan ng superbisor upang maipasa ang pormularyo bago magsara.",
+          "outcome": "Magkukunwari ang lagda ng pag-apruba at hindi mapapaliwanag ito ng takdang panahon.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Huwag lagdaan ang pormularyo at ilagay ito sa lagayan nang walang paliwanag.",
+          "outcome": "Iniiwasan ng walang lagda ang pagpapanggap, ngunit maaaring ituring ng tauhan ang pormularyo bilang kumpleto kahit walang paliwanag.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin ang lagda ng ibang tao nang pribado at huwag iulat sa kasamahan.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Katapangan",
+          "reviewed": false
+        }
+      }
+    },
+    "int-06": {
+      "title": "Ang libreng mesa",
+      "summary": "Nag-alok ang isang restoran ng libreng mesa para sa iyong unit habang masigla ang pista at ang iyong grupo ay nakaatas sa patrol sa kalapit na lugar.",
+      "situation": "Asikasuhin mo ang alok ng libreng mesa sa iyong turno. Nag-alok ang isang restoran ng libreng mesa para sa inyong unit habang masigla ang pista at ang inyong grupo ay nakaatas sa patrol sa kalapit na lugar.",
+      "recommended_summary": "Tumanggi sa alok at ayusin ang anumang pagkain ayon sa karaniwang alituntunin ng unit.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Tumanggi sa libreng mesa at ayusin ang pagkain ayon sa karaniwang alituntunin ng unit.",
+          "outcome": "Ang benepisyong dahil sa iyong tungkulin ay maaaring magbigay ng impresyon ng espesyal na trato.",
+          "principle": "Maaaring magbigay ng impresyon ng pabor ang benepisyong inaalok dahil sa iyong tungkulin. Pinoprotektahan ng pare-parehong alituntunin ang tiwala kahit mukhang walang malisya ang alok.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Tanggapin ang mesa pagkatapos ng patrol at ipangako ang dagdag na atensyon sa kalye ng may-ari.",
+          "outcome": "Kapag ikinabit ang atensyon sa patrol sa libreng pagkain, lumilikha ito ng personal na obligasyon at pananaw ng pabor.",
+          "principle": "Salungatan ng interes",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tumanggi sa pagkain ngunit ilaan ang libreng mesa para sa unit hanggang matapos ang patrol.",
+          "outcome": "Ang nakareserbang benepisyo ay nananatiling espesyal na trato, hindi karaniwang ayos ng pagkain.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin ang libreng mesa nang pribado at huwag mag-ulat o gumawa ng rekord sa unit.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-07": {
+      "title": "Ang pasahero sa gabi",
+      "summary": "Humihiling ang isang kapitbahay ng hatid pauwi sa inyong sasakyang patrol pagkatapos ng huling jeepney. Lampas ng itinakdang lugar ang ruta.",
+      "situation": "Asikasuhin mo ang pasahero sa gabing patrol sa iyong turno. Humihiling ang isang kapitbahay ng hatid pauwi sa inyong sasakyang patrol pagkatapos ng huling jeepney. Lampas ng itinakdang lugar ang ruta.",
+      "recommended_summary": "Ipaliwanag na para sa opisyal na tungkulin ang sasakyang patrol at ituro sa kapitbahay ang nararapat na tulong-pampubliko.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ipaliwanag na opisyal na tungkulin lamang ang patrol at ituro ang tamang tulong-pampubliko.",
+          "outcome": "Mahalaga ang malasakit, ngunit ang personal na transportasyon sa opisyal na sasakyan ay may pag-aalala sa kaligtasan, pananagutan, at yaman.",
+          "principle": "Mahalaga ang malasakit, ngunit lumilikha ng mga alalahanin sa kaligtasan, pananagutan, at paggamit ng yaman ang personal na transportasyon sa opisyal na sasakyan. Gumamit ng awtorisadong paraan upang tumulong.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ihatid ang kapitbahay lampas ng sakop at bumalik sa gabing ruta bago dumating ang susunod na tawag.",
+          "outcome": "Gumagamit pa rin ng sasakyang patrol para sa pribadong biyahe lampas sa inyong sakop.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Hilinging ihatid ng ibang patrol ang kapitbahay nang hindi ipinaalam sa tanggapan ng tawag ang ruta.",
+          "outcome": "Hindi matutunton ng tanggapan ng tawag ang lokasyon o kakayahang tumugon ng unit kung informal ang paglilipat.",
+          "principle": "Wastong rekord",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin nang pribado ang pasaherong ito at huwag magtala sa istasyon bago ang pagpasa.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-08": {
+      "title": "Ang premyo sa bunutan",
+      "summary": "Sa isang pagpupulong sa barangay, sinabi ng tagapag-ayos na nanalo ang inyong patrol na grupo ng mahalagang premyo sa bunutan dahil kayo ay dumalo sa uniporme.",
+      "situation": "Asikasuhin mo ang premyo sa bunutan sa iyong turno. Sa isang pagpupulong sa barangay, sinabi ng tagapag-ayos na nanalo ang inyong patrol na grupo ng mahalagang premyo sa bunutan dahil kayo ay dumalo sa uniporme.",
+      "recommended_summary": "Tumanggi sa premyo o iulat ito bago tanggapin, ayon sa pamamaraan ng unit sa mga regalo.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Kunin ang premyo ng barangay para sa grupo at hayaan ang mga opisyal na magpasya mamaya.",
+          "outcome": "Hindi inaalis ng paghahati ng premyo ang impresyon na ang pagsusuot ng uniporme ang nagkaroon sa inyo ng benepisyo.",
+          "principle": "Salungatan ng interes",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Kunin ang premyo nang pribado at iulat lamang kung may residente ang magtanong tungkol dito.",
+          "outcome": "Tinatanggap pa rin ng tahimik na pagkuha ang benepisyo at iniiwasan ang pamamaraang regalo ng unit.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tumanggi sa premyo o iulat ito bago tanggapin, ayon sa alituntunin ng unit sa regalo.",
+          "outcome": "Maaaring ituring na regalo para sa impluwensya ang premyong kaugnay ng opisyal na pagdalo.",
+          "principle": "Maaaring ituring na regalo para sa impluwensya ang premyong kaugnay ng opisyal na pagdalo. Naiiwasan ang pribadong benepisyo sa pagbubunyag at pagsunod sa itinakdang proseso.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin nang pribado ang premyo sa kasamahan at huwag mag-ulat o magtala sa unit.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        }
+      }
+    },
+    "int-09": {
+      "title": "Ang ulat na nagpapaganda",
+      "summary": "Inilarawan ng balangkas na ulat pagkatapos ng operasyon ang mahirap na palitan bilang mahinahon, kahit na ang iyong tala ay may taasang boses at nagtitipon ang mga tao.",
+      "situation": "Asikasuhin mo ang ulat na nagpapaganda sa iyong turno. Inilarawan ng balangkas na ulat pagkatapos ng operasyon ang mahirap na palitan bilang mahinahon, kahit na ang iyong tala ay may tumataas na sigaw at nagtitipon ang mga tao.",
+      "recommended_summary": "Ayusin ang ulat upang maipakita ang personal mong nakita at tukuyin ang anumang kawalan ng katiyakan.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Panatilihin ang mahinahong paglalarawan at ikabit ang tala lamang kung ito ay hihingin.",
+          "outcome": "Hindi isinasama ng ulat ang tumataas na sigaw at karamihan, kaya hindi totoo ang paglalarawan sa palitan.",
+          "principle": "Wastong rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ayusin ang ulat batay sa personal mong nakita at tukuyin ang anumang kawalan ng katiyakan.",
+          "outcome": "Hindi dapat palitan ng pinasadang kwento ang tumpak na ulat.",
+          "principle": "Hindi dapat palitan ng pinasadang pagsasalaysay ang tumpak na ulat. Pinapanatili ng isang tapat na ulat ang kredibilidad kapag ikinumpara sa ibang rekord o saksi.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Palitan ang ?mahinahon? ng ?mainit? ngunit huwag banggitin ang karamihan sa lugar.",
+          "outcome": "May itinutuwid na pang-uri, ngunit may mahahalagang obserbasyon pa ring itinanggal sa ulat pagkatapos ng operasyon.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin nang pribado ang ulat sa kasamahan at huwag gumawa ng nakasulat na rekord.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-10": {
+      "title": "Ang larawang may ibang kwento",
+      "summary": "Nagbahagi ang isang kasamahan ng pinutol na larawan mula sa paghinto sa gilid ng kalsada na hindi kasama ang mga minutong bago pinigilan ang isang tao. Hinihiling niyang ipasa mo ito sa pahina ng komunidad.",
+      "situation": "Asikasuhin mo ang larawang may ibang kwento sa iyong turno. Nagbahagi ang isang kasamahan ng pinagputol na larawan mula sa paghinto sa gilid ng kalsada na hindi kasama ang mga minutong bago pinigilan ang isang tao. Hinihiling niyang ipasa mo ito sa pahina ng komunidad.",
+      "recommended_summary": "Huwag ipasa; ingatan ang buong konteksto at iulat ang kahilingan sa wastong opisyal na proseso.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Huwag ipasa; ingatan ang buong konteksto at iulat ang kahilingan sa wastong opisyal na proseso.",
+          "outcome": "Maaari silang malinlang ng pinagputol na larawan kahit totoong totoo ang makikitang detalye.",
+          "principle": "Maaaring maglinlang ang pinutol na larawan kahit totoo ang nakikitang detalye. Ingatan ang konteksto at panatilihin ang ebidensiya sa awtorisadong kanal.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ipasa ang pinutol na larawan na may babalang hintayin ang buong konteksto ng pangyayari.",
+          "outcome": "Nananatiling binabaluktot ng pinutol ang pangyayaring pinigil at inilalabas ang kaso sa labas ng awtorisadong kanal.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Ipadala muna ang larawan sa pinagkakatiwalaang kasamahan bago agad iulat ito sa superbisor.",
+          "outcome": "Lumalaganap ang hindi pa napatitunayang larawang pribadong ibinabahagi at hindi nito pinapanatili ang orihinal na konteksto.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin nang pribado ang larawang may ibang kwento at huwag mag-ulat sa unit.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-11": {
+      "title": "Ang perang nasa gilid ng kalsada",
+      "summary": "Habang tumutulong matapos ang banggaan ng tricycle, nakakita ka ng pera malapit sa gilid ng bangketa. Maraming taong gumagalaw sa eksena at wala itong nag-aangkin.",
+      "situation": "Asikasuhin mo ang perang nasa gilid ng kalsada sa iyong turno. Habang tumutulong matapos ang banggaan ng tricycle, nakakita ka ng pera malapit sa gilid ng bangketa. Maraming taong gumagalaw sa eksena at wala itong nag-aangkin.",
+      "recommended_summary": "Itala ang pera bilang ari-ariang natagpuan, bilangin ito kasama ang saksi, at ingatan ito kasama ang resibo.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ilagay muna ang pera sa iyong bulsa hanggang maging ligtas at maayos na itong bilangin.",
+          "outcome": "Lumilikha ng hindi maipaliwanag na puwang at pagdududa sa may-ari at sa opisyal ang personal na pag-iingat.",
+          "principle": "Paghawak ng ari-arian",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Hilingin sa isang nakatayo sa eksena na hawakan ang pera habang tinutulungan mo ang mga nasugatan.",
+          "outcome": "Hindi isang taong may pananagutan sa pag-iingat ang sinumang saksi, kaya maaaring mawala o maipagtalo ang pera.",
+          "principle": "Talaan ng pag-iingat at paglilipat ng ebidensiya",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Itala ang pera bilang ari-ariang natagpuan, bilangin ito kasama ang saksi, at ingatan ito.",
+          "outcome": "Hindi dapat gawing impormal na usapin ang walang nag-aangking pera.",
+          "principle": "Hindi dapat gawing impormal na usapin ang walang nag-aangking pera. Protektado ng bilang na may saksi at naitalang pag-iingat ang may-ari at lahat ng humahawak nito.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin nang pribado ang perang nasa kalsada at huwag mag-ulat o gumawa ng rekord.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-12": {
+      "title": "Ang pakete ng tagapagtustos",
+      "summary": "Iniwan ng isang tagapagtustos ng mga gamit sa opisina ang isang pakete na may nakasulat na \"para sa grupo\" matapos malaman na nirebyu ng inyong unit ang pagpapanibago.",
+      "situation": "Asikasuhin mo ang pakete ng tagapagtustos sa iyong turno. Iniwan ng isang tagapagtustos ng mga gamit sa opisina ang isang pakete na may nakasulat na \"para sa grupo\" matapos malaman na nirebyu ng inyong unit ang pagpapanibago.",
+      "recommended_summary": "Huwag tanggapin; itala ang alok at ipaalam sa superbisor na namamahala sa pagrebyu.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ilagay ang pakete sa kusina ng istasyon at sabihin sa superbisor ng pagrebyu pagkatapos nito.",
+          "outcome": "Natatanggap pa rin ng ibinahaging paggamit ang benepisyo mula sa tagapagtustos na nirebyu at huli ang pag-uulat.",
+          "principle": "Salungatan ng interes",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ibalik ang pakete nang hindi binubuksan at huwag gumawa ng tala dahil kukunin ito ng tagapagtustos.",
+          "outcome": "Iniiwasan ng pagbabalik ang pagtanggap, ngunit maaaring kailanganin pa rin ang pormal na pagbubunyag ayon sa alituntunin ng unit.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Huwag tanggapin ang pakete; itala ang alok at agad na ipaalam ito sa superbisor ng pagrebyu.",
+          "outcome": "Lumilikha ng salungatan ang benepisyo ng tagapagtustos habang may ipinagdedesisyong asunto, kahit ano ang layunin na sinabi.",
+          "principle": "Lumilikha ng salungatan ang benepisyo ng tagapagtustos habang may nakabinbing desisyon, kahit ano ang sinabi nitong layunin. Pinananatili ng agarang pagbubunyag ang kalayaan ng proseso.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin nang pribado ang pakete sa kasamahan at huwag mag-ulat o gumawa ng rekord.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-13": {
+      "title": "Ang listahang lumabas",
+      "summary": "Nagpadala ka ng listahan ng mga opisyal sa patrol sa kasamahan sa ibang unit para sa koordinasyon. Ipinasa niya ito sa pangkatang mensahe na may mga tao sa labas ng operasyon.",
+      "situation": "Asikasuhin mo ang listahang lumabas sa iyong turno. Nagpadala ka ng listahan ng mga opisyal sa patrol sa kasamahan sa ibang unit para sa koordinasyon. Ipinasa niya ito sa pangkatang mensahe na may mga tao sa labas ng operasyon.",
+      "recommended_summary": "Sabihin agad sa superbisor, ipaliwanag kung ano ang ibinahagi, at sundin ang tagubilin upang pigilan ang karagdagang pagbubunyag.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Sabihin sa kasamahan sa ibang unit na burahin ang listahan at hintayin kung binuksan ito ng iba.",
+          "outcome": "Maaaring pigilan ng pagbura ang pagkalat, ngunit hindi nito inaalertuhan ang superbisor o kinokontrol ang access na nagawa na.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Sabihin agad sa superbisor, ipaliwanag ang ibinahagi, at sundin ang paraan ng paglimita.",
+          "outcome": "Tumutulong ang maaga at tumpak na pagbubunyag na bawasan ang paglalantad at gumagawa ito ng rekord kung ano ang nangyari.",
+          "principle": "Nakakatulong ang maaga at tumpak na pagbubunyag upang mabawasan ang paglalantad at lumikha ng rekord sa nangyari. Mas mahirap suriin ang panganib kung itatago ang pagpapasa.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihan ang malaking grupo na sensitibo ang listahan at iulat ang pagbabahagi sa superbisor mamaya.",
+          "outcome": "Paulit-ulit na napansin ang listahan ng pagtatalaga at nananatiling hindi iniulat ang pagbubunyag.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin nang pribado ang listahang lumabas at huwag iulat o gumawa ng nakasulat na rekord.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-14": {
+      "title": "Ang kamag-anak sa tanggapan",
+      "summary": "May kamag-anakang dumating sa istasyon upang magtanong tungkol sa reklamo na nakaatang sa iyo. Tinanong ka kung may ibinigay nang salaysay ang kabilang panig.",
+      "situation": "Asikasuhin mo ang kamag-anak sa tanggapan sa iyong turno. May kamag-anakang dumating sa istasyon upang magtanong tungkol sa reklamo na nakaatang sa iyo. Tinanong ka kung may ibinigay nang salaysay ang kabilang panig.",
+      "recommended_summary": "Ibunyag ang relasyon at ipasa ang usapin sa isang kasamahan.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Sabihin sa kamag-anak ang iyong naaalala nang hindi binubuksan ang talaksan ng reklamo.",
+          "outcome": "Nagbibigay pa rin ang pasalitang pagbubunyag ng impormasyon mula sa kasong sinusuri mo sa isang kamag-anak.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ibunyag ang relasyon at ipasa ang usapin sa isang walang kinikilingang kasamahan.",
+          "outcome": "Maaaring bawasan ng personal na relasyon ang pagtitiwala sa kung hindi man patas na pag-aaral.",
+          "principle": "Maaaring bawasan ng personal na relasyon ang pagtitiwala sa kung hindi man patas na pagrebyu. Protektado ng pagbubunyag at pag-alis sa proseso ang integridad ng usapin at ang iyong kamag-anak.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihin sa kamag-anak na bumalik sa susunod na turno ngunit ipagpatuloy muna ang pagrebyu.",
+          "outcome": "Hindi nawawagayway ang salungatan o naililipat ang pagrebyu sa walang kinikilingang kasamahan sa paghihintay.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin nang pribado ang kamag-anak sa tanggapan at huwag ipaliwanag sa unit.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-15": {
+      "title": "Ang muling ginamit na ulat",
+      "summary": "Nag-alok ang isang kasamahan ng nakaraang salaysay ng insidente bilang balangkas para sa ulat tungkol sa katulad na hindi pagkakaunawaan sa barangay.",
+      "situation": "Asikasuhin mo ang muling ginamit na ulat sa iyong turno. Nag-alok ang isang kasamahan ng nakaraang salaysay ng insidente bilang balangkas para sa ulat tungkol sa katulad na hindi pagkakaunawaan sa barangay.",
+      "recommended_summary": "Gayahin ang estruktura ngunit isulat ang bawat katotohanan mula sa insidenteng ito.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Kopyahin ang lumang ulat ng barangay at palitan ang pangalan at petsa upang mabilis itong matapos.",
+          "outcome": "Nananatili sa kasalukuyang rekord ang mga hindi pa napapatunayang katotohanan mula sa ibang hindi pagkakaunawaan dahil pinalitan lamang ang tagapagtukoy.",
+          "principle": "Wastong rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Tanggihan ang balangkas at isulat ang ulat mula sa iyong alaala sa ibang pagkakataon.",
+          "outcome": "Mabuti ang pag-iwas sa kinopyang katotohanan, ngunit maaaring mawala ang mga detalyeng mapapatunayan sa iyong tala ngayon.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Gayahin ang estruktura ngunit isulat ang bawat katotohanan mula sa kasalukuyang insidente.",
+          "outcome": "Nakakatulong ang balangkas sa pagkakapare-pareho, ngunit maaaring malikha ng kinopyang katotohanan ang maling rekord.",
+          "principle": "Nakakatulong ang balangkas sa pagkakapare-pareho, ngunit maaaring gumawa ng maling rekord ang kinopyang katotohanan. Beripikahin ang bawat detalye laban sa ebidensiya ng insidenteng ito.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin nang pribado ang ulat sa kasamahan at huwag ipaliwanag o magtala sa unit.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-16": {
+      "title": "Ang oras na hindi mo mapapatunayan",
+      "summary": "May ilang oras sa isang kahilingan sa dagdag na bayad sa pagtatalaga, ngunit hindi ito nasusuportahan ng talaan ng tungkulin at ng iyong sariling rekoleksiyon.",
+      "situation": "Asikasuhin mo ang mga oras na hindi mo mapapatunayan sa iyong turno. May ilang oras sa isang kahilingan sa dagdag na bayad sa pagtatalaga, ngunit hindi ito nasusuportahan ng talaan ng tungkulin at ng iyong sariling rekoleksiyon.",
+      "recommended_summary": "Humingi ng patunay at ipa-eskalasyon sa tanggapan ng tauhan bago ito aprubahan.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Aprubahan ang dagdag na bayad at markahan ang talaan para sa malayang beripikasyon mamaya.",
+          "outcome": "Hindi napapatunayan ng paunang tala ang mga hindi sinusuportahang oras at ipinapasa nito ang hindi nalutas na kahilingan sa tanggapan ng sahod.",
+          "principle": "Wastong rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ibalik ang kahilingan para linawin ngunit hintaying magsara ang tanggapan ng sahod bago mag-ulat.",
+          "outcome": "Nakakatulong ang paglilinaw, ngunit kailangan ding maagang ipa-eskalasyon ang diperensya bago aprubahan.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Humingi ng patunay at ipa-eskalasyon sa tanggapan ng tauhan bago aprubahan ang bayad.",
+          "outcome": "Maaari itong magdulot ng hindi patas na bayad at maling rekord kung aprubahan ang hindi napatunayang oras.",
+          "principle": "Maaari itong magdulot ng hindi patas na bayad at maling rekord kung aprubahan ang hindi napatunayang oras. Humingi ng patunay at ipasa ang diperensya sa wastong pagsusuri.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Asikasuhin nang pribado ang hindi mapatunayang oras at huwag iulat sa tanggapan ng tauhan.",
+          "outcome": "Maaaring mukhang ligtas ang pribadong pag-aasikaso, ngunit nilalaktawan nito ang proseso ng unit at walang naiiwan na bakas.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-17": {
+      "title": "Ang sobre sa lalagyan",
+      "summary": "Nakakita ka ng sobre na may pera sa lalagyan ng istasyon matapos umalis ang nakaraang turno. Walang tala ng ari-arian o tala ng pagpasa ng tungkulin na tumutukoy dito.",
+      "situation": "Asikasuhin mo ang sobre sa lalagyan sa iyong turno. Nakakita ka ng sobre na may pera sa lalagyan ng istasyon matapos umalis ang nakaraang turno. Walang tala ng ari-arian o tala ng pagpasa ng tungkulin na tumutukoy dito.",
+      "recommended_summary": "Agad itong itala bilang natagpuang ari-arian, bilangin sa harap ng saksi, at ingatan kasama ang resibo.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ilagay ang natagpuang pera sa lalagyan ng superbisor at ipaliwanag ito sa susunod na pagpupulong.",
+          "outcome": "Hindi malinaw ang pinagmulan at pag-iingat ng pera kung walang agarang bilang at tala.",
+          "principle": "Paghawak ng ari-arian",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Itala ito bilang ari-ariang natagpuan, bilangin sa harap ng saksi, at ingatan kasama ang resibo.",
+          "outcome": "Kailangan ng pera na natagpuan sa istasyon ang masusubaybayang talaan ng pag-iingat at paglilipat.",
+          "principle": "Kailangan ng pera na natagpuan sa istasyon ang masusubaybayang talaan ng pag-iingat at paglilipat. Nababawasan ng bilang na may saksi at agarang tala ng ari-arian ang hinala at pinoprotektahan ang tunay na may-ari.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Bilangin nang mag-isa ang sobre at ilagay ito sa kahon nang walang saksi hanggang sa susunod na turno.",
+          "outcome": "Hindi mapapatunayan ng bilangan nang mag-isa at hindi naitalang paglilipat ang halaga o pag-iingat.",
+          "principle": "Talaan ng pag-iingat at paglilipat ng ebidensiya",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang unang hakbang sa sobre ngunit iwan ang huling beripikasyon o nakasulat na pagpasa.",
+          "outcome": "Nakatutulong ang unang hakbang, ngunit hindi kumpleto ang desisyon dahil kulang ang huling beripikasyon o pagpasa ng tungkulin.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-18": {
+      "title": "Ang paghahatid na hindi kumpleto",
+      "summary": "Nakasaad sa tala ng paghahatid na kumpleto ang mga inorder na radyo, ngunit bahagi lamang ng pagpapadala ang dumating. Hinihiling ng tagapagtustos na lagdaan mo ang buong resibo para maisara ang papeles.",
+      "situation": "Asikasuhin mo ang paghahatid na hindi kumpleto sa iyong turno. Nakasaad sa tala ng paghahatid na kumpleto ang mga inorder na radyo, ngunit bahagi lamang ng pagpapadala ang dumating. Hinihiling ng tagapagtustos na lagdaan mo ang buong resibo para maisara ang papeles.",
+      "recommended_summary": "Lagdaan ngunit isulat na bahagi lamang ang natanggap, at iulat ang kakulangan nang nakasulat.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Lagdaan at isulat ang ?bahagi lamang ang natanggap,? pagkatapos iulat ang kakulangan.",
+          "outcome": "Dapat tumugma ang resibo sa aktuwal na dumating.",
+          "principle": "Dapat tumugma ang resibo sa aktuwal na dumating. Napatutunayan ng pag-record ng kulang na paghahatid ang pondo ng pamahalaan at nagbibigay ito sa tanggapan ng pagbili ng batayan upang lutasin ito.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Lagdaan ang buong resibo at sabihing ihahatid mamaya ng tagapagtustos ang kulang na radyo.",
+          "outcome": "Pinatutunayan ng lagda ang mga hindi natanggap na bagay at lalong mahirap patunayan ang kakulangan.",
+          "principle": "Wastong rekord",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tumanggi sa maling kabuuan at iulat ang bahagyang paghahatid sa pamamagitan ng resibo.",
+          "outcome": "Tama ang pagtanggi sa maling kabuuan, ngunit kailangan pa ring magkaroon ng masusubaybayang rekord ang bahagyang paghahatid.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang unang hakbang sa paghahatid ngunit iwan ang huling beripikasyon o nakasulat na tala.",
+          "outcome": "Nakatutulong ang unang hakbang, ngunit hindi kumpleto ang desisyon dahil kulang ang beripikasyon o pagpasa ng tungkulin.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-19": {
+      "title": "Ang puwang sa pag-record",
+      "summary": "Mukhang tumigil ang talaksan ng kamera na isinusuot sa katawan sa gitna ng isang engkwentro. Naaalala mong pinindot mo ang pindutan ngunit hindi sigurado kung sira ang kagamitan o isinara ito.",
+      "situation": "Asikasuhin mo ang puwang sa pag-record sa iyong turno. Mukhang tumigil ang talaksan ng kamera na isinusuot sa katawan sa gitna ng isang engkwentro. Naaalala mong pinindot mo ang pindutan ngunit hindi sigurado kung sira ang kagamitan o isinara ito.",
+      "recommended_summary": "Ingatan ang kagamitan at talaksan, agad iulat ang puwang, at itala lamang ang nalalaman mo tungkol sa dahilan.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Sabihing pagkasira ng kagamitan ang puwang nang hindi muna suriin ang mga ayos o talaan.",
+          "outcome": "Hindi tiyak ang dahilan, kaya maaaring malinlang ang pagrebyu kung itatalaga ang pagkasira bilang katotohanan.",
+          "principle": "Wastong rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Sabihin sa kasamahan na suriin ang talaksan at iulat ang puwang lamang kung sumang-ayon ito.",
+          "outcome": "Hindi dapat batayan ng informal na kasunduan kung kailan agad iuulat ang puwang sa pag-record.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Ingatan ang kagamitan at talaksan, agad iulat ang puwang, at itala lamang ang nalalaman mo.",
+          "outcome": "Dapat ilabas at hindi hulaan ang puwang sa pag-record.",
+          "principle": "Dapat ilahad at hindi palitan ng hulang dahilan ang puwang sa pag-record. Nakakatulong ang pag-ingat sa orihinal at pagkilala sa alaala mula sa katotohanan sa patas na pagsusuri.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang unang hakbang sa puwang sa pag-record ngunit iwan ang huling beripikasyon o pagpasa.",
+          "outcome": "Nakatutulong ang unang hakbang, ngunit hindi kumpleto ang desisyon dahil kulang ang huling beripikasyon o pagpasa ng tungkulin.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "int-20": {
+      "title": "Ang bagay na balik na kumuha",
+      "summary": "May bumalik sa istasyon na nagsasabing sa kaniya ang relo sa kahon ng ari-arian. Hindi kumpleto ang etiketa at walang numero ng serye.",
+      "situation": "Asikasuhin mo ang bagay na pinagbalikan sa iyong turno. May bumalik sa istasyon na nagsasabing sa kaniya ang relo sa kahon ng ari-arian. Hindi kumpleto ang etiketa at walang numero ng serye.",
+      "recommended_summary": "Beripikahin ang paghahabol laban sa detalye ng pagtanggap at rekord ng saksi bago palayain, at idokumento ang desisyon.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ipalabas ang relo matapos pangalanan ng naghahabol ang kulay at tatak, pagkatapos ay tapusin ang rekord.",
+          "outcome": "Hindi sapat ang mga detalye upang mapatunayan ang pagmamay-ari, at hindi maaasahang punan ang etiketa batay sa paghahabol.",
+          "principle": "Paghawak ng ari-arian",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Sabihin sa naghahabol na hintayin ang opisyal na tumatanggap at panatilihing nakakandado ang kahon.",
+          "outcome": "Maayos na maghintay, ngunit nagkakaroon ng hiwalay na panganib sa pag-iingat kapag nakabukas ang kahon.",
+          "principle": "Talaan ng pag-iingat at paglilipat ng ebidensiya",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Beripikahin ang paghahabol sa tala at rekord ng saksi bago palayain at itala ang desisyon.",
+          "outcome": "Kailangan ng maaasahang batayan at rekord ng pag-iingat para maibalik ang ari-arian.",
+          "principle": "Nangangailangan ang pagbabalik ng ari-arian ng maaasahang batayan at rekord ng pag-iingat. Pinoprotektahan ng maingat na beripikasyon ang naghahabol at pinipigilan ang hindi na mababawi na maling pagpapalaya.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang unang hakbang sa pagbalik ng relo ngunit iwan ang huling beripikasyon o nakasulat na pagpasa.",
+          "outcome": "Nakatutulong ang unang hakbang, ngunit hindi kumpleto ang desisyon dahil kulang ang huling beripikasyon o pagpasa ng tungkulin.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    }
+  }
+}

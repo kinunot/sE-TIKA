@@ -1,0 +1,665 @@
+{
+  "_note": "Machine-assisted draft. Needs review by a native Filipino speaker.",
+  "scenarios": {
+    "cou-01": {
+      "title": "Ang pagpilit na laktawan ang imbentaryo",
+      "summary": "Sinabi ng isang nakatatandang kasamahan na maaaring iligtas nang walang imbentaryo ang ari-ariang natagpuan sa isang bag dahil abala ang istasyon at “alam na ng lahat kung ano ang nasa loob nito.”",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Sinabi ng isang nakatatandang kasamahan na maaaring iligtas nang walang imbentaryo ang ari-ariang natagpuan sa isang bag dahil abala ang istasyon at “alam na ng lahat kung ano ang nasa loob nito.”",
+      "recommended_summary": "Magalang na ipagtanggol ang kailangang imbentaryo at hingan ang superbisor ng tulong upang makumpleto ito bago magbago ang paghahawak.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ipagtanggol nang magalang ang kailangang imbentaryo at hingan ang superbisor ng tulong bago magbago ang paghahawak.",
+          "outcome": "Nakapoprotekta ang maagap na pagsasalita sa ebidensiya at sa mga taong humahawak nito.",
+          "principle": "Nakapoprotekta ang maagap na pagsasalita sa ebidensiya at sa mga taong humahawak nito. Mas matibay kaysa sa tahimik na pagsang-ayon ang isang magalang na kahilingan sa tamang proseso.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Hayaan munang ilipat ang ari-ariang natagpuan sa bag sa kabinet at punan ang imbentaryo kapag huminahon ang istasyon.",
+          "outcome": "Maaaring mapagtatalunan ang laman bago ito ilista at beripikahin habang nasa paghahawak.",
+          "principle": "Talaan ng pag-iingat at paglilipat ng ebidensiya",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Hilingin sa isang kasamahan na gumawa ng pribadong tala ng laman ng bag sa halip na simulan ang imbentaryo sa istasyon.",
+          "outcome": "Hindi natutupad ng impormal na tala ang kailangang imbentaryo o nagtatatag ng pananagutan sa paghahawak.",
+          "principle": "Tumpak na mga rekord",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado tungkol sa paglapas sa imbentaryo at hintayin ang iba na gumamit ng wastong opisyal na proseso.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-02": {
+      "title": "Ang biro sa pagpupulong",
+      "summary": "Sa isang pagpupulong, paulit-ulit na tinutukso ng isang kasamahan ang pagbigkas ng bagong opisyal. Huminto sa pakikilahok ang opisyal at mukhang hindi komportable.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Sa isang pagpupulong, paulit-ulit na tinutukso ng isang kasamahan ang pagbigkas ng bagong opisyal. Huminto sa pakikilahok ang opisyal at mukhang hindi komportable.",
+      "recommended_summary": "Magalang na hadlangan ang pag-uulit at makipag-ugnayan sa kasamahan pagkatapos, at magtaas ng isyu kung magpapatuloy ito.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Makibiro rin sa pagpupulong upang hindi na muling targetin ng nakatatandang kasamahan ang bagong opisyal.",
+          "outcome": "Maaaring palakasin ng katahimikan ang pagtukso at iwanang walang suporta ang kasamahan sa harap ng koponan.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Hintaying gumawa ng opisyal na reklamo ang bagong opisyal bago sabihin sa sinuman ang paulit-ulit na panunuya sa pagbigkas.",
+          "outcome": "Hindi dahil sa isang opisyal na reklamo ay dapat nang balewalain ang pag-uugaling nakakaapekto na sa pakikilahok.",
+          "principle": "Pagsasalita at pag-angat ng isyu",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Magalang na hadlangan ang pag-uulit at makipag-ugnayan sa kasamahan pagkatapos, at magtaas ng isyu kung magpapatuloy ito.",
+          "outcome": "Maaaring magmukhang tinatanggap ang hindi pagsasama dahil sa katahimikan.",
+          "principle": "Maaaring magmukhang tinatanggap ang hindi pagsasama dahil sa katahimikan. Nagsusulong ang nararapat na panghihimasok ng isang koponan na may paggalang at nagbibigay sa apektadong tao ng pagkakataong magsalita.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa biro sa pagpupulong at hintayin ang iba na gumamit ng opisyal na pag-uulat.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-03": {
+      "title": "Ang madaling paraan ng kaibigan",
+      "summary": "Humingi sa iyo ng mahigpit na pinangangalagaang talaan ng isang kaibigan sa ibang unit para makatulong ito sa pagpaplano ng kanilang pagtitipon sa pamilya.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Humingi sa iyo ng mahigpit na pinangangalagaang talaan ng isang kaibigan sa ibang unit para makatulong ito sa pagpaplano ng kanilang pagtitipon sa pamilya.",
+      "recommended_summary": "Tumanggi at ipaliwanag na hindi maaaring ibahagi ang impormasyon para sa kaginhawaan ng isang tao.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ipadala sa kaibigan ang bahagyang nabawasang talaan para makatulong sa pagpaplano ng pagtitipon sa pamilya.",
+          "outcome": "Walang opisyal na layunin para sa pribadong plano ng iyong kaibigan ang kahit na binagong talaan na pinaghihigpitan ang akses.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Tumanggi at ipaliwanag na hindi maaaring ibahagi ang impormasyon para lamang sa kaginhawaan ng isang tao.",
+          "outcome": "Hindi komportable ang tumanggi sa isang kilalang tao, ngunit ang pag-access ay nakabatay sa opisyal na pangangailangan.",
+          "principle": "Hindi komportable ang tumanggi sa isang kilalang tao, ngunit ang pag-access ay nakabatay sa opisyal na pangangailangan. Ang pagprotekta sa impormasyon ay pang-araw-araw na pagpili ng integridad.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihan ang kaibigan na hilingin ang iskedyul sa kanilang unit; ibahagi ito kung walang tugon.",
+          "outcome": "Hindi nagbibigay sa iyo ng awtorisasyon ang hiwalay na kahilingan para ibunyag ang pinaghihigpitang impormasyon ng pagkatalaga.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa madaling paraan ng kaibigan nang walang nakasulat na ulat para sa unit.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-04": {
+      "title": "Ang sasakyang hindi ligtas",
+      "summary": "Napansin mong may ilaw ng babala sa preno ang sasakyang patrol bago ang paglalabas. Sinabi ng isang kasamahan na kulang ang unit at pinapunta ka pa rin.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Napansin mong may ilaw ng babala sa preno ang sasakyang patrol bago ang paglalabas. Sinabi ng isang kasamahan na kulang ang unit at pinapunta ka pa rin.",
+      "recommended_summary": "Ipaalam ang alalahanin sa kaligtasan sa superbisor at hintayin ang awtorisadong desisyon o ligtas na kapalit.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ipaalam ang alalahanin sa kaligtasan sa superbisor at hintayin ang awtorisadong desisyon o ligtas na kapalit.",
+          "outcome": "Hindi inaalis ng kakulangan ng tao ang panganib sa kaligtasan.",
+          "principle": "Hindi inaalis ng kakulangan ng tao ang panganib sa kaligtasan. Ang agarang pagtukoy sa depekto ay nagbibigay sa superbisor ng pagkakataong protektahan ang koponan at publiko.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Patakbuhin ang sasakyang patrol nang mabagal hanggang sa unang hintuan at ipasuri sa mekaniko ang ilaw ng preno pagkaraan.",
+          "outcome": "Maaaring senyales ng malalang depekto ang ilaw ng babala na nagpapaligaw sa paglalabas bago ang inspeksyon.",
+          "principle": "Nararapat na tugon",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihin sa kasamahan na hindi angkop ang sasakyan at kanselahin ang buong tungkulin nang hindi muna nagtatanong sa superbisor.",
+          "outcome": "Dapat mong iangat ang panganib, ngunit lampas sa awtoridad mo ang kusang pagkansela ng paglalabas.",
+          "principle": "Talaan ng pag-iingat at paglilipat ng ebidensiya",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado tungkol sa hindi ligtas na sasakyan at hintayin ang iba na gumamit ng opisyal na kanal ng ulat.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-05": {
+      "title": "Ang nawawalang tatak ng ari-arian",
+      "summary": "Hiniling sa iyo ng isang kasamahan na tanggapin ang isang selyadong bagay nang walang tatak ng ari-arian dahil malapit nang magsara ang istasyon.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Hiniling sa iyo ng isang kasamahan na tanggapin ang isang selyadong bagay nang walang tatak ng ari-arian dahil malapit nang magsara ang istasyon.",
+      "recommended_summary": "Hilingin na maitala at lagyan ng tatak ang bagay nang maayos bago tanggapin ang paghahawak.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Hilingin na maitala at lagyan ng tatak ang bagay nang maayos bago tanggapin ang paghahawak.",
+          "outcome": "Kapag nagpalit na ang namamahala sa bagay, mahirap nang ayusin ang hindi kumpletong talaan.",
+          "principle": "Kapag nagpalit na ang namamahala sa bagay, mahirap nang ayusin ang hindi kumpletong talaan. Ang paghiling ng tamang tatak ay nagpoprotekta sa bagay at sa magkabilang opisyal.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ilagay ang selyadong bagay sa kabinet at isulat ang tatak ng ari-arian pagkatapos ng pagsasara.",
+          "outcome": "Nagpalit ang namamahala sa bagay bago itala at beripikahin ang pagkakakilanlan at paglilipat nito.",
+          "principle": "Talaan ng pag-iingat at paglilipat ng ebidensiya",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tanggapin ang pakete mula sa kasamahan at hilingin na i-mensahe nila ang numero ng ari-arian pagkaraan.",
+          "outcome": "Hindi mapapalitan ng susunod na mensahe ang beripikadong tatak at dokumentadong resibo sa pagpasa.",
+          "principle": "Tumpak na mga rekord",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Pag-usapan nang pribado ang nawawalang tatak at hintayin ang iba na gumamit ng opisyal na kanal.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-06": {
+      "title": "Ang tahimik na kahilingan sa pagwawasto",
+      "summary": "Hiniling sa iyo ng isang kasamahan na burahin ang maling tala sa blotter at muling ilagay ito nang maayos upang hindi mapahiya ang orihinal na may-akda.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Hiniling sa iyo ng isang kasamahan na burahin ang maling tala sa talaan at muling ilagay ito nang maayos upang hindi mapahiya ang orihinal na may-akda.",
+      "recommended_summary": "Tumangging burahin ang bakas at imungkahi ang pagwawasto na may petsa at nananatili ang orihinal na tala.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Burahin ang orihinal na tala sa blotter at panatilihin ang pribadong kopya kung sakaling may mga katanungan.",
+          "outcome": "Hindi pinapanatili ng pribadong kopya ang awtorisadong bakas ng pagwawasto o ang orihinal na rekord sa sistema.",
+          "principle": "Tumpak na mga rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Sabihin na hindi mo buburahin ang tala, ngunit huwag itala ang pagwawasto upang protektahan ang reputasyon.",
+          "outcome": "Hindi makatwiran ang pagprotekta sa kasamahan para iwanang walang pagwawasto na may petsa ang maling tala.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tumangging burahin ang bakas at imungkahi ang pagwawasto na may petsa at nananatili ang orihinal na tala.",
+          "outcome": "Mas makatarungan ang mausunod na pagwawasto kaysa itago ang isang pagkakamali.",
+          "principle": "Mas makatarungan ang mausunod na pagwawasto kaysa itago ang isang pagkakamali. Protektahan ang rekord habang tinutugunan ang isyu nang walang personal na pag-atake.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa presyur at hintaying ipaalam ito ng iba sa tamang opisyal na kanal.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-07": {
+      "title": "Ang hindi komportableng utos",
+      "summary": "Nakakatanggap ka ng pasalitang direksyon na tila sumasalungat sa nakasulat na plano ng pagkatalaga, ngunit nagmamadali ang superbisor.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Nakakatanggap ka ng pasalitang direksyon na tila sumasalungat sa nakasulat na plano ng pagkatalaga, ngunit nagmamadali ang superbisor.",
+      "recommended_summary": "Humingi ng paglilinaw, sabihin ang sumasalungat na nakikita mo, at kumpirmahin ang direksyon sa angkop na nakasulat na kanal.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Sundin ang pasalitang direksyon sa pagkatalaga at ihambing ito sa nakasulat na plano pagkatapos ng operasyon.",
+          "outcome": "Maaaring ilagay ng paghihintay ang koponan sa hindi awtorisadong gawain bago malutas ang salungatan.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Humingi ng paglilinaw, tukuyin ang salungatan, at kumpirmahin ang direksyon sa angkop na nakasulat na kanal.",
+          "outcome": "Maaaring pigilan ng magalang na paglilinaw ang hindi pagkakaunawaan bago ito maging hindi ligtas na kilos.",
+          "principle": "Maaaring pigilan ng magalang na paglilinaw ang hindi pagkakaunawaan bago ito maging hindi ligtas na kilos. Protektado ang lahat kapag itinatala ang panghuling direksyon.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Hamonin ang superbisor sa harap ng koponan at tanggihan ang gawain hanggang maisulat muli ang plano.",
+          "outcome": "Kailangan ng paglilinaw ang salungatan, ngunit maaari itong maantala nang hindi kailangan ang ligtas na pagkakatakda dahil sa pagharang sa publiko.",
+          "principle": "Nararapat na tugon",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa hindi komportableng utos at hintayin ang iba na gumamit ng opisyal na kanal ng ulat.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-08": {
+      "title": "Ang bagong miyembro na iisang natitira",
+      "summary": "Inaatasan ang bagong miyembro sa mahirap na posisyong humaharap sa publiko nang walang paunang talakayan o kasama na itinakda ng plano.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Inaatasan ang bagong miyembro sa mahirap na posisyong humaharap sa publiko nang walang paunang talakayan o kasama na itinakda ng plano.",
+      "recommended_summary": "Iangat ang pagkakaiba bago ang pagkatalaga at hilingin ang nakaplanong suporta o isang binagong atas.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Iangat ang pagkakaiba bago ang pagkatalaga at hilingin ang nakaplanong suporta o isang binagong atas.",
+          "outcome": "Ang pagsasalita tungkol sa suporta ng kasamahan ay hakbang sa kaligtasan, hindi hamon sa awtoridad.",
+          "principle": "Ang pagsasalita tungkol sa suporta ng kasamahan ay hakbang sa kaligtasan, hindi hamon sa awtoridad. Mas maraming opsyon ang koponan kapag maagang nagwawasto.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Ipares ang bagong miyembro sa sinumang malapit na opisyal at hayaan silang matutong praktikal sa posisyong pambayan.",
+          "outcome": "Hindi nagbibigay ng paunang talakayan at nakaplanong suporta na kailangan ng atas ang biglaang pagpapares.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihin sa bagong miyembro na manatili sa posisyon at tawagan ka kung may mahirap na interaksyon.",
+          "outcome": "Hindi naaayos ng huling tawag ng tulong ang kilalang kakulangan sa suporta bago ang pagkatalaga.",
+          "principle": "Paggalang sa tao",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa bagong miyembro na iisang natitira at hintayin ang iba na gumamit ng opisyal na pag-uulat.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-09": {
+      "title": "Ang pagpilit na gawin itong mukhang maaga",
+      "summary": "Hiniling sa iyo ng superbisor na lagyan ng petsang kahapon ang isang ulat upang mukhang nasa oras ang naantalang pagsusumite.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Hiniling sa iyo ng superbisor na lagyan ng petsang kahapon ang isang ulat upang mukhang nasa oras ang naantalang pagsusumite.",
+      "recommended_summary": "Tumangging lagyan ito ng maling petsa at ialok na isumite ito sa aktuwal na petsa at paliliwanagan ang pagkaantala.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Lagyan ng tamang petsa ang ulat at ipaliwanag sa susunod na lingguhang pagsusuri ang dahilan ng pagkaantala.",
+          "outcome": "Mabuti ang tamang petsa, ngunit pinipigilan ng naantalang abiso ang superbisor na pamahalaan ang nahuling gawain.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Tumangging lagyan ito ng maling petsa at isumite ito sa aktuwal na petsa kasama ang tunay na paliwanag sa pagkaantala.",
+          "outcome": "Sinisira ng maling petsa ang rekord at ipinapasa ang sisi.",
+          "principle": "Sinisira ng maling petsa ang rekord at ipinapasa ang sisi. Pinapayagan ng tapat na paliwanag na tugunan ang pagkaantala nang hindi pinapalsipika ang kasaysayan.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Hilingin sa kasamahan na isumite ang ulat sa pangalan nila para mukhang natupad ang takdang oras ng unit, nang walang pahintulot.",
+          "outcome": "Ikinukubli ng pangalan ng ibang opisyal kung sino ang gumawa ng ulat at ipinapamalî ang kasaysayan ng pagsusumite.",
+          "principle": "Tumpak na mga rekord",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa pagpilit na lagyan ito ng maling petsa at hintayin ang iba na gumamit ng opisyal na ulat.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-10": {
+      "title": "Ang kasamahang natatakot sa paghihiganti",
+      "summary": "Sinabi sa iyo ng isang mas mababang opisyal na nakakita silang tumanggap ng pera, ngunit nag-aalala silang maaapektuhan ang kanilang mga atas kung iuulat ito.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Sinabi sa iyo ng isang mas mababang opisyal na nakakita silang tumanggap ng pera, ngunit nag-aalala silang maaapektuhan ang kanilang mga atas kung iuulat ito.",
+      "recommended_summary": "Makinig, ipaliwanag ang mga magagamit na kanal ng pag-uulat, at tulungan silang magtaas ng alalahanin nang ligtas nang hindi nangangako ng resulta.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Mangako sa mas mababang opisyal na pananatilihin mong lihim ang ulat sa pera habang kinukuwestiyon mo ang opisyal pagkatapos ng tungkulin.",
+          "outcome": "Maaaring ilantad ng pribadong imbestigasyon ang kasamahan sa presyur at laktawan ang mas ligtas na kanal ng pag-uulat.",
+          "principle": "Pagsasalita at pag-angat ng isyu",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Sabihin sa mas mababang opisyal na hintaying magkaroon ng patunay ng paghihiganti bago pag-usapan ang ulat sa superbisor o sinuman.",
+          "outcome": "Maaaring iwanan ng paghihintay ng patunay ang alalahanin na hindi naiulat at ang mas mababang opisyal na walang ligtas na gabay.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Makinig, ipaliwanag ang mga kanal ng pag-uulat, at tulungan silang magtaas ng alalahanin nang ligtas nang walang pangako.",
+          "outcome": "Karapat-dapat ang alalahanin sa isang paraan na nagpapababa ng hindi kailangang pagkalantad.",
+          "principle": "Karapat-dapat ang alalahanin sa isang paraan na nagpapababa ng hindi kailangang pagkalantad. Suportahan ang kasamahan habang iwasang mangako tungkol sa pagiging kumpidensyal o resulta.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa kasamahang natatakot sa paghihiganti at hintayin ang iba na gumamit ng opisyal na kanal ng ulat.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-11": {
+      "title": "Ang nawawalang bahagi ng camera sa katawan",
+      "summary": "Sinabi ng isang kasamahan na aksidenteng pinatigil ang camera sa isang paghawak at iminungkahi na ilarawan ang buong tagpo bilang tuluy-tuloy na naitala.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Sinabi ng isang kasamahan na aksidenteng pinatigil ang camera sa isang paghawak at iminungkahi na ilarawan ang buong tagpo bilang tuluy-tuloy na naitala.",
+      "recommended_summary": "Huwag sang-ayunan ang maling salaysay; pangalagaan ang talaksan at ipahayag nang makatotohanan ang nawawalang bahagi ng pagre-record.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ilalarawan ang pinatay na camera bilang sira sa aparato sa ulat upang mukhang ganap na naitala ang paghawak.",
+          "outcome": "Hindi alam ang sanhi, at ang paglalarawan ay lilikha ng maling salaysay tungkol sa bidyo.",
+          "principle": "Tumpak na mga rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Huwag sang-ayunan ang salaysay; pangalagaan ang talaksan at ipahayag nang tumpak ang nawawalang bahagi.",
+          "outcome": "Dapat ipahayag ang nawawalang bahagi, hindi itago sa pamamagitan ng maling paglalarawan.",
+          "principle": "Dapat ipahayag ang nawawalang bahagi, hindi itago sa pamamagitan ng maling paglalarawan. Ang tumpak na pag-uulat ay nagpapahintulot sa tagasuri na patas na suriin ang insidente.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Hilingin sa kasamahan na iwasto ang ulat at iangat ang nawawalang bahagi lamang kung tumanggi sila.",
+          "outcome": "Kailangan ng tumpak na paglalantad ang nawawalang bahagi ng pagre-record kahit kung babaguhin ng kasamahan ang kanilang salaysay.",
+          "principle": "Pagsasalita at pag-angat ng isyu",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa nawawalang bahagi ng camera at hintayin ang iba na gumamit ng opisyal na kanal.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-12": {
+      "title": "Ang pabor mula sa organizer",
+      "summary": "Nag-alok ang isang organizer ng fiesta ng libreng pagkain sa iyong koponan at sinabing maaaring nakadepende sa pagtanggap ng imbitasyon ang pakikipagtulungan sa susunod na patrol.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Nag-alok ang isang organizer ng fiesta ng libreng pagkain sa iyong koponan at sinabing maaaring nakadepende sa pagtanggap ng imbitasyon ang pakikipagtulungan sa susunod na patrol.",
+      "recommended_summary": "Tanggihan ang benepisyo at iulat ang presyur sa superbisor.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Tanggihan ang benepisyo at iulat ang panggigipit sa may kapangyarihang superbisor.",
+          "outcome": "Lumilikha ng panganib na hindi nararapat na impluwensya ang pag-uugnay ng benepisyo sa hinaharap na pakikipagtulungan.",
+          "principle": "Lumilikha ng panganib na hindi nararapat na impluwensya ang pag-uugnay ng benepisyo sa hinaharap na pakikipagtulungan. Pinoprotektahan ng pagtanggi at pagsisiwalat ng presyur ang kalayaan sa operasyon.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Itala ang mga pagkain bilang kagamitang patrol at tanggapin ang mga ito para sa koponan.",
+          "outcome": "Hindi ginagawang awtorisadong kagamitang operasyon ang paglalagay ng ibang pangalan sa personal na benepisyo.",
+          "principle": "Tumpak na mga rekord",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tanggihan ang pagkain ngunit huwag tugunan ang kundisyon tungkol sa hinaharap na kooperasyon.",
+          "outcome": "Iwasan ng pagtanggi sa pagkain ang pagtanggap, ngunit kailangan pa ring bigyan ng pansin ng superbisor ang presyur.",
+          "principle": "Pagsasalita at pag-angat ng isyu",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa pabor at hintayin ang iba na gumawa ng karampatang hakbang.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-13": {
+      "title": "Ang ebidensiyang naiwan na walang bantay",
+      "summary": "Nakikita mong may bag ng ari-ariang natagpuan na walang bantay sa isang pinagsasaluhang silid habang tinawag ang nakatalagang tagapangasiwa.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Nakikita mong may bag ng ari-ariang natagpuan na walang bantay sa isang pinagsasaluhang silid habang tinawag ang nakatalagang tagapangasiwa.",
+      "recommended_summary": "Isiguro ang lugar, ipaalam sa tagapangasiwa at superbisor, at itala ang alalahanin sa paghahawak.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Ilipat ang ari-ariang natagpuan sa iyong kabinet at sabihin sa tagapangasiwa sa pagkabago ng tungkulin.",
+          "outcome": "Sinisira ng pribadong pag-imbak ang talaan ng ebidensiya at lumilikha ng hindi naitalang paglilipat ng paghahawak.",
+          "principle": "Talaan ng pag-iingat at paglilipat ng ebidensiya",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Isiguro ang lugar, ipaalam sa tagapangasiwa at superbisor, at itala ang alalahanin sa paghahawak.",
+          "outcome": "Maaaring makompromiso ang ebidensiya kahit walang masamang hangarin.",
+          "principle": "Maaaring makompromiso ang ebidensiya kahit walang masamang hangarin. Pinoprotektahan ng maagap at makatotohanang panghihimasok ang mga bagay at mga taong may pananagutan.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Maghintay sa tabi ng bag at huwag abisuhan ang sinuman o ang superbisor hanggang bumalik ang tagapangasiwa.",
+          "outcome": "Hindi inaalertuhan ng pagkapit lang sa malapit ang superbisor o maitatalang maagap ang panganib sa paghahawak.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa walang-bantay na ebidensiya at hintayin ang iba na gumamit ng opisyal na kanal.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-14": {
+      "title": "Ang binagong salaysay",
+      "summary": "Hiniling ng isang kasamahan sa isang saksi na lagdaan ang muling isinulat na salaysay nang hindi ipinapakita kung ano ang nabago mula sa unang bersyon.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Hiniling ng isang kasamahan sa isang saksi na lagdaan ang muling isinulat na salaysay nang hindi ipinapakita kung ano ang nabago mula sa unang bersyon.",
+      "recommended_summary": "Itigil ang proseso at tiyaking maaaring suriin ng saksi ang pagbabago at manatiling masusubaybayan ang orihinal.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Hilingin sa saksi na lagdaan ngayon ang muling pahina at ihambing ang dalawang bersyon pagkatapos niyang umalis.",
+          "outcome": "Hindi makukumpirma ng saksi ang pagbabagong hindi niya nasuri, at maaaring maitago ang orihinal.",
+          "principle": "Tumpak na mga rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Hayaan ang kasamahan na ipaliwanag ang mga pagbabago at panatilihin ang muling isinulat na salaysay sa talaksan.",
+          "outcome": "Hindi nagpapahintulot sa saksi na suriin ang mga pagbabago o panatilihin ang orihinal na bersyon ang pasalitang paliwanag.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Itigil ang proseso at tiyaking masusuri ng saksi ang pagbabago at nananatiling malinaw ang orihinal na bersyon.",
+          "outcome": "Dapat unawain ng isang tao ang pinirmahan nilang pinagtibay.",
+          "principle": "Dapat unawain ng isang tao ang pinirmahan nilang pinagtibay. Mas malinaw at masusuri ang anumang pagwawasto kapag pinanatili ang parehong bersyon.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa binagong salaysay at hintayin ang iba na gumamit ng opisyal na pagsusuri.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-15": {
+      "title": "Ang paulit-ulit na reklamo",
+      "summary": "Ilang residente ang hiwalay na nagsusumbong na ang parehong opisyal ay gumagamit ng nakakasakit na salita sa isang checkpoint. Walang inihain na pormal na reklamo.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Ilang residente ang hiwalay na nagsusumbong na ang parehong opisyal ay gumagamit ng nakakasakit na salita sa isang checkpoint. Walang inihain na pormal na reklamo.",
+      "recommended_summary": "Itala ang impormasyong natanggap mo at iangat ito sa angkop na kanal ng superbisor.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Hintaying magsampa ng reklamo ang residente bago itala ang ulat tungkol sa mga sinabi sa checkpoint.",
+          "outcome": "Ilang hiwalay na salaysay ang sapat na upang magkaroon ng makatotohanang talaan at angkop na pagsusuri ng superbisor.",
+          "principle": "Pagsasalita at pag-angat ng isyu",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Itala ang impormasyong natanggap at iangat ito sa angkop na kanal ng superbisor para sa pagsusuri.",
+          "outcome": "Maaaring mahalaga ang isang kalakaran bago magkaroon ng pormal na reklamo.",
+          "principle": "Maaaring mahalaga ang isang kalakaran bago magkaroon ng pormal na reklamo. Iulat ang impormasyong natanggap, nang hindi ipinapakita ang hindi beripikadong salaysay bilang napatunayang katotohanan.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Magtanong sa iba kung narinig nila ang nakakasakit na salita bago magpasya kung aabisuhan ang superbisor.",
+          "outcome": "Maaaring ikalat ng impormal na pagtatanong ang alegasyon at maantala ang ulat sa tamang kanal.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa paulit-ulit na reklamo at hintayin ang iba na gumamit ng opisyal na kanal ng ulat.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-16": {
+      "title": "Ang hindi ligtas na pila ng tao",
+      "summary": "Sa isang pampublikong gawain, gumagalaw ang harang para sa karamihan papunta sa daanan ng dumaraang sasakyan. Sinabi ng nakatalagang namumuno na hintayin ang nakatakdang pahinga.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Sa isang pampublikong gawain, gumagalaw ang harang para sa karamihan papunta sa daanan ng dumaraang sasakyan. Sinabi ng nakatalagang namumuno na hintayin ang nakatakdang pahinga.",
+      "recommended_summary": "Agad na balaan ang namumuno at gawin ang awtorisadong hakbang upang protektahan ang mga tao mula sa agarang panganib.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Agad na balaan ang namumuno at gumawa ng awtorisadong hakbang upang protektahan ang mga tao.",
+          "outcome": "Nangangailangan ng maagap na pagkilos sa loob ng iyong awtoridad ang agarang panganib sa kaligtasan.",
+          "principle": "Nangangailangan ng maagap na pagkilos sa loob ng iyong awtoridad ang agarang panganib sa kaligtasan. Maaaring maiwasan ng malinaw na komunikasyon ang pinsala habang panatilihing alam ng command.",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Hintayin ang nakatakdang pahinga at hilingin sa namumuno na suriin ang harang pagkatapos humupa ang trapiko.",
+          "outcome": "Ang gumagalaw na harang ay agarang panganib, kaya nag-iiwan ang pagkaantala sa mga tao sa pagkakalantad.",
+          "principle": "Nararapat na tugon",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Itulak ang harang sa kalsada at ipasikud sa mga sasakyan nang hindi inaabisuhan ang namumuno.",
+          "outcome": "Maaaring lumikha ng pangalawang panganib at lumampas sa plano ng gawain ang paggalaw nito nang walang koordinasyon.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Magtalakay nang pribado sa hindi ligtas na pila at hintayin ang iba na gumamit ng opisyal na kanal.",
+          "outcome": "Naaantala ng pribadong babala ang opisyal na pagkilos at nagiging malabo ang pananagutan.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-17": {
+      "title": "Hinilingang pumirma ang opisyal",
+      "summary": "Hiniling sa iyo na pumirma sa isang salaysay na nagsasabing nasaksihan mo ang isang palitan, kahit dumating ka lamang pagkatapos nito.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Hiniling sa iyo na pumirma sa isang salaysay na nagsasabing nasaksihan mo ang isang palitan, kahit dumating ka lamang pagkatapos nito.",
+      "recommended_summary": "Tumangging pumirma bilang saksi at ialok na itala lamang ang personal mong nakita.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Pumirma sa talaan bilang saksi dahil sinusuri mo ang usapin, kahit dumating ka nang huli.",
+          "outcome": "Hindi ka ginagawang saksi sa palitang hindi mo nakita dahil lamang sa pagsusuri mo sa talaksan.",
+          "principle": "Tumpak na mga rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Isulat ang sinabi sa iyo ng unang opisyal at lagdaan ito bilang buod ng palitang hindi mo nasaksihan.",
+          "outcome": "Hindi dapat ipakita ang salaysay na mula sa iba bilang personal mong obserbasyon o pahayag ng saksi.",
+          "principle": "Integridad",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Tumangging pumirma bilang saksi at mag-alok na itala lamang ang personal mong nakita.",
+          "outcome": "Hindi dapat magpahiwatig ang lagda ng kaalamang wala sa iyo.",
+          "principle": "Hindi dapat magpahiwatig ang lagda ng kaalamang wala sa iyo. Mas patas at maaasahan ang salaysay kapag hiwalay ang direktang obserbasyon sa impormasyon mula sa iba.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang ligtas na hakbang sa kaso, ngunit laktawan ang beripikasyon o nakasulat na pagpasa.",
+          "outcome": "Nakakatulong ang unang hakbang, ngunit hindi kumpleto ang desisyon dahil walang beripikasyon o pagpasa.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-18": {
+      "title": "Ang alalahanin sa paghihiganti",
+      "summary": "Pagkatapos magtaas ng kasamahan ng isyu sa kaligtasan, nabago ang kanilang susunod na iskedyul nang walang paliwanag. Tinanong ka nila kung maaaring ito ay paghihiganti.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Pagkatapos magtaas ng kasamahan ng isyu sa kaligtasan, nabago ang kanilang susunod na iskedyul nang walang paliwanag. Tinanong ka nila kung maaaring ito ay paghihiganti.",
+      "recommended_summary": "Hikayatin silang itala ang pagbabago at iangat ang alalahanin sa angkop na independiyenteng kanal.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Harapin ang superbisor sa harap ng koponan at humiling ng paliwanag sa nabago niyang iskedyul.",
+          "outcome": "Maaaring palalain ng pag-akusa sa publiko ang sitwasyon nang hindi itinatala o ligtas na sinusuri ang pagbabago.",
+          "principle": "Nararapat na tugon",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Sabihin sa kasamahan na maaaring regular ang iskedyul at payuhan silang huwag itong iulat nang pormal.",
+          "outcome": "Maaaring pigilan ng pagbabalewala ang pag-uulat ng posibleng alalahanin sa paghihiganti bago ito masuri.",
+          "principle": "Pagsasalita at pag-angat ng isyu",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Hikayatin silang itala ang pagbabago at iangat ang alalahanin sa isang walang-pinapanigang kanal.",
+          "outcome": "Huwag ipalagay ang motibo mula sa isang pangyayari, ngunit panatilihin ang mga katotohanan at gumamit ng kanal na kayang patas na suriin ang kalakaran.",
+          "principle": "Huwag ipalagay ang motibo mula sa isang pangyayari, ngunit panatilihin ang mga katotohanan at gumamit ng kanal na kayang patas na suriin ang kalakaran.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang ligtas na hakbang sa kaso, ngunit laktawan ang beripikasyon at nakasulat na pagpasa.",
+          "outcome": "Nakakatulong ang unang hakbang, ngunit hindi kumpleto ang desisyon dahil nawawala ang beripikasyon o pagpasa.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-19": {
+      "title": "Ang larawang may personal na impormasyon",
+      "summary": "Ibinabahagi ng isang miyembro ng koponan ang larawang naglalaman ng personal na detalye ng isang nagrereklamo sa isang malaking chat upang humingi ng tulong sa pagtukoy ng kaso.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Ibinabahagi ng isang miyembro ng koponan ang larawang naglalaman ng personal na detalye ng isang nagrereklamo sa isang malaking chat upang humingi ng tulong sa pagtukoy ng kaso.",
+      "recommended_summary": "Hilingin sa nagpadala na itigil ang pagbabahagi nito, huwag ito ipasa, at abisuhan ang may tungkuling superbisor o tauhan sa pagkapribado.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Hilingin sa nagpadala na alisin ang pangalan ng nagrereklamo, pagkatapos ipasa ang larawan sa buong koponan.",
+          "outcome": "Maaaring manatiling nakikilala ang larawan, at lumalawak ang pagkakalantad sa pagkapribado sa mas malawak na pagbabahagi.",
+          "principle": "Pagiging kumpidensyal",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Hilingin sa nagpadala na itigil ang pagbabahagi, huwag ipasa ito, at abisuhan ang may tungkuling superbisor.",
+          "outcome": "Napapababa ang panganib sa pamamagitan ng paglilimita sa karagdagang pamamahagi.",
+          "principle": "Napapababa ang panganib sa pamamagitan ng paglilimita sa karagdagang pamamahagi. Nakakatulong ang maagap na ulat sa may pananagutang tao na mapigil ang pagsisiwalat at masuri ang susunod na hakbang.",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Burahin ang iyong kopya at hintayin ang desisyon ng superbisor kung kailangang iwasto ang malaking chat.",
+          "outcome": "Hindi napipigil ng pagbura sa isang kopya ang pagkalat nito o napapaabisuhan ang may pananagutan sa pagiging kumpidensyal.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang ligtas na hakbang sa larawang kumpidensyal, ngunit laktawan ang beripikasyon o nakasulat na pagpasa.",
+          "outcome": "Nakakatulong ang unang hakbang, ngunit hindi kumpleto ang desisyon dahil nawawala ang beripikasyon o pagpasa.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    },
+    "cou-20": {
+      "title": "Ang utos na huwag isama",
+      "summary": "Hiniling sa iyo ng superbisor na iwanang walang mahalagang detalye ang isang ulat dahil maaaring magdulot ito ng mga katanungan tungkol sa mga desisyon ng unit.",
+      "situation": "Ikaw ang humahawak sa sitwasyon habang nasa tungkulin. Hiniling sa iyo ng superbisor na iwanang walang mahalagang detalye ang isang ulat dahil maaaring magdulot ito ng mga katanungan tungkol sa mga desisyon ng unit.",
+      "recommended_summary": "Sabihin na mahalaga ang detalye, panatilihing makatotohanan ang salaysay, at humingi ng gabay sa tamang kanal ng pagsusuri.",
+      "reviewed": false,
+      "options": {
+        "1": {
+          "label": "Iwanang wala sa ulat ang mahalagang detalye at magtago ng hiwalay na personal na tala para sa anumang susunod na panloob na pagsusuri.",
+          "outcome": "Hindi naaayos ng pribadong tala ang opisyal na salaysay na nag-iiwan ng mahalagang impormasyon.",
+          "principle": "Tumpak na mga rekord",
+          "reviewed": false
+        },
+        "2": {
+          "label": "Sabihin nang pribado sa superbisor na maaaring mahalaga ang detalye ngunit isumite ang ulat nang wala ito hanggang sa panghuling pagsusuri.",
+          "outcome": "Mananatiling hindi kumpleto ang ulat maliban kung isasama ang mahalagang katotohanan o pormal itong tugunan.",
+          "principle": "Pananagutan",
+          "reviewed": false
+        },
+        "3": {
+          "label": "Sabihin na mahalaga ang detalye, panatilihing makatotohanan ang salaysay, at humingi ng gabay sa tamang kanal ng pagsusuri.",
+          "outcome": "Hindi dapat hubugin ang ulat upang protektahan ang magandang impresyon.",
+          "principle": "Hindi dapat hubugin ang ulat upang protektahan ang magandang impresyon. Nagbibigay-daan ang kumpleto at makatotohanang ulat sa patas na pagsusuri at pinoprotektahan ang kredibilidad ng unit.",
+          "reviewed": false
+        },
+        "4": {
+          "label": "Gawin ang unang ligtas na hakbang sa utos na huwag isama, ngunit laktawan ang panghuling beripikasyon o nakasulat na pagpasa.",
+          "outcome": "Nakakatulong ang unang hakbang, ngunit hindi kumpleto ang desisyon dahil nawawala ang beripikasyon o pagpasa.",
+          "principle": "Integridad",
+          "reviewed": false
+        }
+      }
+    }
+  }
+}

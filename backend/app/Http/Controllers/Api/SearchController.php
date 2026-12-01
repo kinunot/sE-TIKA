@@ -13,7 +13,7 @@ class SearchController extends Controller
         $data = $request->validate(['q' => ['required', 'string', 'min:2', 'max:60']]);
 
         // Escape LIKE wildcards so users cannot craft broad patterns.
-        $term = '%' . addcslashes($data['q'], '%_\\') . '%';
+        $term = '%'.addcslashes($data['q'], '%_\\').'%';
 
         return Scenario::with('module:id,title')
             ->where(fn ($q) => $q->where('title', 'like', $term)->orWhere('summary', 'like', $term))

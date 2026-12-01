@@ -44,6 +44,22 @@ class User extends Authenticatable
             'password' => 'hashed',
             'last_login_at' => 'datetime',
             'privacy_consented_at' => 'datetime',
+            'is_active' => 'boolean',
         ];
+    }
+
+    public function attempts()
+    {
+        return $this->hasMany(Attempt::class);
+    }
+
+    public function reflections()
+    {
+        return $this->hasMany(Reflection::class);
+    }
+
+    public function achievements()
+    {
+        return $this->hasMany(UserAchievement::class);
     }
 }

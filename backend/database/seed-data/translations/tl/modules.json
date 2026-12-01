@@ -1,0 +1,30 @@
+{
+  "_note": "Machine-assisted draft. Needs review by a native Filipino speaker.",
+  "modules": {
+    "integrity": {
+      "title": "Integridad",
+      "description": "Paggawa ng tama kahit walang nagmamasid: paghawak ng ari-arian, mga rekord at regalo, at pag-iwas sa salungatan ng interes.",
+      "reviewed": false
+    },
+    "accountability": {
+      "title": "Pananagutan",
+      "description": "Panagutan ang mga pasiya, ingatan ang impormasyon, at panatilihin ang talaan ng mga hakbang na maaaring suriin.",
+      "reviewed": false
+    },
+    "service": {
+      "title": "Paglilingkod",
+      "description": "Maayos na pakikitungo sa publiko, lalo na sa mga taong maaaring mahirapang igiit ang patas na pagtrato.",
+      "reviewed": false
+    },
+    "professionalism": {
+      "title": "Propesyonalismo",
+      "description": "Pag-uugali, pananalita at pakikipagtulungan na nananatiling wasto sa masusing pagsusuri—nasa tungkulin man, wala sa tungkulin, o online.",
+      "reviewed": false
+    },
+    "courage": {
+      "title": "Katapangan",
+      "description": "Magsalita, tumanggi sa mali, at protektahan ang mga kasamahan at publiko kahit may kapalit ito sa iyo.",
+      "reviewed": false
+    }
+  }
+}

@@ -32,7 +32,7 @@ class ModuleController extends Controller
             ->pluck('scenario_id')
             ->flip();
 
-        return $module->scenarios->map(fn ($scenario) => [
+        return $module->scenarios()->where('draft', false)->get()->map(fn ($scenario) => [
             'slug' => $scenario->slug,
             'number' => $scenario->number,
             'title' => $scenario->title,

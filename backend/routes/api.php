@@ -2,7 +2,15 @@
 
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AchievementController;
+use App\Http\Controllers\Api\Admin\AchievementController as AdminAchievementController;
+use App\Http\Controllers\Api\Admin\AnalyticsController;
+use App\Http\Controllers\Api\Admin\KnowledgeController as AdminKnowledgeController;
+use App\Http\Controllers\Api\Admin\RecordController as AdminRecordController;
+use App\Http\Controllers\Api\Admin\ReflectionController as AdminReflectionController;
+use App\Http\Controllers\Api\Admin\ScenarioController as AdminScenarioController;
+use App\Http\Controllers\Api\Admin\SettingsController;
 use App\Http\Controllers\Api\Admin\SummaryController;
+use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CertificateController;
 use App\Http\Controllers\Api\DashboardController;
@@ -66,6 +74,32 @@ Route::prefix('v1')->group(function () {
 
         Route::post('feedback', [FeedbackController::class, 'store'])->middleware('throttle:5,1');
 
-        Route::get('admin/summary', SummaryController::class)->middleware('can:admin');
+        Route::middleware('can:admin')->prefix('admin')->group(function () {
+            Route::get('summary', SummaryController::class);
+            Route::get('analytics', AnalyticsController::class);
+            Route::get('users', [AdminUserController::class, 'index']);
+            Route::post('users', [AdminUserController::class, 'store']);
+            Route::get('users/{user}', [AdminUserController::class, 'show']);
+            Route::patch('users/{user}', [AdminUserController::class, 'update']);
+            Route::post('users/{user}/reset-password', [AdminUserController::class, 'resetPassword']);
+            Route::get('scenarios', [AdminScenarioController::class, 'index']);
+            Route::post('scenarios', [AdminScenarioController::class, 'store']);
+            Route::get('scenarios/{scenario}', [AdminScenarioController::class, 'show']);
+            Route::patch('scenarios/{scenario}', [AdminScenarioController::class, 'update']);
+            Route::delete('scenarios/{scenario}', [AdminScenarioController::class, 'destroy']);
+            Route::get('knowledge', [AdminKnowledgeController::class, 'index']);
+            Route::post('knowledge', [AdminKnowledgeController::class, 'store']);
+            Route::get('knowledge/{question}', [AdminKnowledgeController::class, 'show']);
+            Route::patch('knowledge/{question}', [AdminKnowledgeController::class, 'update']);
+            Route::delete('knowledge/{question}', [AdminKnowledgeController::class, 'destroy']);
+            Route::get('records', [AdminRecordController::class, 'index']);
+            Route::get('records/{attempt}', [AdminRecordController::class, 'show']);
+            Route::get('reflections', [AdminReflectionController::class, 'index']);
+            Route::patch('reflections/{reflection}', [AdminReflectionController::class, 'update']);
+            Route::get('achievements', [AdminAchievementController::class, 'index']);
+            Route::get('settings', [SettingsController::class, 'show']);
+            Route::patch('settings/profile', [SettingsController::class, 'updateProfile']);
+            Route::post('settings/password', [SettingsController::class, 'updatePassword']);
+        });
     });
 });
