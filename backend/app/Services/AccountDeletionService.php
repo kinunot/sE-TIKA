@@ -41,8 +41,6 @@ class AccountDeletionService
                 ->where('tokenable_id', $userId)
                 ->delete();
             DB::table('feedback')->where('user_id', $userId)->delete();
-            DB::table('audit_logs')->where('user_id', $userId)->delete();
-
             $account->delete();
         });
 

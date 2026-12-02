@@ -23,4 +23,9 @@ class KnowledgeResult extends Model
         'answers' => 'array',
         'completed_at' => 'datetime',
     ];
+
+    public function answerSnapshots()
+    {
+        return $this->hasMany(KnowledgeResultAnswer::class);
+    }
 }

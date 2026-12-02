@@ -68,7 +68,7 @@ function Player({ slug }: { slug: string }) {
   return (
     <>
       <p className="muted">{data.module.title} &middot; Scenario {data.number} &middot; <span className="badge">{data.level}</span></p>
-      <h1>{data.title}</h1>
+      <h1>{result?.scenario_title ?? data.title}</h1>
 
       <section className="panel">
         <p className="situation">{data.situation}</p>
@@ -76,6 +76,7 @@ function Player({ slug }: { slug: string }) {
 
       <section className="panel">
         <h2>{result ? t('scenario_choice') : t('scenario_question')}</h2>
+        {result && <p><strong>{result.option_label}</strong></p>}
         <div className="options">
           {data.options.map((o, i) => {
             const classes = ['opt']

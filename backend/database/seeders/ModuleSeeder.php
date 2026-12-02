@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 class ModuleSeeder extends Seeder
 {
-    public function run(): void
+    public function run(bool $overwrite = false): void
     {
         $rows = [
             ['integrity', 'Integrity', 'Doing what is right when no one is watching: property, records, gifts and conflicts of interest.'],
@@ -18,10 +18,21 @@ class ModuleSeeder extends Seeder
         ];
 
         foreach ($rows as $i => [$slug, $title, $description]) {
-            Module::updateOrCreate(
-                ['slug' => $slug],
-                ['title' => $title, 'description' => $description, 'sort' => $i + 1]
-            );
+            $values = [
+                'slug' => $slug,
+                'seed_key' => 'module:'.$slug,
+                'title' => $title,
+                'description' => $description,
+                'sort' => $i + 1,
+            ];
+            $module = Module::where('seed_key', 'module:'.$slug)->first()
+                ?? Module::where('slug', $slug)->first();
+
+            if (! $module) {
+                Module::create($values + ['is_active' => true]);
+            } elseif ($overwrite) {
+                $module->update($values);
+            }
         }
     }
 }

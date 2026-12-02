@@ -8,7 +8,10 @@ class KnowledgeQuestion extends Model
 {
     protected $guarded = [];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = [
+        'is_active' => 'boolean',
+        'version' => 'integer',
+    ];
 
     public function options()
     {
@@ -18,5 +21,10 @@ class KnowledgeQuestion extends Model
     public function module()
     {
         return $this->belongsTo(Module::class);
+    }
+
+    public function versions()
+    {
+        return $this->hasMany(KnowledgeQuestionVersion::class)->orderByDesc('version');
     }
 }

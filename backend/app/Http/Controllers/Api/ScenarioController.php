@@ -16,8 +16,11 @@ class ScenarioController extends Controller
 {
     public function show(Request $request, Scenario $scenario)
     {
-        abort_if($scenario->draft && $request->user()->role !== 'admin', 404);
         $scenario->load('module:id,slug,title');
+        abort_if(
+            ($scenario->draft || ! $scenario->module->is_active) && $request->user()->role !== 'admin',
+            404,
+        );
         $options = $scenario->options()
             ->whereBetween('sort', [1, 4])
             ->get()
@@ -45,7 +48,11 @@ class ScenarioController extends Controller
         ProgressService $progress,
         AchievementService $achievements
     ) {
-        abort_if($scenario->draft && $request->user()->role !== 'admin', 404);
+        $scenario->load('module:id,is_active');
+        abort_if(
+            ($scenario->draft || ! $scenario->module->is_active) && $request->user()->role !== 'admin',
+            404,
+        );
         $data = $request->validate([
             'option_id' => [
                 'required', 'integer',
@@ -57,6 +64,12 @@ class ScenarioController extends Controller
 
         return DB::transaction(function () use ($request, $scenario, $data, $progress, $achievements) {
             $user = $request->user();
+            $scenario = Scenario::whereKey($scenario->id)->lockForUpdate()->firstOrFail();
+            $module = $scenario->module()->lockForUpdate()->firstOrFail();
+            abort_if(
+                ($scenario->draft || ! $module->is_active) && $user->role !== 'admin',
+                404,
+            );
             $option = ScenarioOption::findOrFail($data['option_id']);
 
             $isFirstTry = ! Attempt::where('user_id', $user->id)
@@ -68,6 +81,10 @@ class ScenarioController extends Controller
                 'scenario_option_id' => $option->id,
                 'is_best_practice' => $option->is_best_practice,
                 'is_first_try' => $isFirstTry,
+                'scenario_title_snapshot' => $scenario->title,
+                'option_label_snapshot' => $option->label,
+                'outcome_snapshot' => $option->outcome_text,
+                'principle_snapshot' => $option->principle,
             ]);
 
             $achievements->evaluate($user);
@@ -80,9 +97,11 @@ class ScenarioController extends Controller
 
             return [
                 'attempt_id' => $attempt->id,
+                'scenario_title' => $attempt->scenario_title_snapshot ?? $scenario->title,
+                'option_label' => $attempt->option_label_snapshot ?? $option->label,
                 'is_best_practice' => $option->is_best_practice,
-                'outcome' => $option->outcome_text,
-                'principle' => $option->principle,
+                'outcome' => $attempt->outcome_snapshot ?? $option->outcome_text,
+                'principle' => $attempt->principle_snapshot ?? $option->principle,
                 'recommended' => [
                     'id' => $best?->id,
                     'label' => $best?->label,

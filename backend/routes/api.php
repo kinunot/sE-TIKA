@@ -4,7 +4,9 @@ use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AchievementController;
 use App\Http\Controllers\Api\Admin\AchievementController as AdminAchievementController;
 use App\Http\Controllers\Api\Admin\AnalyticsController;
+use App\Http\Controllers\Api\Admin\AuditLogController;
 use App\Http\Controllers\Api\Admin\KnowledgeController as AdminKnowledgeController;
+use App\Http\Controllers\Api\Admin\ModuleController as AdminModuleController;
 use App\Http\Controllers\Api\Admin\RecordController as AdminRecordController;
 use App\Http\Controllers\Api\Admin\ReflectionController as AdminReflectionController;
 use App\Http\Controllers\Api\Admin\ScenarioController as AdminScenarioController;
@@ -77,6 +79,10 @@ Route::prefix('v1')->group(function () {
         Route::middleware('can:admin')->prefix('admin')->group(function () {
             Route::get('summary', SummaryController::class);
             Route::get('analytics', AnalyticsController::class);
+            Route::get('audit-logs', [AuditLogController::class, 'index']);
+            Route::get('modules', [AdminModuleController::class, 'index']);
+            Route::post('modules', [AdminModuleController::class, 'store']);
+            Route::patch('modules/{module}', [AdminModuleController::class, 'update']);
             Route::get('users', [AdminUserController::class, 'index']);
             Route::post('users', [AdminUserController::class, 'store']);
             Route::get('users/{user}', [AdminUserController::class, 'show']);
@@ -84,6 +90,7 @@ Route::prefix('v1')->group(function () {
             Route::post('users/{user}/reset-password', [AdminUserController::class, 'resetPassword']);
             Route::get('scenarios', [AdminScenarioController::class, 'index']);
             Route::post('scenarios', [AdminScenarioController::class, 'store']);
+            Route::get('scenario-option-labels', [AdminScenarioController::class, 'optionLabels']);
             Route::get('scenarios/{scenario}', [AdminScenarioController::class, 'show']);
             Route::patch('scenarios/{scenario}', [AdminScenarioController::class, 'update']);
             Route::delete('scenarios/{scenario}', [AdminScenarioController::class, 'destroy']);

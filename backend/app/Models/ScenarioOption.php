@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $outcome_text
  * @property string|null $principle
  * @property int $sort
+ * @property-read Scenario|null $scenario
  */
 class ScenarioOption extends Model
 {

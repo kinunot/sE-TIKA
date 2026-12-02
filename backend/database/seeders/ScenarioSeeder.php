@@ -4,15 +4,14 @@ namespace Database\Seeders;
 
 use App\Models\Module;
 use App\Models\Scenario;
-use App\Models\ScenarioOption;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 class ScenarioSeeder extends Seeder
 {
-    public function run(): void
+    public function run(bool $overwrite = false): void
     {
-        DB::transaction(function () {
+        DB::transaction(function () use ($overwrite) {
             foreach (['integrity', 'accountability', 'service', 'professionalism', 'courage'] as $slug) {
                 $path = database_path("seed-data/scenarios/{$slug}.json");
                 if (! file_exists($path)) {
@@ -21,47 +20,64 @@ class ScenarioSeeder extends Seeder
                     continue;
                 }
 
-                $module = Module::where('slug', $slug)->firstOrFail();
+                $module = Module::where('seed_key', 'module:'.$slug)->first()
+                    ?? Module::where('slug', $slug)->firstOrFail();
                 $items = json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
 
                 foreach ($items as $i => $s) {
-                    $scenario = Scenario::updateOrCreate(
-                        ['slug' => $s['slug']],
-                        [
-                            'module_id' => $module->getKey(),
-                            'number' => $s['number'],
-                            'title' => $s['title'],
-                            'summary' => $s['summary'],
-                            'situation' => $s['situation'],
-                            'level' => strtolower($s['level']),
-                            'recommended_summary' => $s['recommended_summary'],
-                            'sort' => $i + 1,
-                            'draft' => $s['draft'] ?? true,
-                        ]
-                    );
+                    $seedKey = 'scenario:'.$s['slug'];
+                    $values = [
+                        'seed_key' => $seedKey,
+                        'module_id' => $module->getKey(),
+                        'slug' => $s['slug'],
+                        'number' => $s['number'],
+                        'title' => $s['title'],
+                        'summary' => $s['summary'],
+                        'situation' => $s['situation'],
+                        'level' => strtolower($s['level']),
+                        'recommended_summary' => $s['recommended_summary'],
+                        'sort' => $i + 1,
+                        'draft' => $s['draft'] ?? true,
+                    ];
+                    $scenario = Scenario::where('seed_key', $seedKey)->first()
+                        ?? Scenario::where('slug', $s['slug'])->first();
+
+                    if (! $scenario) {
+                        $scenario = Scenario::create($values);
+                    } elseif ($overwrite) {
+                        $scenario->update($values);
+                    }
 
                     foreach ($s['options'] as $j => $o) {
                         $position = $j + 1;
-                        if ($position === 4) {
-                            $occupied = $scenario->options()->where('sort', 4)->first();
-                            if ($occupied && DB::table('attempts')->where('scenario_option_id', $occupied->getKey())->exists()) {
-                                $occupied->update(['sort' => 255]);
-                            }
+                        $optionValues = [
+                            'label' => $o['label'],
+                            'is_best_practice' => $o['best'],
+                            'outcome_text' => $o['outcome'],
+                            'principle' => $o['principle'] ?? null,
+                        ];
+                        $option = $scenario->options()->where('sort', $position)->first();
+
+                        if ($option && $overwrite && $position === 4
+                            && DB::table('attempts')->where('scenario_option_id', $option->getKey())->exists()) {
+                            $option->update(['sort' => 255]);
+                            $option = null;
                         }
-                        $scenario->options()->updateOrCreate(
-                            ['sort' => $position],
-                            [
-                                'label' => $o['label'],
-                                'is_best_practice' => $o['best'],
-                                'outcome_text' => $o['outcome'],
-                                'principle' => $o['principle'] ?? null,
-                            ]
-                        );
+
+                        if ($option) {
+                            if ($overwrite) {
+                                $option->update($optionValues);
+                            }
+                        } else {
+                            $scenario->options()->create($optionValues + ['sort' => $position]);
+                        }
                     }
 
-                    ScenarioOption::where('scenario_id', $scenario->getKey())
-                        ->where('sort', '>', count($s['options']))
-                        ->update(['sort' => 255]);
+                    if ($overwrite) {
+                        $scenario->options()
+                            ->where('sort', '>', count($s['options']))
+                            ->update(['sort' => 255]);
+                    }
                 }
             }
         });

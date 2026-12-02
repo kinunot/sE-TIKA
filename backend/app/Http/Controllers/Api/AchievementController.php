@@ -30,7 +30,10 @@ class AchievementController extends Controller
         $earned = UserAchievement::where('user_id', $user->id)->pluck('earned_at', 'key');
         $done = $progress->moduleCounts($user);
 
-        $certificates = Module::withCount('scenarios')->orderBy('sort')->get()
+        $certificates = Module::where('is_active', true)
+            ->withCount(['scenarios' => fn ($query) => $query->where('draft', false)])
+            ->orderBy('sort')
+            ->get()
             ->map(function ($module) use ($earned, $done) {
                 $key = 'cert_'.$module->slug;
 
@@ -59,7 +62,9 @@ class AchievementController extends Controller
                 'certificates_earned' => $certificates->where('earned', true)->count(),
                 'certificates_total' => $certificates->count(),
                 'scenarios_completed' => $progress->completedCount($user),
-                'scenarios_total' => Scenario::count(),
+                'scenarios_total' => Scenario::where('draft', false)
+                    ->whereHas('module', fn ($query) => $query->where('is_active', true))
+                    ->count(),
                 'best_knowledge_percent' => $best === null ? null : (int) round($best),
             ],
             'certificates' => $certificates,

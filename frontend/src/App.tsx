@@ -24,6 +24,9 @@ import AdminReflections from './pages/admin/AdminReflections'
 import AdminAchievements from './pages/admin/AdminAchievements'
 import AdminReports from './pages/admin/AdminReports'
 import AdminSettings from './pages/admin/AdminSettings'
+import AdminModules from './pages/admin/AdminModules'
+import AdminScenarioEditor from './pages/admin/AdminScenarioEditor'
+import AdminAuditLog from './pages/admin/AdminAuditLog'
 
 export default function App() {
   return (
@@ -35,6 +38,9 @@ export default function App() {
         <Route element={<AdminLayout />}>
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/users" element={<AdminUsers />} />
+          <Route path="/admin/modules" element={<AdminModules />} />
+          <Route path="/admin/scenarios/new" element={<AdminScenarioEditor />} />
+          <Route path="/admin/scenarios/:id/edit" element={<AdminScenarioEditor />} />
           <Route path="/admin/scenarios" element={<AdminScenarios />} />
           <Route path="/admin/knowledge" element={<AdminKnowledge />} />
           <Route path="/admin/records" element={<AdminRecords />} />
@@ -42,6 +48,7 @@ export default function App() {
           <Route path="/admin/achievements" element={<AdminAchievements />} />
           <Route path="/admin/reports" element={<AdminReports />} />
           <Route path="/admin/settings" element={<AdminSettings />} />
+          <Route path="/admin/audit-logs" element={<AdminAuditLog />} />
         </Route>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />

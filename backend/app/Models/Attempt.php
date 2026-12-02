@@ -12,6 +12,10 @@ use Illuminate\Support\Carbon;
  * @property int $scenario_option_id
  * @property bool $is_best_practice
  * @property bool $is_first_try
+ * @property string|null $scenario_title_snapshot
+ * @property string|null $option_label_snapshot
+ * @property string|null $outcome_snapshot
+ * @property string|null $principle_snapshot
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */

@@ -20,6 +20,9 @@ class ProgressService
     {
         return Attempt::where('attempts.user_id', $user->id)
             ->join('scenarios', 'scenarios.id', '=', 'attempts.scenario_id')
+            ->join('modules', 'modules.id', '=', 'scenarios.module_id')
+            ->where('modules.is_active', true)
+            ->where('scenarios.draft', false)
             ->selectRaw('scenarios.module_id, COUNT(DISTINCT attempts.scenario_id) AS done')
             ->groupBy('scenarios.module_id')
             ->pluck('done', 'module_id');
@@ -45,6 +48,8 @@ class ProgressService
         $base = Scenario::query()
             ->whereNotIn('scenarios.id', $done)
             ->join('modules', 'modules.id', '=', 'scenarios.module_id')
+            ->where('modules.is_active', true)
+            ->where('scenarios.draft', false)
             ->select('scenarios.*')
             ->orderBy('modules.sort')
             ->orderBy('scenarios.sort');

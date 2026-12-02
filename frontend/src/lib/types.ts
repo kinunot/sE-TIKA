@@ -33,6 +33,8 @@ export type ScenarioDetail = {
 
 export type AnswerResult = {
   attempt_id: number
+  scenario_title: string
+  option_label: string
   is_best_practice: boolean
   outcome: string | null
   principle: string | null
@@ -127,6 +129,9 @@ export type RecordData = {
     module: string
     title: string
     recommended_summary: string
+    option_label: string | null
+    outcome: string | null
+    principle: string | null
     first_try_best: boolean
     date: string
     reflection: { id: number; body: string } | null

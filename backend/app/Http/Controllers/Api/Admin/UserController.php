@@ -7,6 +7,7 @@ use App\Models\KnowledgeResult;
 use App\Models\Reflection;
 use App\Models\User;
 use App\Models\UserAchievement;
+use App\Services\AdminAuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -33,7 +34,7 @@ class UserController extends Controller
             ->paginate((int) $request->query('per_page', 20));
     }
 
-    public function store(Request $request)
+    public function store(Request $request, AdminAuditLogger $audit)
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -42,15 +43,22 @@ class UserController extends Controller
             'password' => ['required', 'string', 'min:12', 'confirmed'],
         ]);
 
-        $user = DB::transaction(fn () => User::create([
-            'name' => trim(strip_tags($data['name'])),
-            'email' => strtolower(trim($data['email'])),
-            'username' => isset($data['username']) ? trim($data['username']) : null,
-            'password' => Hash::make($data['password']),
-            'role' => 'trainee',
-            'is_active' => true,
-            'email_verified_at' => now(),
-        ]));
+        $user = DB::transaction(function () use ($data, $request, $audit) {
+            $user = new User([
+                'name' => trim(strip_tags($data['name'])),
+                'email' => strtolower(trim($data['email'])),
+                'password' => Hash::make($data['password']),
+            ]);
+            $user->forceFill([
+                'username' => isset($data['username']) ? trim($data['username']) : null,
+                'role' => 'trainee',
+                'is_active' => true,
+                'email_verified_at' => now(),
+            ])->save();
+            $audit->record($request, 'user.created', 'user', $user->id, ['account_created' => true]);
+
+            return $user;
+        });
 
         return response()->json($user, 201);
     }
@@ -68,7 +76,7 @@ class UserController extends Controller
         ];
     }
 
-    public function update(Request $request, User $user)
+    public function update(Request $request, User $user, AdminAuditLogger $audit)
     {
         abort_unless($user->role === 'trainee', 404);
         $data = $request->validate([
@@ -84,18 +92,37 @@ class UserController extends Controller
         if (isset($data['email'])) {
             $data['email'] = strtolower(trim($data['email']));
         }
-        $user->update($data);
+        $beforeActive = (bool) $user->is_active;
+        $profileFieldsChanged = array_values(array_intersect(['name', 'email', 'username'], array_keys($data)));
+        DB::transaction(function () use ($user, $data, $beforeActive, $profileFieldsChanged, $request, $audit): void {
+            $user->forceFill($data)->save();
+            $changes = [];
+            if ($beforeActive !== (bool) $user->is_active) {
+                $changes['is_active'] = ['before' => $beforeActive, 'after' => (bool) $user->is_active];
+            }
+            if ($profileFieldsChanged !== []) {
+                $changes['profile_fields_changed'] = $profileFieldsChanged;
+            }
+
+            $action = $beforeActive !== (bool) $user->is_active
+                ? 'user.status_changed'
+                : 'user.profile_updated';
+            $audit->record($request, $action, 'user', $user->id, $changes);
+        });
 
         return $user->fresh();
     }
 
-    public function resetPassword(Request $request, User $user)
+    public function resetPassword(Request $request, User $user, AdminAuditLogger $audit)
     {
         abort_unless($user->role === 'trainee', 404);
         $data = $request->validate([
             'password' => ['required', 'string', 'min:12', 'confirmed'],
         ]);
-        $user->update(['password' => Hash::make($data['password'])]);
+        DB::transaction(function () use ($user, $request, $audit, $data): void {
+            $user->update(['password' => Hash::make($data['password'])]);
+            $audit->record($request, 'user.password_reset', 'user', $user->id, ['credential_reset' => true]);
+        });
 
         return response()->json(['message' => 'Trainee password reset successfully.']);
     }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Attempt;
+use App\Models\Certificate;
 use App\Models\KnowledgeResult;
 use App\Models\Module;
 use App\Models\Reflection;
@@ -29,6 +30,7 @@ class SummaryController extends Controller
             'average_performance' => (int) round(Attempt::count() ? Attempt::where('is_best_practice', true)->count() * 100 / Attempt::count() : 0),
             'pending_reflections' => Reflection::where('reviewed', false)->count(),
             'achievements_earned' => UserAchievement::count(),
+            'certificates_earned' => Certificate::count(),
             'modules' => Module::withCount('scenarios')->orderBy('sort')->get()->map(fn ($m) => [
                 'title' => $m->title,
                 'scenarios' => $m->scenarios_count,

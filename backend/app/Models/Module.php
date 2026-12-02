@@ -15,8 +15,17 @@ class Module extends Model
 {
     protected $guarded = [];
 
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+
     public function scenarios()
     {
         return $this->hasMany(Scenario::class)->orderBy('sort');
+    }
+
+    public function knowledgeQuestions()
+    {
+        return $this->hasMany(KnowledgeQuestion::class);
     }
 }

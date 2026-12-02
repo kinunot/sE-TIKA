@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\KnowledgeOption;
 use App\Models\KnowledgeQuestion;
+use App\Models\KnowledgeQuestionVersion;
 use App\Models\KnowledgeResult;
+use App\Models\KnowledgeResultAnswer;
 use App\Services\AchievementService;
 use Illuminate\Http\Request;
 
@@ -14,7 +16,9 @@ class KnowledgeController extends Controller
     public function index(Request $request)
     {
         return [
-            'questions' => KnowledgeQuestion::where('is_active', true)->count(),
+            'questions' => KnowledgeQuestion::where('is_active', true)
+                ->where(fn ($query) => $query->whereNull('module_id')->orWhereHas('module', fn ($module) => $module->where('is_active', true)))
+                ->count(),
             'results' => KnowledgeResult::where('user_id', $request->user()->id)
                 ->whereNotNull('completed_at')
                 ->latest('completed_at')
@@ -24,7 +28,9 @@ class KnowledgeController extends Controller
 
     public function start(Request $request)
     {
-        $questionCount = KnowledgeQuestion::where('is_active', true)->count();
+        $questionCountQuery = KnowledgeQuestion::where('is_active', true)
+            ->where(fn ($query) => $query->whereNull('module_id')->orWhereHas('module', fn ($module) => $module->where('is_active', true)));
+        $questionCount = (clone $questionCountQuery)->count();
         $result = KnowledgeResult::create([
             'user_id' => $request->user()->id,
             'total' => $questionCount,
@@ -32,7 +38,7 @@ class KnowledgeController extends Controller
         ]);
 
         // is_correct is hidden on the model, so it is not sent here.
-        $questions = KnowledgeQuestion::where('is_active', true)->with('options')->orderBy('sort')->get()
+        $questions = (clone $questionCountQuery)->with('options')->orderBy('sort')->get()
             ->map(fn ($q) => [
                 'id' => $q->id,
                 'question' => $q->question,
@@ -59,9 +65,28 @@ class KnowledgeController extends Controller
         $option = KnowledgeOption::where('id', $data['option_id'])
             ->where('knowledge_question_id', $question->id)
             ->firstOrFail();
+        abort_unless($question->is_active, 409, 'This question is no longer active.');
 
         $answers[$question->id] = ['option_id' => $option->id, 'correct' => $option->is_correct];
         $result->update(['answers' => $answers]);
+
+        $optionsSnapshot = $question->options()->orderBy('sort')->get(['id', 'label', 'is_correct', 'sort'])
+            ->map(fn ($row) => $row->toArray())
+            ->all();
+        $versionId = KnowledgeQuestionVersion::where('knowledge_question_id', $question->id)
+            ->where('version', $question->version)
+            ->value('id');
+        KnowledgeResultAnswer::create([
+            'knowledge_result_id' => $result->id,
+            'knowledge_question_id' => $question->id,
+            'knowledge_question_version_id' => $versionId,
+            'option_id' => $option->id,
+            'question_snapshot' => $question->question,
+            'options_snapshot' => $optionsSnapshot,
+            'option_snapshot' => $option->label,
+            'is_correct' => (bool) $option->is_correct,
+            'answered_at' => now(),
+        ]);
 
         return [
             'correct' => $option->is_correct,

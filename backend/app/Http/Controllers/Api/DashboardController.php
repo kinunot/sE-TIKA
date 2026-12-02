@@ -47,7 +47,9 @@ class DashboardController extends Controller
 
         return [
             'attempts_total' => $done,
-            'scenario_total' => Scenario::count(),
+            'scenario_total' => Scenario::where('draft', false)
+                ->whereHas('module', fn ($query) => $query->where('is_active', true))
+                ->count(),
             'last_attempt_at' => Attempt::where('user_id', $user->id)->latest()->value('created_at'),
             'first_try_best' => $progress->firstTryBest($user),
             'reflections_saved' => $reflections,
@@ -56,7 +58,9 @@ class DashboardController extends Controller
             'milestone' => $milestone ? ['target' => $milestone, 'to_go' => $milestone - $done] : null,
             'modules' => app(ModuleController::class)->index($request, $progress),
             'knowledge' => [
-                'questions' => KnowledgeQuestion::count(),
+                'questions' => KnowledgeQuestion::where('is_active', true)
+                    ->where(fn ($query) => $query->whereNull('module_id')->orWhereHas('module', fn ($module) => $module->where('is_active', true)))
+                    ->count(),
                 'last' => $lastResult ? "{$lastResult->score} of {$lastResult->total}" : null,
             ],
         ];

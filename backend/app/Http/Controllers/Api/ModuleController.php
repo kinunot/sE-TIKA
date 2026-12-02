@@ -14,7 +14,8 @@ class ModuleController extends Controller
     {
         $done = $progress->moduleCounts($request->user());
 
-        return Module::withCount('scenarios')
+        return Module::where('is_active', true)
+            ->withCount(['scenarios' => fn ($query) => $query->where('draft', false)])
             ->orderBy('sort')
             ->get()
             ->map(fn ($module) => [
@@ -28,6 +29,8 @@ class ModuleController extends Controller
 
     public function scenarios(Request $request, Module $module)
     {
+        abort_if(! $module->is_active, 404);
+
         $attempted = Attempt::where('user_id', $request->user()->id)
             ->pluck('scenario_id')
             ->flip();

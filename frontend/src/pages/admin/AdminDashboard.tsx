@@ -4,7 +4,7 @@ import { api } from '../../lib/api'
 type Summary = {
   trainees: number; active_trainees: number; scenarios: number; attempts: number
   average_performance: number; knowledge: { completed: number; average_percent: number }
-  pending_reflections: number; achievements_earned: number
+  pending_reflections: number; achievements_earned: number; certificates_earned: number
   modules: { title: string; scenarios: number; attempts: number; participants: number }[]
 }
 
@@ -25,7 +25,7 @@ export default function AdminDashboard() {
     ['Average Training Performance', `${data.average_performance}%`],
     ['Completed Knowledge Checks', data.knowledge.completed],
     ['Pending Reflections', data.pending_reflections],
-    ['Certificates Earned', data.achievements_earned],
+    ['Certificates Earned', data.certificates_earned],
   ] : []
 
   return (
@@ -60,7 +60,7 @@ export default function AdminDashboard() {
         {analytics?.recent_attempts?.length ? (
           <div className="admin-table-wrap"><table><thead><tr><th>Trainee</th><th>Scenario</th><th>Result</th><th>Date</th></tr></thead><tbody>
             {analytics.recent_attempts.map((attempt: any) => (
-              <tr key={attempt.id}><td>{attempt.user?.name ?? 'Unknown'}</td><td>{attempt.scenario?.title ?? 'Deleted scenario'}</td><td>{attempt.is_best_practice ? 'Best practice' : 'Needs review'}</td><td>{new Date(attempt.created_at).toLocaleString()}</td></tr>
+              <tr key={attempt.id}><td>{attempt.user?.name ?? 'Unknown'}</td><td>{attempt.scenario_title_snapshot ?? attempt.scenario?.title ?? 'Deleted scenario'}</td><td>{attempt.is_best_practice ? 'Best practice' : 'Needs review'}</td><td>{new Date(attempt.created_at).toLocaleString()}</td></tr>
             ))}
           </tbody></table></div>
         ) : <p className="muted">No training attempts yet.</p>}

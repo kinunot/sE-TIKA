@@ -13,6 +13,25 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
+Artisan::command('content:seed {--overwrite}', function () {
+    $overwrite = (bool) $this->option('overwrite');
+    if ($overwrite && ! $this->confirm('Overwrite content rows owned by the seeders?')) {
+        $this->info('Content seeding cancelled.');
+
+        return;
+    }
+
+    foreach ([
+        Database\Seeders\ModuleSeeder::class,
+        Database\Seeders\ScenarioSeeder::class,
+        Database\Seeders\KnowledgeSeeder::class,
+    ] as $seeder) {
+        app($seeder)->run($overwrite);
+    }
+
+    $this->info($overwrite ? 'Seed content overwritten.' : 'Missing seed content inserted.');
+})->purpose('Seed content without overwriting existing rows unless confirmed');
+
 Artisan::command('email-verifications:cleanup', function () {
     $deleted = DB::table('email_verifications')
         ->where('expires_at', '<=', now())

@@ -43,7 +43,9 @@ class AchievementService
         }
 
         $done = $this->progress->moduleCounts($user);
-        $modules = Module::withCount('scenarios')->get();
+        $modules = Module::where('is_active', true)
+            ->withCount(['scenarios' => fn ($query) => $query->where('draft', false)])
+            ->get();
         $certificates = 0;
         foreach ($modules as $module) {
             if ($module->scenarios_count > 0 && ($done[$module->id] ?? 0) >= $module->scenarios_count) {

@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $level
  * @property string $recommended_summary
  * @property int $sort
+ * @property bool $draft
  */
 class Scenario extends Model
 {
@@ -32,5 +33,10 @@ class Scenario extends Model
     public function options()
     {
         return $this->hasMany(ScenarioOption::class)->orderBy('sort');
+    }
+
+    public function attempts()
+    {
+        return $this->hasMany(Attempt::class);
     }
 }

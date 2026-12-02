@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 class KnowledgeSeeder extends Seeder
 {
-    public function run(): void
+    public function run(bool $overwrite = false): void
     {
         $questions = [
             ['Which statement best describes accountability in policing?',
@@ -44,16 +44,48 @@ class KnowledgeSeeder extends Seeder
         ];
 
         foreach ($questions as $i => [$text, $explanation, $options, $correct]) {
-            $q = KnowledgeQuestion::updateOrCreate(
-                ['question' => $text],
-                ['explanation' => $explanation, 'sort' => $i + 1]
-            );
+            $seedKey = 'knowledge:'.[
+                'accountability',
+                'correcting-reports',
+                'conflicts-of-interest',
+                'records-access',
+                'speaking-up',
+                'social-media',
+                'written-instructions',
+                'owning-mistakes',
+            ][$i];
+            $q = KnowledgeQuestion::where('seed_key', $seedKey)->first()
+                ?? KnowledgeQuestion::where('question', $text)->first();
+
+            if (! $q) {
+                $q = KnowledgeQuestion::create([
+                    'seed_key' => $seedKey,
+                    'question' => $text,
+                    'explanation' => $explanation,
+                    'sort' => $i + 1,
+                ]);
+            } elseif ($overwrite) {
+                $q->update([
+                    'seed_key' => $seedKey,
+                    'question' => $text,
+                    'explanation' => $explanation,
+                    'sort' => $i + 1,
+                ]);
+            }
 
             foreach ($options as $j => $label) {
-                $q->options()->updateOrCreate(
-                    ['sort' => $j + 1],
-                    ['label' => $label, 'is_correct' => $j === $correct]
-                );
+                $option = $q->options()->where('sort', $j + 1)->first();
+                if ($option) {
+                    if ($overwrite) {
+                        $option->update(['label' => $label, 'is_correct' => $j === $correct]);
+                    }
+                } else {
+                    $q->options()->create([
+                        'sort' => $j + 1,
+                        'label' => $label,
+                        'is_correct' => $j === $correct,
+                    ]);
+                }
             }
         }
     }

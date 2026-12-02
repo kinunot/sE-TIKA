@@ -850,6 +850,21 @@ textarea { width: 100%; resize: vertical; }
 .danger-btn { background:#fff;color:var(--danger);border:1px solid #edbbb6;border-radius:999px;padding:8px 12px;font-size:13px; }
 .admin-actions { display:flex;gap:8px;align-items:center; }
 .admin-form-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+.admin-filters { flex-wrap:wrap;align-items:flex-end; }
+.admin-filters label { flex:1 1 180px;max-width:280px; }
+.admin-option-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px; }
+.admin-option-card { min-width:0;padding:16px;border:1px solid var(--border);border-radius:14px; }
+.admin-option-card legend { padding:0 6px;font-weight:700; }
+.admin-option-card > label { display:block;margin:10px 0; }
+.admin-correct-choice { display:flex!important;align-items:center;gap:8px; }
+.admin-correct-choice input { width:auto; }
+.admin-notice,.admin-warning { padding:12px 14px;border:1px solid var(--border);border-radius:12px;margin:0 0 14px; }
+.admin-warning { background:var(--orange-bg);color:var(--orange); }
+.admin-trainee-preview { max-width:900px;margin-top:18px;padding:22px;border:1px solid var(--border);border-radius:16px;background:#fff; }
+.admin-trainee-preview li { margin:10px 0;padding:12px;border:1px solid var(--border);border-radius:10px; }
+.admin-audit-changes { max-width:420px;white-space:pre-wrap;overflow-wrap:anywhere; }
+.admin-audit-agent { max-width:240px;overflow-wrap:anywhere; }
+.admin-pagination { display:flex;justify-content:center;align-items:center;gap:16px;padding-top:16px; }
 .admin-empty { padding:16px 0 4px;text-align:center; }
 .admin-progress { margin-bottom:14px; }
 .admin-progress > div:first-child { display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:4px; }
@@ -879,6 +894,7 @@ textarea { width: 100%; resize: vertical; }
   .admin-page-heading h1 { font-size:30px; }
   .admin-stats { grid-template-columns:minmax(0,1fr); }
   .admin-form-grid { grid-template-columns:minmax(0,1fr); }
+  .admin-option-grid { grid-template-columns:minmax(0,1fr); }
   .admin-toolbar { flex-direction:column; }
   .admin-toolbar input,.admin-toolbar select { max-width:none;width:100%; }
 }

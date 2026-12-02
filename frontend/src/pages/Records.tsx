@@ -102,6 +102,9 @@ export default function Records() {
                   </div>
                   <h3>{attempt.title}</h3>
                   <p className="recommended-summary">{attempt.recommended_summary}</p>
+                  {attempt.option_label && <p><strong>{attempt.option_label}</strong></p>}
+                  {attempt.outcome && <p>{attempt.outcome}</p>}
+                  {attempt.principle && <p className="muted">{attempt.principle}</p>}
                 </Link>
 
                 {attempt.reflection ? (
