@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property int $id
@@ -22,4 +23,9 @@ class ScenarioOption extends Model
 
     // Never sent to the browser before the user answers.
     protected $hidden = ['is_best_practice', 'outcome_text', 'principle'];
+
+    public function scenario(): BelongsTo
+    {
+        return $this->belongsTo(Scenario::class);
+    }
 }

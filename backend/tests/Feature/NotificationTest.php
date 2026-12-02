@@ -114,7 +114,7 @@ class NotificationTest extends TestCase
                 'level' => 'foundation',
                 'recommended_summary' => 'Recommended action.',
                 'sort' => $number,
-                'draft' => true,
+                'draft' => false,
             ]);
             $option = ScenarioOption::create([
                 'scenario_id' => $scenario->id,

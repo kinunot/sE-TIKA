@@ -16,7 +16,7 @@ class ScenarioController extends Controller
 {
     public function show(Request $request, Scenario $scenario)
     {
-        $scenario->load('module:id,slug,title');
+        $scenario->load('module:id,slug,title,is_active');
         abort_if(
             ($scenario->draft || ! $scenario->module->is_active) && $request->user()->role !== 'admin',
             404,

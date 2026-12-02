@@ -14,6 +14,8 @@ use App\Models\ScenarioOption;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class AdminContentManagementTest extends TestCase
@@ -202,6 +204,107 @@ class AdminContentManagementTest extends TestCase
         $invalid = $this->makeScenario($module, true, false);
         $this->patchJson('/api/v1/admin/scenarios/'.$invalid->id, ['draft' => false])->assertUnprocessable();
         $this->assertTrue((bool) $invalid->fresh()->draft);
+    }
+
+    public function test_admin_scenario_http_flow_exposes_cross_scenario_option_warning_data(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($admin, 'web');
+
+        $module = $this->postJson('/api/v1/admin/modules', [
+            'title' => 'HTTP authoring module',
+            'description' => 'Created through the admin module endpoint.',
+        ])->assertCreated();
+        $moduleId = $module->json('id');
+        $moduleSlug = $module->json('slug');
+
+        $payload = $this->scenarioPayload($moduleId);
+        $created = $this->postJson('/api/v1/admin/scenarios', $payload)
+            ->assertCreated()
+            ->assertJsonPath('draft', true)
+            ->assertJsonCount(4, 'options')
+            ->assertJsonPath('options.0.outcome_text', 'The record is clear.')
+            ->assertJsonPath('options.0.principle', 'Accountability');
+        $scenarioId = $created->json('id');
+
+        $this->patchJson('/api/v1/admin/scenarios/'.$scenarioId, [
+            'title' => 'Edited HTTP scenario',
+        ])->assertOk()->assertJsonPath('title', 'Edited HTTP scenario');
+
+        $this->patchJson('/api/v1/admin/scenarios/'.$scenarioId, ['draft' => false])
+            ->assertOk()
+            ->assertJsonPath('draft', false);
+
+        $this->getJson('/api/v1/admin/scenarios?module='.$moduleSlug.'&level=foundation&status=published')
+            ->assertOk()
+            ->assertJsonPath('data.0.id', $scenarioId);
+
+        $this->getJson('/api/v1/admin/scenarios/'.$scenarioId)
+            ->assertOk()
+            ->assertJsonPath('options.0.is_best_practice', true)
+            ->assertJsonPath('options.0.outcome_text', 'The record is clear.')
+            ->assertJsonPath('options.0.principle', 'Accountability');
+
+        $secondPayload = $this->scenarioPayload($moduleId);
+        $secondPayload['title'] = 'Another HTTP scenario';
+        $secondScenario = $this->postJson('/api/v1/admin/scenarios', $secondPayload)->assertCreated();
+
+        $labels = $this->getJson('/api/v1/admin/scenario-option-labels')->assertOk()->json();
+        $duplicateLabels = collect($labels)->where('label', 'Document and report')->values();
+        $this->assertCount(2, $duplicateLabels);
+        $this->assertEqualsCanonicalizing(
+            [$scenarioId, $secondScenario->json('id')],
+            $duplicateLabels->pluck('scenario_id')->all(),
+        );
+        $this->assertContains(
+            'Edited HTTP scenario',
+            $duplicateLabels->pluck('scenario_title')->all(),
+        );
+
+        $this->patchJson('/api/v1/admin/scenarios/'.$scenarioId, ['draft' => true])
+            ->assertOk()
+            ->assertJsonPath('draft', true);
+        $this->getJson('/api/v1/admin/scenarios?module='.$moduleSlug.'&status=draft')
+            ->assertOk()
+            ->assertJsonFragment(['id' => $scenarioId]);
+
+        $this->patchJson('/api/v1/admin/scenarios/'.$scenarioId, ['draft' => false])->assertOk();
+        $trainee = User::factory()->create(['role' => 'trainee']);
+        $correctOption = ScenarioOption::query()
+            ->where('scenario_id', $scenarioId)
+            ->where('is_best_practice', true)
+            ->firstOrFail();
+        Attempt::create([
+            'user_id' => $trainee->id,
+            'scenario_id' => $scenarioId,
+            'scenario_option_id' => $correctOption->id,
+            'is_best_practice' => true,
+            'is_first_try' => true,
+        ]);
+
+        $this->deleteJson('/api/v1/admin/scenarios/'.$scenarioId)
+            ->assertOk()
+            ->assertJsonPath('message', 'Scenario has training records and was archived as a draft instead of deleted.');
+        $this->assertDatabaseHas('scenarios', ['id' => $scenarioId, 'draft' => true]);
+        $this->assertDatabaseHas('attempts', ['scenario_id' => $scenarioId]);
+    }
+
+    public function test_api_hides_unexpected_exception_details_from_admin_forms(): void
+    {
+        Log::spy();
+        Route::get('/api/v1/test-unhandled-exception', function () {
+            throw new \RuntimeException('SQLSTATE[42S22]: raw query details must not be returned.');
+        });
+
+        $this->getJson('/api/v1/test-unhandled-exception')
+            ->assertInternalServerError()
+            ->assertJsonPath('message', 'Something went wrong. Please try again.')
+            ->assertJsonMissingPath('exception')
+            ->assertDontSee('SQLSTATE');
+        Log::shouldHaveReceived('error')->withArgs(fn ($message, $context) =>
+            str_contains((string) $message, 'SQLSTATE[42S22]')
+            && isset($context['exception'])
+        )->once();
     }
 
     public function test_module_archive_hides_content_from_trainees_and_can_be_restored(): void

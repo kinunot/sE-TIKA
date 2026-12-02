@@ -126,7 +126,7 @@ class ScenarioController extends Controller
         });
 
         $scenario->load(['module', 'options'])->makeVisible('draft');
-        $scenario->options->each(fn (ScenarioOption $option) => $option->makeVisible('is_best_practice'));
+        $this->exposeOptionFields($scenario);
 
         return response()->json($scenario, 201);
     }
@@ -134,7 +134,7 @@ class ScenarioController extends Controller
     public function show(Scenario $scenario)
     {
         $scenario->load(['module', 'options'])->makeVisible('draft');
-        $scenario->options->each(fn (ScenarioOption $option) => $option->makeVisible('is_best_practice'));
+        $this->exposeOptionFields($scenario);
 
         return $scenario;
     }
@@ -218,7 +218,7 @@ class ScenarioController extends Controller
         });
 
         $scenario = $scenario->fresh(['module', 'options'])->makeVisible('draft');
-        $scenario->options->each(fn (ScenarioOption $option) => $option->makeVisible('is_best_practice'));
+        $this->exposeOptionFields($scenario);
 
         return $scenario;
     }
@@ -338,5 +338,14 @@ class ScenarioController extends Controller
     private function clean(string $value): string
     {
         return trim(strip_tags($value));
+    }
+
+    private function exposeOptionFields(Scenario $scenario): void
+    {
+        $scenario->options->each(fn (ScenarioOption $option) => $option->makeVisible([
+            'is_best_practice',
+            'outcome_text',
+            'principle',
+        ]));
     }
 }

@@ -107,7 +107,7 @@ class ScenarioControllerTest extends TestCase
             'is_first_try' => true,
         ]);
 
-        $this->seed(ScenarioSeeder::class);
+        app(ScenarioSeeder::class)->run(true);
 
         $this->assertDatabaseHas('scenario_options', [
             'id' => $options[4]->id,
@@ -219,7 +219,7 @@ class ScenarioControllerTest extends TestCase
             'level' => 'foundation',
             'recommended_summary' => 'Recommended action.',
             'sort' => 1,
-            'draft' => true,
+            'draft' => false,
         ]);
         $options = [];
         foreach ([
@@ -254,5 +254,7 @@ class ScenarioControllerTest extends TestCase
     {
         $this->seed(ModuleSeeder::class);
         $this->seed(ScenarioSeeder::class);
+        Scenario::whereIn('slug', ['int-01', 'acc-01', 'ser-01', 'pro-01', 'cou-01'])
+            ->update(['draft' => false]);
     }
 }

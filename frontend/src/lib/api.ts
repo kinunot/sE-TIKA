@@ -69,5 +69,6 @@ export function errorMessage(e: unknown): string {
   const data = err.response?.data
   if (data?.errors) return Object.values(data.errors)[0]?.[0] ?? 'Please check your input.'
   if (err.response?.status === 429) return 'Too many attempts. Please wait a minute and try again.'
+  if ((err.response?.status ?? 0) >= 500) return 'Something went wrong. Please try again.'
   return data?.message ?? 'Something went wrong. Please try again.'
 }
