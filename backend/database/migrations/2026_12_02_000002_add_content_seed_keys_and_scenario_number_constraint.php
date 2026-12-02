@@ -9,39 +9,148 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $duplicateNumber = DB::table('scenarios')
-            ->select('module_id', 'number')
-            ->groupBy('module_id', 'number')
-            ->havingRaw('COUNT(*) > 1')
-            ->first();
+        $this->addColumnIfMissing('modules', 'seed_key', fn (Blueprint $table) => $table->string('seed_key')->nullable());
+        $this->addColumnIfMissing('scenarios', 'seed_key', fn (Blueprint $table) => $table->string('seed_key')->nullable());
+        $this->addColumnIfMissing('knowledge_questions', 'seed_key', fn (Blueprint $table) => $table->string('seed_key')->nullable());
 
-        if ($duplicateNumber) {
+        $this->backfillSeedKeys('modules', 'module:');
+        $this->backfillSeedKeys('scenarios', 'scenario:');
+        $this->backfillKnowledgeSeedKeys();
+
+        $this->addUniqueIndexIfMissing('modules', ['seed_key'], 'modules_seed_key_unique');
+        $this->addUniqueIndexIfMissing('scenarios', ['seed_key'], 'scenarios_seed_key_unique');
+        $this->addScenarioNumberIndexIfMissing();
+        $this->addUniqueIndexIfMissing(
+            'knowledge_questions',
+            ['seed_key'],
+            'knowledge_questions_seed_key_unique',
+        );
+    }
+
+    public function down(): void
+    {
+        $this->dropIndexIfPresent('knowledge_questions', 'knowledge_questions_seed_key_unique');
+        $this->dropIndexIfPresent('scenarios', 'scenarios_module_number_unique');
+        $this->dropIndexIfPresent('scenarios', 'scenarios_seed_key_unique');
+        $this->dropIndexIfPresent('modules', 'modules_seed_key_unique');
+
+        foreach ([
+            'knowledge_questions' => 'seed_key',
+            'scenarios' => 'seed_key',
+            'modules' => 'seed_key',
+        ] as $table => $column) {
+            if (Schema::hasColumn($table, $column)) {
+                Schema::table($table, fn (Blueprint $blueprint) => $blueprint->dropColumn($column));
+            }
+        }
+    }
+
+    private function addColumnIfMissing(string $tableName, string $columnName, callable $definition): void
+    {
+        if (! Schema::hasColumn($tableName, $columnName)) {
+            Schema::table($tableName, $definition);
+        }
+    }
+
+    private function addUniqueIndexIfMissing(string $tableName, array $columns, string $indexName): void
+    {
+        if (Schema::hasIndex($tableName, $columns, 'unique')) {
+            return;
+        }
+
+        if (Schema::hasIndex($tableName, $indexName)) {
+            throw new RuntimeException("Index {$indexName} exists with unexpected columns or type.");
+        }
+
+        $this->assertNoDuplicateValues($tableName, $columns);
+        Schema::table($tableName, fn (Blueprint $table) => $table->unique($columns, $indexName));
+    }
+
+    private function addScenarioNumberIndexIfMissing(): void
+    {
+        if (Schema::hasIndex('scenarios', ['module_id', 'number'], 'unique')) {
+            return;
+        }
+
+        if (Schema::hasIndex('scenarios', 'scenarios_module_number_unique')) {
             throw new RuntimeException(
-                'Cannot enforce unique scenario numbers: a module already has duplicate numbers. Resolve the duplicates and rerun migrations.'
+                'Index scenarios_module_number_unique exists with unexpected columns or type.'
             );
         }
 
-        Schema::table('modules', function (Blueprint $table) {
-            $table->string('seed_key')->nullable()->unique();
-        });
-        Schema::table('scenarios', function (Blueprint $table) {
-            $table->string('seed_key')->nullable()->unique();
-            $table->unique(['module_id', 'number'], 'scenarios_module_number_unique');
-        });
-        Schema::table('knowledge_questions', function (Blueprint $table) {
-            $table->string('seed_key')->nullable()->unique();
-        });
+        $duplicates = DB::table('scenarios')
+            ->select('module_id', 'number')
+            ->selectRaw('COUNT(*) AS duplicate_count')
+            ->groupBy('module_id', 'number')
+            ->havingRaw('COUNT(*) > 1')
+            ->get();
 
-        foreach (DB::table('modules')->whereNull('seed_key')->get(['id', 'slug']) as $module) {
-            DB::table('modules')->where('id', $module->id)->update([
-                'seed_key' => 'module:'.$module->slug,
-            ]);
+        if ($duplicates->isNotEmpty()) {
+            $details = $duplicates
+                ->map(fn ($row) => "module_id={$row->module_id}, number={$row->number}, count={$row->duplicate_count}")
+                ->implode('; ');
+
+            throw new RuntimeException(
+                'Cannot enforce unique scenario numbers. Resolve these duplicates without deleting rows: '.$details
+            );
         }
 
-        foreach (DB::table('scenarios')->whereNull('seed_key')->get(['id', 'slug']) as $scenario) {
-            DB::table('scenarios')->where('id', $scenario->id)->update([
-                'seed_key' => 'scenario:'.$scenario->slug,
-            ]);
+        Schema::table('scenarios', function (Blueprint $table) {
+            $table->unique(['module_id', 'number'], 'scenarios_module_number_unique');
+        });
+    }
+
+    private function assertNoDuplicateValues(string $tableName, array $columns): void
+    {
+        $duplicates = DB::table($tableName)
+            ->select($columns)
+            ->selectRaw('COUNT(*) AS duplicate_count')
+            ->whereNotNull($columns[0])
+            ->groupBy($columns)
+            ->havingRaw('COUNT(*) > 1')
+            ->get();
+
+        if ($duplicates->isEmpty()) {
+            return;
+        }
+
+        $details = $duplicates->map(function ($row) use ($columns) {
+            $values = collect($columns)
+                ->map(fn ($column) => "{$column}={$row->{$column}}")
+                ->implode(', ');
+
+            return "{$values}, count={$row->duplicate_count}";
+        })->implode('; ');
+
+        throw new RuntimeException(
+            "Cannot add a unique index to {$tableName} (".implode(', ', $columns)."). "
+            .'Resolve these duplicates without deleting rows: '.$details
+        );
+    }
+
+    private function backfillSeedKeys(string $tableName, string $prefix): void
+    {
+        if (! Schema::hasColumn($tableName, 'seed_key')) {
+            return;
+        }
+
+        DB::table($tableName)
+            ->whereNull('seed_key')
+            ->orderBy('id')
+            ->chunkById(500, function ($rows) use ($tableName, $prefix): void {
+                foreach ($rows as $row) {
+                    DB::table($tableName)
+                        ->where('id', $row->id)
+                        ->whereNull('seed_key')
+                        ->update(['seed_key' => $prefix.$row->slug]);
+                }
+            });
+    }
+
+    private function backfillKnowledgeSeedKeys(): void
+    {
+        if (! Schema::hasColumn('knowledge_questions', 'seed_key')) {
+            return;
         }
 
         $seedQuestions = [
@@ -59,27 +168,22 @@ return new class extends Migration
             $questionId = DB::table('knowledge_questions')
                 ->where('question', $question)
                 ->whereNull('seed_key')
+                ->orderBy('id')
                 ->value('id');
+
             if ($questionId !== null) {
-                DB::table('knowledge_questions')->where('id', $questionId)->update(['seed_key' => $seedKey]);
+                DB::table('knowledge_questions')
+                    ->where('id', $questionId)
+                    ->whereNull('seed_key')
+                    ->update(['seed_key' => $seedKey]);
             }
         }
     }
 
-    public function down(): void
+    private function dropIndexIfPresent(string $tableName, string $indexName): void
     {
-        Schema::table('knowledge_questions', function (Blueprint $table) {
-            $table->dropUnique(['seed_key']);
-            $table->dropColumn('seed_key');
-        });
-        Schema::table('scenarios', function (Blueprint $table) {
-            $table->dropUnique('scenarios_module_number_unique');
-            $table->dropUnique(['seed_key']);
-            $table->dropColumn('seed_key');
-        });
-        Schema::table('modules', function (Blueprint $table) {
-            $table->dropUnique(['seed_key']);
-            $table->dropColumn('seed_key');
-        });
+        if (Schema::hasIndex($tableName, $indexName)) {
+            Schema::table($tableName, fn (Blueprint $table) => $table->dropUnique($indexName));
+        }
     }
 };
