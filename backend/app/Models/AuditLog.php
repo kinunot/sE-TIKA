@@ -35,6 +35,7 @@ class AuditLog extends Model
             'action' => $action,
             'ip' => $request->ip(),
             'user_agent' => substr((string) $request->userAgent(), 0, 255),
+            'created_at' => now(),
         ]);
     }
 
@@ -54,6 +55,7 @@ class AuditLog extends Model
             'changes' => $changes,
             'ip' => $request->ip(),
             'user_agent' => substr((string) $request->userAgent(), 0, 255),
+            'created_at' => now(),
         ]);
     }
 }

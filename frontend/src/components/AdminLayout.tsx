@@ -7,14 +7,14 @@ import { api, errorMessage } from '../lib/api'
 const items: { to: string; label: string; icon: IconName }[] = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: 'dashboard' },
   { to: '/admin/users', label: 'User Management', icon: 'users' },
-  { to: '/admin/scenarios', label: 'Scenario Management', icon: 'doc' },
+  { to: '/admin/scenarios', label: 'Scenario Management', icon: 'layers' },
   { to: '/admin/knowledge', label: 'Knowledge Checks', icon: 'help' },
-  { to: '/admin/records', label: 'Training Records', icon: 'records' },
-  { to: '/admin/reflections', label: 'Reflections', icon: 'message' },
+  { to: '/admin/records', label: 'Training Records', icon: 'clipboardList' },
+  { to: '/admin/reflections', label: 'Reflections', icon: 'notebookPen' },
   { to: '/admin/achievements', label: 'Achievements', icon: 'trophy' },
-  { to: '/admin/reports', label: 'Reports & Analytics', icon: 'chart' },
-  { to: '/admin/feedback', label: 'Feedback', icon: 'message' },
-  { to: '/admin/audit-logs', label: 'Audit Log', icon: 'records' },
+  { to: '/admin/reports', label: 'Reports & Analytics', icon: 'barChart' },
+  { to: '/admin/feedback', label: 'Feedback', icon: 'inbox' },
+  { to: '/admin/audit-logs', label: 'Audit Log', icon: 'history' },
 ]
 
 type SearchItem = { id: number; title: string; description: string; url: string }
@@ -40,7 +40,9 @@ const searchGroups: { key: keyof SearchResponse; label: string }[] = [
 
 function relativeTime(value: string | null): string {
   if (!value) return ''
-  const elapsedSeconds = Math.round((new Date(value).getTime() - Date.now()) / 1000)
+  const timestamp = new Date(value).getTime()
+  if (!Number.isFinite(timestamp)) return ''
+  const elapsedSeconds = Math.min(0, Math.round((timestamp - Date.now()) / 1000))
   const formatter = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' })
   if (Math.abs(elapsedSeconds) < 60) return formatter.format(Math.round(elapsedSeconds), 'second')
   if (Math.abs(elapsedSeconds) < 3600) return formatter.format(Math.round(elapsedSeconds / 60), 'minute')
@@ -355,13 +357,13 @@ export default function AdminLayout() {
                 <span><strong>{user?.name}</strong><small>{user?.role ?? 'Administrator'}</small></span>
               </div>
               <Link role="menuitem" to="/admin/settings" onClick={() => setProfileOpen(false)}>
-                <Icon name="settings" size={18} />System Settings
+                <Icon name="sliders" size={18} />System Settings
               </Link>
               <Link role="menuitem" to="/admin/settings#change-password" onClick={() => setProfileOpen(false)}>
-                <Icon name="shield" size={18} />Change password
+                <Icon name="keyRound" size={18} />Change password
               </Link>
               <button role="menuitem" type="button" onClick={() => { setProfileOpen(false); void signOut() }}>
-                <Icon name="x" size={18} />Logout
+                <Icon name="logOut" size={18} />Logout
               </button>
             </div>
           )}
@@ -382,7 +384,7 @@ export default function AdminLayout() {
             ))}
           </nav>
           <button className="admin-sidebar-logout" type="button" title={collapsed ? 'Logout' : undefined} onClick={() => void signOut()}>
-            <Icon name="x" size={20} /><span>Logout</span>
+            <Icon name="doorExit" size={20} /><span>Logout</span>
           </button>
         </aside>
         <main className="admin-main">

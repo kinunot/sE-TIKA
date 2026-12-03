@@ -9,6 +9,7 @@ use App\Models\Module;
 use App\Models\Scenario;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class AdminSearchNotificationsTest extends TestCase
@@ -153,5 +154,101 @@ class AdminSearchNotificationsTest extends TestCase
         $this->getJson('/api/v1/admin/notifications')
             ->assertOk()
             ->assertJsonPath('unread_count', 0);
+    }
+
+    public function test_mark_all_clears_past_present_and_future_events_and_new_events_remain_unread(): void
+    {
+        $now = now()->startOfSecond();
+        $seenAt = $now->copy()->subHour();
+        $future = $now->copy()->addMinutes(2);
+        $admin = User::factory()->create([
+            'role' => 'admin',
+            'is_active' => true,
+            'admin_notifications_seen_at' => $seenAt,
+        ]);
+        $eventUsers = collect([
+            $now->copy()->subHours(2),
+            $now,
+            $future,
+        ])->map(fn (Carbon $createdAt) => User::factory()->create([
+            'role' => 'trainee',
+            'is_active' => true,
+            'created_at' => $createdAt,
+            'updated_at' => $createdAt,
+        ]));
+
+        foreach ([$now->copy()->subHours(2), $now, $future] as $index => $createdAt) {
+            Feedback::create([
+                'user_id' => $eventUsers[$index]->id,
+                'category' => 'idea',
+                'message' => 'Notification test feedback.',
+                'status' => 'new',
+                'created_at' => $createdAt,
+                'updated_at' => $createdAt,
+            ]);
+            AuditLog::create([
+                'user_id' => $eventUsers[$index]->id,
+                'action' => 'password_reset_requested',
+                'ip' => '127.0.0.1',
+                'user_agent' => 'test',
+                'created_at' => $createdAt,
+            ]);
+        }
+
+        $this->actingAs($admin, 'web')
+            ->getJson('/api/v1/admin/notifications')
+            ->assertOk()
+            ->assertJsonPath('unread_count', 6);
+
+        $this->postJson('/api/v1/admin/notifications/read')
+            ->assertOk()
+            ->assertJsonPath('unread_count', 0)
+            ->assertJsonPath('seen_at', $future->toIso8601String());
+
+        $cleared = $this->getJson('/api/v1/admin/notifications')
+            ->assertOk()
+            ->assertJsonPath('unread_count', 0);
+        foreach ($cleared->json('items') as $item) {
+            $this->assertFalse($item['unread']);
+        }
+
+        $newFeedback = Feedback::create([
+            'user_id' => $eventUsers[1]->id,
+            'category' => 'idea',
+            'message' => 'Created after mark-all.',
+            'status' => 'new',
+            'created_at' => now()->startOfSecond(),
+            'updated_at' => now()->startOfSecond(),
+        ]);
+
+        $this->getJson('/api/v1/admin/notifications')
+            ->assertOk()
+            ->assertJsonPath('unread_count', 1)
+            ->assertJsonFragment(['id' => 'feedback-'.$newFeedback->id, 'unread' => true]);
+    }
+
+    public function test_admin_notification_timestamps_serialize_as_utc_iso8601_with_offset(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $trainee = User::factory()->create(['role' => 'trainee', 'is_active' => true]);
+        $createdAt = Carbon::parse('2026-03-10 12:34:56', 'UTC');
+        $feedback = Feedback::create([
+            'user_id' => $trainee->id,
+            'category' => 'idea',
+            'message' => 'Timezone serialization fixture.',
+            'status' => 'new',
+            'created_at' => $createdAt,
+            'updated_at' => $createdAt,
+        ]);
+
+        $items = $this->actingAs($admin, 'web')
+            ->getJson('/api/v1/admin/notifications')
+            ->assertOk()
+            ->json('items');
+        $feedbackItem = collect($items)->firstWhere('id', 'feedback-'.$feedback->id);
+
+        $this->assertNotNull($feedbackItem);
+        $this->assertSame($createdAt->toIso8601String(), $feedbackItem['created_at']);
+        $this->assertStringEndsWith('+00:00', $feedbackItem['created_at']);
     }
 }

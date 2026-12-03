@@ -3,6 +3,12 @@
 const PATHS: Record<string, ReactNode> = {
   dashboard: <><rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" /></>,
   users: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></>,
+  layers: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>,
+  clipboardList: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4.5h6a1.5 1.5 0 0 0-3-1.5 1.5 1.5 0 0 0-3 1.5ZM9 10h6M9 14h6M9 18h3" /></>,
+  notebookPen: <><path d="M5 4h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2V4Z" /><path d="M8 4v15M3 8h2M3 12h2M3 16h2" /><path d="m14 14 5-5 2 2-5 5-3 1 1-3Z" /></>,
+  barChart: <><path d="M4 20V10M10 20V5M16 20v-8M22 20H2" /><path d="M2 20h20" /></>,
+  inbox: <><path d="M4 4h16l2 11v4H2v-4L4 4Z" /><path d="M2 14h5l2 3h6l2-3h5" /></>,
+  history: <><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8" /><path d="M3 3v5h5M12 7v5l3 2" /></>,
   records: <><path d="M5 3h14v18H5z" /><path d="M8 7h8M8 11h8M8 15h5" /></>,
   chart: <><path d="M3 3v18h18" /><path d="m7 16 4-5 4 3 5-7" /></>,
   doc: <><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6M8 13h8M8 17h8" /></>,
@@ -32,6 +38,10 @@ const PATHS: Record<string, ReactNode> = {
     <line x1="9" y1="8" x2="15" y2="8" />
     <line x1="17" y1="16" x2="23" y2="16" />
   </>,
+  sliders: <><path d="M4 6h16M4 12h16M4 18h16" /><circle cx="8" cy="6" r="2" fill="currentColor" /><circle cx="15" cy="12" r="2" fill="currentColor" /><circle cx="10" cy="18" r="2" fill="currentColor" /></>,
+  keyRound: <><circle cx="8" cy="15" r="5" /><path d="m11.5 11.5 8-8 2 2-2 2 2 2-3 3-2-2-3.5 3.5" /><path d="M8 15h.01" /></>,
+  logOut: <><path d="M10 17l5-5-5-5M15 12H3" /><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" /></>,
+  doorExit: <><path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9" /><path d="M10 12h11M17 8l4 4-4 4" /><path d="M8 12h.01" /></>,
   doubleLeft: <><path d="m13 17-5-5 5-5" /><path d="m18 17-5-5 5-5" /></>,
   doubleRight: <><path d="m11 17 5-5-5-5" /><path d="m6 17 5-5-5-5" /></>,
   panel: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M8 4v16" /></>,
