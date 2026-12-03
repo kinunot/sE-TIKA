@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\Admin\FeedbackController as AdminFeedbackController
 use App\Http\Controllers\Api\Admin\KnowledgeController as AdminKnowledgeController;
 use App\Http\Controllers\Api\Admin\ModuleController as AdminModuleController;
 use App\Http\Controllers\Api\Admin\NotificationController as AdminNotificationController;
+use App\Http\Controllers\Api\Admin\OverviewController as AdminOverviewController;
 use App\Http\Controllers\Api\Admin\RecordController as AdminRecordController;
 use App\Http\Controllers\Api\Admin\ReflectionController as AdminReflectionController;
 use App\Http\Controllers\Api\Admin\ScenarioController as AdminScenarioController;
@@ -95,6 +96,7 @@ Route::prefix('v1')->group(function () {
             Route::post('notifications/read', [AdminNotificationController::class, 'markAllRead']);
             Route::get('summary', SummaryController::class);
             Route::get('analytics', AnalyticsController::class);
+            Route::get('analytics/overview', AdminOverviewController::class);
             Route::get('audit-logs', [AuditLogController::class, 'index']);
             Route::get('modules', [AdminModuleController::class, 'index']);
             Route::post('modules', [AdminModuleController::class, 'store']);
