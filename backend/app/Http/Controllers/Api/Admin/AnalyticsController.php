@@ -57,7 +57,6 @@ class AnalyticsController extends Controller
                 'completed' => (clone $knowledgeQuery)->count(),
                 'average_percent' => (int) round($average ?? 0),
             ],
-            'recent_attempts' => Attempt::with(['user:id,name', 'scenario.module'])->latest()->limit(10)->get(),
             'pending_reflections' => Reflection::where('reviewed', false)->count(),
         ];
     }

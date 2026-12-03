@@ -57,6 +57,7 @@ export default function Login() {
           {...register('password')}
         />
         <div><button disabled={isSubmitting}>{isSubmitting ? t('login_signing') : t('login_sign_in')}</button></div>
+        <p><Link to="/forgot-password">Forgot password?</Link></p>
         <p className="muted">{t('login_no_account')} <Link to="/register">{t('login_create')}</Link></p>
       </form>
     </AuthShell>

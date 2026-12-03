@@ -75,11 +75,8 @@ class AdminContentManagementTest extends TestCase
             ['GET', '/api/v1/admin/knowledge/'.$question->id],
             ['PATCH', '/api/v1/admin/knowledge/'.$question->id],
             ['DELETE', '/api/v1/admin/knowledge/'.$question->id],
-            ['GET', '/api/v1/admin/records'],
-            ['GET', '/api/v1/admin/records/'.$attempt->id],
             ['GET', '/api/v1/admin/reflections'],
             ['PATCH', '/api/v1/admin/reflections/'.$reflection->id],
-            ['GET', '/api/v1/admin/achievements'],
             ['GET', '/api/v1/admin/settings'],
             ['PATCH', '/api/v1/admin/settings/profile'],
             ['POST', '/api/v1/admin/settings/password'],
@@ -158,10 +155,7 @@ class AdminContentManagementTest extends TestCase
             ->assertJsonPath('attempts.0.outcome', 'The record is clear.')
             ->assertJsonPath('attempts.0.principle', 'Accountability');
 
-        $this->actingAs($admin, 'web')->getJson('/api/v1/admin/records')
-            ->assertOk()
-            ->assertJsonPath('data.0.scenario_title_snapshot', 'Ethical decision')
-            ->assertJsonPath('data.0.option_label_snapshot', 'Document and report');
+        $this->actingAs($admin, 'web')->getJson('/api/v1/admin/records')->assertNotFound();
 
         $this->deleteJson('/api/v1/admin/scenarios/'.$scenarioId)
             ->assertOk()
@@ -301,8 +295,7 @@ class AdminContentManagementTest extends TestCase
             ->assertJsonPath('message', 'Something went wrong. Please try again.')
             ->assertJsonMissingPath('exception')
             ->assertDontSee('SQLSTATE');
-        Log::shouldHaveReceived('error')->withArgs(fn ($message, $context) =>
-            str_contains((string) $message, 'SQLSTATE[42S22]')
+        Log::shouldHaveReceived('error')->withArgs(fn ($message, $context) => str_contains((string) $message, 'SQLSTATE[42S22]')
             && isset($context['exception'])
         )->once();
     }
@@ -493,7 +486,7 @@ class AdminContentManagementTest extends TestCase
         ]);
     }
 
-    public function test_admin_has_no_attempt_or_achievement_mutation_routes(): void
+    public function test_admin_has_no_attempt_or_achievement_routes(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $attempt = Attempt::create([
@@ -505,8 +498,11 @@ class AdminContentManagementTest extends TestCase
         ]);
         $this->actingAs($admin, 'web');
 
-        $this->patchJson('/api/v1/admin/records/'.$attempt->id, ['is_best_practice' => false])->assertMethodNotAllowed();
-        $this->deleteJson('/api/v1/admin/records/'.$attempt->id)->assertMethodNotAllowed();
+        $this->getJson('/api/v1/admin/records')->assertNotFound();
+        $this->getJson('/api/v1/admin/records/'.$attempt->id)->assertNotFound();
+        $this->patchJson('/api/v1/admin/records/'.$attempt->id, ['is_best_practice' => false])->assertNotFound();
+        $this->deleteJson('/api/v1/admin/records/'.$attempt->id)->assertNotFound();
+        $this->getJson('/api/v1/admin/achievements')->assertNotFound();
         $this->patchJson('/api/v1/admin/achievements/1', ['key' => 'changed'])->assertNotFound();
         $this->deleteJson('/api/v1/admin/achievements/1')->assertNotFound();
         $this->assertDatabaseHas('attempts', ['id' => $attempt->id, 'is_best_practice' => true]);

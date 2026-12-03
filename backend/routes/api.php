@@ -2,12 +2,11 @@
 
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AchievementController;
-use App\Http\Controllers\Api\Admin\AchievementController as AdminAchievementController;
 use App\Http\Controllers\Api\Admin\AnalyticsController;
 use App\Http\Controllers\Api\Admin\AuditLogController;
+use App\Http\Controllers\Api\Admin\FeedbackController as AdminFeedbackController;
 use App\Http\Controllers\Api\Admin\KnowledgeController as AdminKnowledgeController;
 use App\Http\Controllers\Api\Admin\ModuleController as AdminModuleController;
-use App\Http\Controllers\Api\Admin\RecordController as AdminRecordController;
 use App\Http\Controllers\Api\Admin\ReflectionController as AdminReflectionController;
 use App\Http\Controllers\Api\Admin\ScenarioController as AdminScenarioController;
 use App\Http\Controllers\Api\Admin\SettingsController;
@@ -24,6 +23,8 @@ use App\Http\Controllers\Api\RecordController;
 use App\Http\Controllers\Api\ReflectionController;
 use App\Http\Controllers\Api\ScenarioController;
 use App\Http\Controllers\Api\SearchController;
+use App\Http\Middleware\EnsureActiveUser;
+use App\Http\Middleware\RequirePasswordChange;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -31,10 +32,16 @@ Route::prefix('v1')->group(function () {
         Route::post('register', [AuthController::class, 'register'])->middleware('throttle:register');
         Route::post('verify-email', [AuthController::class, 'verifyEmail'])->middleware('throttle:verify-email');
         Route::post('resend-code', [AuthController::class, 'resendCode'])->middleware('throttle:resend-code');
+        Route::post('forgot-password', [AuthController::class, 'requestPasswordReset'])
+            ->middleware('throttle:password-reset');
+        Route::post('reset-password', [AuthController::class, 'resetPassword'])
+            ->middleware('throttle:password-reset');
     });
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login');
 
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware(['auth:sanctum', EnsureActiveUser::class, RequirePasswordChange::class])->group(function () {
+        Route::post('change-password', [AuthController::class, 'changePassword'])
+            ->middleware('throttle:10,1');
         Route::post('logout', [AuthController::class, 'logout']);
         Route::get('me', [AuthController::class, 'me']);
         Route::patch('me', [AccountController::class, 'updateProfile'])->middleware('throttle:10,1');
@@ -61,10 +68,12 @@ Route::prefix('v1')->group(function () {
         Route::get('search', SearchController::class);
 
         Route::get('knowledge', [KnowledgeController::class, 'index']);
+        Route::get('knowledge/questions', [KnowledgeController::class, 'questions']);
         Route::post('knowledge/start', [KnowledgeController::class, 'start']);
         Route::post('knowledge/{result}/answer', [KnowledgeController::class, 'answer'])
             ->middleware('throttle:answers');
         Route::post('knowledge/{result}/finish', [KnowledgeController::class, 'finish']);
+        Route::get('knowledge/{result}/questions/{question}/feedback', [KnowledgeController::class, 'feedback']);
 
         Route::get('achievements', AchievementController::class);
         Route::get('certificates/{module:slug}', CertificateController::class);
@@ -88,6 +97,9 @@ Route::prefix('v1')->group(function () {
             Route::get('users/{user}', [AdminUserController::class, 'show']);
             Route::patch('users/{user}', [AdminUserController::class, 'update']);
             Route::post('users/{user}/reset-password', [AdminUserController::class, 'resetPassword']);
+            Route::get('feedback', [AdminFeedbackController::class, 'index']);
+            Route::get('feedback/{feedback}', [AdminFeedbackController::class, 'show']);
+            Route::patch('feedback/{feedback}', [AdminFeedbackController::class, 'update']);
             Route::get('scenarios', [AdminScenarioController::class, 'index']);
             Route::post('scenarios', [AdminScenarioController::class, 'store']);
             Route::get('scenario-option-labels', [AdminScenarioController::class, 'optionLabels']);
@@ -99,11 +111,8 @@ Route::prefix('v1')->group(function () {
             Route::get('knowledge/{question}', [AdminKnowledgeController::class, 'show']);
             Route::patch('knowledge/{question}', [AdminKnowledgeController::class, 'update']);
             Route::delete('knowledge/{question}', [AdminKnowledgeController::class, 'destroy']);
-            Route::get('records', [AdminRecordController::class, 'index']);
-            Route::get('records/{attempt}', [AdminRecordController::class, 'show']);
             Route::get('reflections', [AdminReflectionController::class, 'index']);
             Route::patch('reflections/{reflection}', [AdminReflectionController::class, 'update']);
-            Route::get('achievements', [AdminAchievementController::class, 'index']);
             Route::get('settings', [SettingsController::class, 'show']);
             Route::patch('settings/profile', [SettingsController::class, 'updateProfile']);
             Route::post('settings/password', [SettingsController::class, 'updatePassword']);

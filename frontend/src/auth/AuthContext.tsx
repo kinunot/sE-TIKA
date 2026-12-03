@@ -23,6 +23,7 @@ type Ctx = {
   updateProfile: (name: string, locale?: Language) => Promise<User>
   deleteAccount: (password: string) => Promise<void>
   logout: () => Promise<void>
+  changePassword: (currentPassword: string, password: string, passwordConfirmation: string) => Promise<void>
 }
 
 const AuthContext = createContext<Ctx | null>(null)
@@ -81,9 +82,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null)
   }
 
+  const changePassword: Ctx['changePassword'] = async (currentPassword, password, passwordConfirmation) => {
+    const response = await api.post<AuthUserResponse>('/change-password', {
+      current_password: currentPassword,
+      password,
+      password_confirmation: passwordConfirmation,
+    })
+    setUser(unwrap(response.data))
+  }
+
   return (
     <AuthContext.Provider value={{
       user, loading, login, register, verifyEmail, consentToPrivacy, updateProfile, deleteAccount, logout,
+      changePassword,
     }}>
       {children}
     </AuthContext.Provider>

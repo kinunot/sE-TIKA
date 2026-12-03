@@ -24,6 +24,7 @@ class UserResource extends JsonResource
             'privacy_consented_at' => $this->privacy_consented_at,
             'privacy_notice_version' => $this->privacy_notice_version,
             'locale' => $this->locale,
+            'must_change_password' => (bool) $this->must_change_password,
         ];
     }
 }

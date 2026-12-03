@@ -6,12 +6,11 @@ import Icon, { type IconName } from './Icon'
 const items: { to: string; label: string; icon: IconName }[] = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: 'dashboard' },
   { to: '/admin/users', label: 'User Management', icon: 'users' },
+  { to: '/admin/feedback', label: 'Feedback', icon: 'message' },
   { to: '/admin/modules', label: 'Module Management', icon: 'doc' },
   { to: '/admin/scenarios', label: 'Scenario Management', icon: 'doc' },
   { to: '/admin/knowledge', label: 'Knowledge Checks', icon: 'help' },
-  { to: '/admin/records', label: 'Training Records', icon: 'records' },
   { to: '/admin/reflections', label: 'Reflections', icon: 'message' },
-  { to: '/admin/achievements', label: 'Achievements', icon: 'star' },
   { to: '/admin/reports', label: 'Reports & Analytics', icon: 'chart' },
   { to: '/admin/audit-logs', label: 'Audit Log', icon: 'records' },
   { to: '/admin/settings', label: 'System Settings', icon: 'settings' },

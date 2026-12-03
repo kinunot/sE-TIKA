@@ -12,15 +12,21 @@ use App\Mail\AlreadyRegisteredMail;
 use App\Mail\VerificationCodeMail;
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Services\AccountAccessRevoker;
 use App\Services\UserNotificationService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Throwable;
 
 class AuthController extends Controller
@@ -156,9 +162,10 @@ class AuthController extends Controller
         }
 
         $user = $result['user'];
-        Auth::login($user);
+        Auth::guard('web')->login($user);
         if ($request->hasSession()) {
             $request->session()->regenerate();
+            $request->session()->put('auth_version', (int) $user->auth_version);
         }
         AuditLog::record('register', $user->id, $request);
 
@@ -236,27 +243,30 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request, UserNotificationService $notifications)
     {
-        if (! Auth::attempt($request->only('email', 'password'))) {
+        if (! Auth::guard('web')->attempt($request->only('email', 'password'))) {
             AuditLog::record('login_failed', null, $request);
 
-            // One generic message: never reveal whether the email exists.
             throw ValidationException::withMessages([
                 'email' => 'These credentials do not match our records.',
             ]);
         }
 
-        $request->session()->regenerate();
-
-        $user = $request->user();
+        $user = Auth::guard('web')->user();
         if (! $user->is_active) {
             Auth::guard('web')->logout();
             if ($request->hasSession()) {
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
             }
+            AuditLog::record('login_failed', $user->id, $request);
             throw ValidationException::withMessages([
-                'email' => 'This account is inactive. Contact the administrator.',
+                'email' => 'These credentials do not match our records.',
             ]);
+        }
+
+        if ($request->hasSession()) {
+            $request->session()->regenerate();
+            $request->session()->put('auth_version', (int) $user->auth_version);
         }
         $user->forceFill(['last_login_at' => now()])->save();
         $notifications->notifyPrivacyNoticeIfOutdated($user);
@@ -284,6 +294,99 @@ class AuthController extends Controller
         $notifications->notifyPrivacyNoticeIfOutdated($user);
 
         return new UserResource($user);
+    }
+
+    public function requestPasswordReset(Request $request): JsonResponse
+    {
+        $email = Str::lower(trim($request->validate([
+            'email' => ['required', 'email', 'max:255'],
+        ])['email']));
+        $user = User::query()->whereRaw('LOWER(email) = ?', [$email])->first();
+
+        AuditLog::record('password_reset_requested', $user?->id, $request);
+
+        if ($user && $user->is_active && $user->email_verified_at !== null) {
+            try {
+                Password::broker()->sendResetLink(['email' => $user->email]);
+            } catch (TransportExceptionInterface $exception) {
+                Log::warning('Password reset email delivery failed.', [
+                    'exception_type' => $exception::class,
+                ]);
+            }
+        }
+
+        return response()->json([
+            'message' => 'If an active, verified account exists for that email, a password reset link will be sent.',
+        ], 202);
+    }
+
+    public function resetPassword(Request $request, AccountAccessRevoker $revoker): JsonResponse
+    {
+        $data = $request->validate([
+            'email' => ['required', 'email', 'max:255'],
+            'token' => ['required', 'string'],
+            'password' => ['required', 'string', PasswordRule::min(12)->letters()->numbers(), 'confirmed'],
+        ]);
+        $email = Str::lower(trim($data['email']));
+        $candidate = User::query()->whereRaw('LOWER(email) = ?', [$email])->first();
+
+        if (! $candidate || ! $candidate->is_active || $candidate->email_verified_at === null) {
+            throw ValidationException::withMessages([
+                'email' => 'This reset link is invalid or expired. Request a new one to continue.',
+            ]);
+        }
+
+        $status = Password::broker()->reset(
+            [
+                'email' => $email,
+                'token' => $data['token'],
+                'password' => $data['password'],
+                'password_confirmation' => $request->input('password_confirmation'),
+            ],
+            function (User $user) use ($data, $request, $revoker): void {
+                DB::transaction(function () use ($user, $data, $request, $revoker): void {
+                    $user = User::query()->lockForUpdate()->findOrFail($user->id);
+                    if (! $user->is_active || $user->email_verified_at === null) {
+                        throw ValidationException::withMessages([
+                            'email' => 'This reset link is invalid or expired. Request a new one to continue.',
+                        ]);
+                    }
+
+                    $user->forceFill([
+                        'password' => Hash::make($data['password']),
+                        'remember_token' => Str::random(60),
+                        'must_change_password' => false,
+                    ])->save();
+                    $revoker->revoke($user, $request);
+                    AuditLog::record('password_reset_completed', $user->id, $request);
+                });
+            },
+        );
+
+        if ($status !== Password::PASSWORD_RESET) {
+            throw ValidationException::withMessages([
+                'email' => 'This reset link is invalid or expired. Request a new one to continue.',
+            ]);
+        }
+
+        return response()->json(['message' => 'Your password has been reset.']);
+    }
+
+    public function changePassword(Request $request): UserResource
+    {
+        abort_unless($request->user()->must_change_password, 403, 'No temporary password change is required.');
+
+        $data = $request->validate([
+            'current_password' => ['required', 'current_password:web'],
+            'password' => ['required', 'string', PasswordRule::min(12)->letters()->numbers(), 'confirmed'],
+        ]);
+        $user = $request->user();
+        $user->forceFill([
+            'password' => Hash::make($data['password']),
+            'must_change_password' => false,
+        ])->save();
+
+        return new UserResource($user->fresh());
     }
 
     private function generateCode(): string

@@ -9,6 +9,7 @@ export type AuthUser = {
   privacy_consented_at: string | null
   privacy_notice_version: string | null
   locale: 'en' | 'tl' | null
+  must_change_password: boolean
 }
 export type AuthUserResponse = AuthUser | { data: AuthUser }
 export type RegistrationResponse = { email: string; expires_in: number; resend_after: number }

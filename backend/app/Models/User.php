@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Mail\PasswordResetMail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Mail;
 
 /**
  * @property int $id
@@ -45,7 +47,22 @@ class User extends Authenticatable
             'last_login_at' => 'datetime',
             'privacy_consented_at' => 'datetime',
             'is_active' => 'boolean',
+            'must_change_password' => 'boolean',
         ];
+    }
+
+    /**
+     * @param  string  $token
+     */
+    public function sendPasswordResetNotification($token): void
+    {
+        $baseUrl = rtrim((string) config('app.frontend_url'), '/');
+        $url = $baseUrl.'/reset-password?'.http_build_query([
+            'token' => $token,
+            'email' => $this->email,
+        ]);
+
+        Mail::to($this->email)->send(new PasswordResetMail($url));
     }
 
     public function attempts()

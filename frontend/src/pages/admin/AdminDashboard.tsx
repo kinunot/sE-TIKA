@@ -55,16 +55,6 @@ export default function AdminDashboard() {
           )) : <p className="muted">No training attempts yet.</p>}
         </section>
       </div>
-      <section className="admin-panel">
-        <h2>Recent Training Attempts</h2>
-        {analytics?.recent_attempts?.length ? (
-          <div className="admin-table-wrap"><table><thead><tr><th>Trainee</th><th>Scenario</th><th>Result</th><th>Date</th></tr></thead><tbody>
-            {analytics.recent_attempts.map((attempt: any) => (
-              <tr key={attempt.id}><td>{attempt.user?.name ?? 'Unknown'}</td><td>{attempt.scenario_title_snapshot ?? attempt.scenario?.title ?? 'Deleted scenario'}</td><td>{attempt.is_best_practice ? 'Best practice' : 'Needs review'}</td><td>{new Date(attempt.created_at).toLocaleString()}</td></tr>
-            ))}
-          </tbody></table></div>
-        ) : <p className="muted">No training attempts yet.</p>}
-      </section>
     </div>
   )
 }

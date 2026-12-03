@@ -9,6 +9,7 @@ use App\Models\KnowledgeQuestionVersion;
 use App\Models\KnowledgeResult;
 use App\Models\KnowledgeResultAnswer;
 use App\Services\AchievementService;
+use App\Services\TranslationService;
 use Illuminate\Http\Request;
 
 class KnowledgeController extends Controller
@@ -23,6 +24,48 @@ class KnowledgeController extends Controller
                 ->whereNotNull('completed_at')
                 ->latest('completed_at')
                 ->get(['id', 'score', 'total', 'completed_at']),
+        ];
+    }
+
+    public function questions(Request $request, TranslationService $translations): array
+    {
+        $locale = $translations->locale($request);
+
+        return [
+            'questions' => KnowledgeQuestion::query()
+                ->where('is_active', true)
+                ->where(fn ($query) => $query->whereNull('module_id')
+                    ->orWhereHas('module', fn ($module) => $module->where('is_active', true)))
+                ->with('options')
+                ->orderBy('sort')
+                ->get()
+                ->map(fn ($question) => [
+                    'id' => $question->id,
+                    ...$translations->knowledgeQuestion($question, $locale),
+                    'options' => $question->options->map(fn ($option) => [
+                        'id' => $option->id,
+                        ...$translations->knowledgeOption($option, $locale),
+                    ])->values(),
+                ]),
+        ];
+    }
+
+    public function feedback(
+        Request $request,
+        KnowledgeResult $result,
+        KnowledgeQuestion $question,
+        TranslationService $translations
+    ): array {
+        abort_unless($result->user_id === $request->user()->id, 403);
+        $answer = ($result->answers ?? [])[$question->id] ?? null;
+        abort_unless($answer !== null, 404);
+        $locale = $translations->locale($request);
+        $content = $translations->knowledgeQuestion($question, $locale);
+
+        return [
+            'correct' => (bool) $answer['correct'],
+            'correct_option_id' => $question->options()->where('is_correct', true)->value('id'),
+            'explanation' => $content['explanation'],
         ];
     }
 
@@ -48,8 +91,11 @@ class KnowledgeController extends Controller
         return ['result_id' => $result->id, 'questions' => $questions];
     }
 
-    public function answer(Request $request, KnowledgeResult $result)
-    {
+    public function answer(
+        Request $request,
+        KnowledgeResult $result,
+        TranslationService $translations
+    ): array {
         abort_unless($result->user_id === $request->user()->id, 403);
         abort_if($result->completed_at !== null, 409, 'This knowledge check is already finished.');
 
@@ -88,10 +134,12 @@ class KnowledgeController extends Controller
             'answered_at' => now(),
         ]);
 
+        $content = $translations->knowledgeQuestion($question, $translations->locale($request));
+
         return [
             'correct' => $option->is_correct,
             'correct_option_id' => $question->options()->where('is_correct', true)->value('id'),
-            'explanation' => $question->explanation,
+            'explanation' => $content['explanation'],
         ];
     }
 

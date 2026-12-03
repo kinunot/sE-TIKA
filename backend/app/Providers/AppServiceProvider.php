@@ -35,6 +35,11 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)->by(strtolower((string) $request->input('email')).'|'.$request->ip()));
 
+        RateLimiter::for('password-reset', fn (Request $request) => [
+            Limit::perMinute(5)->by('ip:'.$request->ip()),
+            Limit::perMinute(3)->by('email:'.Str::lower(trim((string) $request->input('email')))),
+        ]);
+
         RateLimiter::for('answers', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $request->ip()));
 
         Gate::define('admin', fn ($user) => $user->role === 'admin');

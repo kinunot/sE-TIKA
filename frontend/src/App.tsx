@@ -2,6 +2,9 @@
 import RequireAuth from './auth/RequireAuth'
 import Layout from './components/Layout'
 import Login from './pages/Login'
+import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
+import ChangePassword from './pages/ChangePassword'
 import Register from './pages/Register'
 import Home from './pages/Home'
 import ScenarioPlayer from './pages/ScenarioPlayer'
@@ -19,33 +22,37 @@ import AdminDashboard from './pages/admin/AdminDashboard'
 import AdminUsers from './pages/admin/AdminUsers'
 import AdminScenarios from './pages/admin/AdminScenarios'
 import AdminKnowledge from './pages/admin/AdminKnowledge'
-import AdminRecords from './pages/admin/AdminRecords'
 import AdminReflections from './pages/admin/AdminReflections'
-import AdminAchievements from './pages/admin/AdminAchievements'
 import AdminReports from './pages/admin/AdminReports'
 import AdminSettings from './pages/admin/AdminSettings'
 import AdminModules from './pages/admin/AdminModules'
 import AdminScenarioEditor from './pages/admin/AdminScenarioEditor'
 import AdminAuditLog from './pages/admin/AdminAuditLog'
+import AdminFeedback from './pages/admin/AdminFeedback'
+import AdminUserDetail from './pages/admin/AdminUserDetail'
 
 export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/register" element={<Register />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route element={<RequireAuth />}>
+        <Route path="/change-password" element={<ChangePassword />} />
         <Route element={<AdminLayout />}>
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/users" element={<AdminUsers />} />
+          <Route path="/admin/users/:id" element={<AdminUserDetail />} />
+          <Route path="/admin/feedback" element={<AdminFeedback />} />
+          <Route path="/admin/feedback/:id" element={<AdminFeedback />} />
           <Route path="/admin/modules" element={<AdminModules />} />
           <Route path="/admin/scenarios/new" element={<AdminScenarioEditor />} />
           <Route path="/admin/scenarios/:id/edit" element={<AdminScenarioEditor />} />
           <Route path="/admin/scenarios" element={<AdminScenarios />} />
           <Route path="/admin/knowledge" element={<AdminKnowledge />} />
-          <Route path="/admin/records" element={<AdminRecords />} />
           <Route path="/admin/reflections" element={<AdminReflections />} />
-          <Route path="/admin/achievements" element={<AdminAchievements />} />
           <Route path="/admin/reports" element={<AdminReports />} />
           <Route path="/admin/settings" element={<AdminSettings />} />
           <Route path="/admin/audit-logs" element={<AdminAuditLog />} />
