@@ -7,7 +7,6 @@ const items: { to: string; label: string; icon: IconName }[] = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: 'dashboard' },
   { to: '/admin/users', label: 'User Management', icon: 'users' },
   { to: '/admin/feedback', label: 'Feedback', icon: 'message' },
-  { to: '/admin/modules', label: 'Module Management', icon: 'doc' },
   { to: '/admin/scenarios', label: 'Scenario Management', icon: 'doc' },
   { to: '/admin/knowledge', label: 'Knowledge Checks', icon: 'help' },
   { to: '/admin/reflections', label: 'Reflections', icon: 'message' },

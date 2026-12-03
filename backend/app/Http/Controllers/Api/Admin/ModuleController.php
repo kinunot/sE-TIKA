@@ -17,7 +17,11 @@ class ModuleController extends Controller
         $search = trim((string) $request->query('search', ''));
 
         return Module::query()
-            ->withCount(['scenarios', 'knowledgeQuestions'])
+            ->withCount([
+                'scenarios',
+                'scenarios as drafts_count' => fn ($query) => $query->where('draft', true),
+                'knowledgeQuestions',
+            ])
             ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search) {
                 $query->where('title', 'like', "%{$search}%")
                     ->orWhere('slug', 'like', "%{$search}%");

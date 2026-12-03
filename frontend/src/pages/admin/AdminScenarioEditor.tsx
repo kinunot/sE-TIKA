@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api, errorMessage } from '../../lib/api'
 
 type ModuleOption = { id: number; slug: string; title: string; is_active: boolean }
@@ -32,6 +32,8 @@ const emptyDraft = (): ScenarioDraft => ({
 
 export default function AdminScenarioEditor() {
   const { id } = useParams()
+  const [searchParams] = useSearchParams()
+  const moduleId = searchParams.get('moduleId')
   const scenarioId = id ? Number(id) : null
   const navigate = useNavigate()
   const [draft, setDraft] = useState<ScenarioDraft>(emptyDraft())
@@ -51,6 +53,12 @@ export default function AdminScenarioEditor() {
         ])
         setModules(moduleResponse.data)
         setExistingLabels(labelResponse.data)
+        if (scenarioId === null && moduleId) {
+          const selectedModule = moduleResponse.data.find((module) => module.id === Number(moduleId))
+          if (selectedModule?.is_active) {
+            setDraft((current) => ({ ...current, module_id: String(selectedModule.id) }))
+          }
+        }
         if (scenarioId !== null) {
           const response = await api.get<ExistingScenario>(`/admin/scenarios/${scenarioId}`)
           const scenario = response.data
@@ -75,7 +83,7 @@ export default function AdminScenarioEditor() {
       }
     }
     void load()
-  }, [scenarioId])
+  }, [scenarioId, moduleId])
 
   const normalizedLabels = draft.options.map((option) => option.label.trim().toLocaleLowerCase())
   const labelLengths = draft.options.map((option) => option.label.trim().length)
@@ -140,7 +148,7 @@ export default function AdminScenarioEditor() {
       } else {
         await api.patch(`/admin/scenarios/${scenarioId}`, { ...payload, draft: !publish })
       }
-      navigate('/admin/scenarios')
+      navigate(moduleId ? `/admin/scenarios/modules/${moduleId}` : '/admin/scenarios')
     } catch (saveError) {
       setError(errorMessage(saveError))
     } finally {
@@ -167,7 +175,7 @@ export default function AdminScenarioEditor() {
           <span className="admin-eyebrow">Administration</span>
           <h1>{scenarioId === null ? 'Create Scenario' : 'Edit Scenario'}</h1>
         </div>
-        <Link className="btn secondary" to="/admin/scenarios">Back to scenarios</Link>
+        <Link className="btn secondary" to={moduleId ? `/admin/scenarios/modules/${moduleId}` : '/admin/scenarios'}>Back to scenarios</Link>
       </div>
 
       {existingScenario && !existingScenario.draft && (

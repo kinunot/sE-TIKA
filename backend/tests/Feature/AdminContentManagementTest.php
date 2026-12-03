@@ -306,6 +306,15 @@ class AdminContentManagementTest extends TestCase
         $trainee = User::factory()->create(['role' => 'trainee']);
         $module = $this->makeModule();
         $scenario = $this->makeScenario($module, false);
+        $draftScenario = $this->makeScenario($module);
+
+        $this->actingAs($admin, 'web')->getJson('/api/v1/admin/modules')
+            ->assertOk()
+            ->assertJsonFragment([
+                'id' => $module->id,
+                'scenarios_count' => 2,
+                'drafts_count' => 1,
+            ]);
 
         $this->actingAs($admin, 'web')->patchJson('/api/v1/admin/modules/'.$module->id, [
             'is_active' => false,
@@ -321,6 +330,7 @@ class AdminContentManagementTest extends TestCase
             'is_active' => true,
         ])->assertOk();
         $this->assertDatabaseHas('scenarios', ['id' => $scenario->id]);
+        $this->assertDatabaseHas('scenarios', ['id' => $draftScenario->id]);
         $this->assertDatabaseHas('audit_logs', ['action' => 'module.archived', 'entity_id' => $module->id]);
         $this->assertDatabaseHas('audit_logs', ['action' => 'module.restored', 'entity_id' => $module->id]);
     }

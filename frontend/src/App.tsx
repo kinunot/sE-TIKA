@@ -1,4 +1,4 @@
-﻿import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import RequireAuth from './auth/RequireAuth'
 import Layout from './components/Layout'
 import Login from './pages/Login'
@@ -21,11 +21,11 @@ import AdminLayout from './components/AdminLayout'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import AdminUsers from './pages/admin/AdminUsers'
 import AdminScenarios from './pages/admin/AdminScenarios'
+import AdminModuleScenarios from './pages/admin/AdminModuleScenarios'
 import AdminKnowledge from './pages/admin/AdminKnowledge'
 import AdminReflections from './pages/admin/AdminReflections'
 import AdminReports from './pages/admin/AdminReports'
 import AdminSettings from './pages/admin/AdminSettings'
-import AdminModules from './pages/admin/AdminModules'
 import AdminScenarioEditor from './pages/admin/AdminScenarioEditor'
 import AdminAuditLog from './pages/admin/AdminAuditLog'
 import AdminFeedback from './pages/admin/AdminFeedback'
@@ -47,7 +47,8 @@ export default function App() {
           <Route path="/admin/users/:id" element={<AdminUserDetail />} />
           <Route path="/admin/feedback" element={<AdminFeedback />} />
           <Route path="/admin/feedback/:id" element={<AdminFeedback />} />
-          <Route path="/admin/modules" element={<AdminModules />} />
+          <Route path="/admin/modules" element={<Navigate to="/admin/scenarios" replace />} />
+          <Route path="/admin/scenarios/modules/:moduleId" element={<AdminModuleScenarios />} />
           <Route path="/admin/scenarios/new" element={<AdminScenarioEditor />} />
           <Route path="/admin/scenarios/:id/edit" element={<AdminScenarioEditor />} />
           <Route path="/admin/scenarios" element={<AdminScenarios />} />

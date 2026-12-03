@@ -1,143 +1,202 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { api, errorMessage } from '../../lib/api'
 
-type ModuleOption = { id: number; slug: string; title: string }
-type ScenarioRow = {
+type ModuleRow = {
   id: number
-  title: string
   slug: string
-  draft: boolean
-  level: 'foundation' | 'intermediate' | 'advanced'
-  module?: { slug: string; title: string }
-  options_count: number
-  attempts_count: number
+  title: string
+  description: string
+  sort: number
+  is_active: boolean
+  scenarios_count: number
+  drafts_count: number
 }
-type PageResult<T> = {
-  data: T[]
-  current_page: number
-  last_page: number
-}
+
+type ModuleDraft = { title: string; description: string; slug: string; sort: number }
+const emptyDraft = (): ModuleDraft => ({ title: '', description: '', slug: '', sort: 0 })
 
 export default function AdminScenarios() {
-  const [rows, setRows] = useState<ScenarioRow[]>([])
-  const [modules, setModules] = useState<ModuleOption[]>([])
-  const [search, setSearch] = useState('')
-  const [module, setModule] = useState('')
-  const [level, setLevel] = useState('')
-  const [status, setStatus] = useState('')
-  const [page, setPage] = useState(1)
-  const [lastPage, setLastPage] = useState(1)
+  const [modules, setModules] = useState<ModuleRow[]>([])
+  const [draft, setDraft] = useState<ModuleDraft>(emptyDraft())
+  const [editingId, setEditingId] = useState<number | null>(null)
+  const [formOpen, setFormOpen] = useState(false)
+  const [showArchived, setShowArchived] = useState(false)
   const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
 
   const load = async () => {
-    setError('')
     try {
-      const [scenarioResponse, moduleResponse] = await Promise.all([
-        api.get<PageResult<ScenarioRow>>('/admin/scenarios', {
-          params: { search, module, level, status, page, per_page: 50 },
-        }),
-        api.get<ModuleOption[]>('/admin/modules'),
-      ])
-      setRows(scenarioResponse.data.data ?? [])
-      setLastPage(scenarioResponse.data.last_page ?? 1)
-      setModules(moduleResponse.data)
+      const response = await api.get<ModuleRow[]>('/admin/modules')
+      setError('')
+      setModules(response.data)
     } catch (loadError) {
       setError(errorMessage(loadError))
     }
   }
 
-  useEffect(() => { void load() }, [search, module, level, status, page])
+  useEffect(() => {
+    let active = true
+    api.get<ModuleRow[]>('/admin/modules')
+      .then((response) => {
+        if (active) setModules(response.data)
+      })
+      .catch((loadError: unknown) => {
+        if (active) setError(errorMessage(loadError))
+      })
+    return () => { active = false }
+  }, [])
 
-  const toggle = async (row: ScenarioRow) => {
+  const visibleModules = useMemo(
+    () => modules.filter((module) => showArchived || module.is_active),
+    [modules, showArchived],
+  )
+
+  const startCreate = () => {
+    setEditingId(null)
+    setDraft({ ...emptyDraft(), sort: modules.length + 1 })
+    setFormOpen(true)
     setError('')
+  }
+
+  const startEdit = (module: ModuleRow) => {
+    setEditingId(module.id)
+    setDraft({
+      title: module.title,
+      description: module.description,
+      slug: module.slug,
+      sort: module.sort,
+    })
+    setFormOpen(true)
+    setError('')
+  }
+
+  const save = async (event: FormEvent) => {
+    event.preventDefault()
+    setError('')
+    setMessage('')
+    const payload = {
+      title: draft.title,
+      description: draft.description,
+      slug: draft.slug || undefined,
+      sort: draft.sort,
+    }
     try {
-      await api.patch(`/admin/scenarios/${row.id}`, { draft: !row.draft })
+      if (editingId === null) await api.post('/admin/modules', payload)
+      else await api.patch(`/admin/modules/${editingId}`, payload)
+      setFormOpen(false)
+      setMessage(editingId === null ? 'Module created.' : 'Module updated.')
       await load()
     } catch (saveError) {
       setError(errorMessage(saveError))
     }
   }
 
-  const removeOrArchive = async (row: ScenarioRow) => {
-    const message = row.attempts_count > 0
-      ? `Archive "${row.title}"? Existing attempts will be retained.`
-      : `Permanently delete "${row.title}"? It has no attempts.`
-    if (!confirm(message)) return
+  const toggleActive = async (module: ModuleRow) => {
     setError('')
+    setMessage('')
     try {
-      await api.delete(`/admin/scenarios/${row.id}`)
+      await api.patch(`/admin/modules/${module.id}`, { is_active: !module.is_active })
+      setMessage(module.is_active ? 'Module archived. Its content and records were kept.' : 'Module restored.')
       await load()
-    } catch (deleteError) {
-      setError(errorMessage(deleteError))
+    } catch (saveError) {
+      setError(errorMessage(saveError))
     }
   }
+
+  const totalScenarios = visibleModules.reduce((total, module) => total + module.scenarios_count, 0)
 
   return (
     <div className="admin-page">
       <div className="admin-page-heading">
         <div><span className="admin-eyebrow">Administration</span><h1>Scenario Management</h1></div>
-        <Link className="btn" to="/admin/scenarios/new">Create scenario</Link>
       </div>
+      {message && <p className="admin-notice" role="status">{message}</p>}
       {error && <p className="error" role="alert">{error}</p>}
-      <section className="admin-panel">
-        <div className="admin-toolbar admin-filters">
-          <label htmlFor="scenario-search">Search
-            <input id="scenario-search" placeholder="Title or slug" value={search}
-              onChange={(event) => { setPage(1); setSearch(event.target.value) }} />
+
+      <div className="admin-module-toolbar">
+        <label className="admin-checkbox-label">
+          <input type="checkbox" checked={showArchived} onChange={(event) => setShowArchived(event.target.checked)} />
+          Show archived
+        </label>
+      </div>
+
+      {formOpen && (
+        <form className="admin-panel admin-form" onSubmit={(event) => void save(event)}>
+          <h2>{editingId === null ? 'Add New Module' : 'Edit Module'}</h2>
+          <div className="admin-form-grid">
+            <label htmlFor="module-title">Title
+              <input id="module-title" value={draft.title} maxLength={255} required
+                onChange={(event) => setDraft({ ...draft, title: event.target.value })} />
+            </label>
+            <label htmlFor="module-slug">Slug
+              <input id="module-slug" value={draft.slug} pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
+                placeholder="Generated from title for new modules"
+                onChange={(event) => setDraft({ ...draft, slug: event.target.value })} />
+            </label>
+            <label htmlFor="module-sort">Order
+              <input id="module-sort" type="number" min={0} step={1} required value={draft.sort}
+                onChange={(event) => setDraft({ ...draft, sort: Number(event.target.value) })} />
+            </label>
+          </div>
+          <label htmlFor="module-description">Description
+            <textarea id="module-description" required value={draft.description}
+              onChange={(event) => setDraft({ ...draft, description: event.target.value })} />
           </label>
-          <label htmlFor="scenario-module-filter">Module
-            <select id="scenario-module-filter" value={module} onChange={(event) => { setPage(1); setModule(event.target.value) }}>
-              <option value="">All modules</option>
-              {modules.map((item) => <option key={item.id} value={item.slug}>{item.title}</option>)}
-            </select>
-          </label>
-          <label htmlFor="scenario-level-filter">Level
-            <select id="scenario-level-filter" value={level} onChange={(event) => { setPage(1); setLevel(event.target.value) }}>
-              <option value="">All levels</option>
-              <option value="foundation">Foundation</option>
-              <option value="intermediate">Intermediate</option>
-              <option value="advanced">Advanced</option>
-            </select>
-          </label>
-          <label htmlFor="scenario-status-filter">Status
-            <select id="scenario-status-filter" value={status} onChange={(event) => { setPage(1); setStatus(event.target.value) }}>
-              <option value="">All statuses</option>
-              <option value="published">Published</option>
-              <option value="draft">Draft</option>
-            </select>
-          </label>
-        </div>
-        <div className="admin-table-wrap">
-          <table>
-            <thead><tr><th>Scenario</th><th>Module</th><th>Level</th><th>Options</th><th>Attempts</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.id}>
-                  <td><strong>{row.title}</strong><br /><span className="muted">{row.slug}</span></td>
-                  <td>{row.module?.title ?? '—'}</td><td>{row.level}</td><td>{row.options_count}</td><td>{row.attempts_count}</td>
-                  <td><span className={`admin-chip ${row.draft ? 'orange' : 'green'}`}>{row.draft ? 'Draft' : 'Published'}</span></td>
-                  <td><div className="admin-actions">
-                    <Link className="secondary-btn small-btn" to={`/admin/scenarios/${row.id}/edit`}>Edit</Link>
-                    <button className="secondary-btn small-btn" type="button" onClick={() => void toggle(row)}>
-                      {row.draft ? 'Publish' : 'Move to draft'}
-                    </button>
-                    <button className="danger-btn small-btn" type="button" onClick={() => void removeOrArchive(row)}>
-                      {row.attempts_count > 0 ? 'Archive' : 'Delete'}
-                    </button>
-                  </div></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {!rows.length && <p className="muted admin-empty">No scenarios found.</p>}
-        <div className="admin-pagination" aria-label="Scenario pages">
-          <button type="button" className="secondary-btn small-btn" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
-          <span>Page {page} of {lastPage}</span>
-          <button type="button" className="secondary-btn small-btn" disabled={page >= lastPage} onClick={() => setPage(page + 1)}>Next</button>
-        </div>
+          <div className="admin-actions">
+            <button type="submit" disabled={!draft.title.trim() || !draft.description.trim()}>Save module</button>
+            <button type="button" className="secondary-btn" onClick={() => setFormOpen(false)}>Cancel</button>
+          </div>
+        </form>
+      )}
+
+      <section className="admin-module-grid" aria-label="Training modules">
+        {visibleModules.map((module) => (
+          <article className="admin-module-card" key={module.id}>
+            <div className="admin-module-card-heading">
+              <div>
+                <span className={`admin-chip ${module.is_active ? 'green' : 'orange'}`}>
+                  {module.is_active ? 'Active' : 'Archived'}
+                </span>
+                <h2>{module.title}</h2>
+              </div>
+              <details className="admin-module-menu">
+                <summary aria-label={`Actions for ${module.title}`} title={`Actions for ${module.title}`}>•••</summary>
+                <div className="admin-module-menu-items">
+                  <button type="button" onClick={() => startEdit(module)}>Edit / reorder</button>
+                  <button type="button" onClick={() => void toggleActive(module)}>
+                    {module.is_active ? 'Archive module' : 'Restore module'}
+                  </button>
+                </div>
+              </details>
+            </div>
+            <dl className="admin-module-counts">
+              <div><dt>Scenarios</dt><dd>{module.scenarios_count}</dd></div>
+              <div><dt>Drafts</dt><dd>{module.drafts_count}</dd></div>
+            </dl>
+            <Link className="btn secondary admin-module-manage"
+              to={`/admin/scenarios/modules/${module.id}`}>
+              Manage Questions
+            </Link>
+          </article>
+        ))}
+        {!showArchived && modules.some((module) => !module.is_active) && (
+          <p className="sr-only" role="status">Archived modules are hidden. Enable Show archived to view them.</p>
+        )}
+        {showArchived && visibleModules.length === 0 && (
+          <p className="muted admin-empty">No modules found.</p>
+        )}
+        <button className="admin-module-add" type="button" onClick={startCreate}>
+          <span aria-hidden="true">+</span>
+          <strong>Add New Module</strong>
+        </button>
       </section>
+
+      <footer className="admin-module-totals" aria-label="Module and scenario totals">
+        <span>Totals</span>
+        <strong>{visibleModules.length} modules</strong>
+        <strong>{totalScenarios} scenarios</strong>
+      </footer>
     </div>
   )
 }
