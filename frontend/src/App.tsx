@@ -30,6 +30,7 @@ import AdminScenarioEditor from './pages/admin/AdminScenarioEditor'
 import AdminAuditLog from './pages/admin/AdminAuditLog'
 import AdminFeedback from './pages/admin/AdminFeedback'
 import AdminUserDetail from './pages/admin/AdminUserDetail'
+import AdminTraineePerformance from './pages/admin/AdminTraineePerformance'
 import AdminRecords from './pages/admin/AdminRecords'
 import AdminAchievements from './pages/admin/AdminAchievements'
 
@@ -47,6 +48,7 @@ export default function App() {
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/users" element={<AdminUsers />} />
           <Route path="/admin/users/:id" element={<AdminUserDetail />} />
+          <Route path="/admin/users/:id/performance" element={<AdminTraineePerformance />} />
           <Route path="/admin/feedback" element={<AdminFeedback />} />
           <Route path="/admin/feedback/:id" element={<AdminFeedback />} />
           <Route path="/admin/records" element={<AdminRecords />} />

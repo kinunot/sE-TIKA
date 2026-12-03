@@ -35,6 +35,7 @@ type ModuleMetric = {
 }
 type Overview = {
   range: string
+  generated_at: string
   thresholds: {
     excellent: number
     good: number
@@ -111,8 +112,12 @@ function countText(value: number | null): string {
   return value === null ? 'Not enough training data yet' : value.toLocaleString()
 }
 
+function pluralCount(value: number, singular: string): string {
+  return `${value.toLocaleString()} ${singular}${value === 1 ? '' : 's'}`
+}
+
 function relativeTime(value: string): string {
-  const seconds = Math.round((new Date(value).getTime() - Date.now()) / 1000)
+  const seconds = Math.min(0, Math.round((new Date(value).getTime() - Date.now()) / 1000))
   const units: [Intl.RelativeTimeFormatUnit, number][] = [
     ['year', 60 * 60 * 24 * 365],
     ['month', 60 * 60 * 24 * 30],
@@ -172,7 +177,7 @@ function TrendChart({ points, target }: { points: Overview['trend']; target: num
           ))}
           {points.map((point, index) => point.score === null ? null : (
             <circle key={point.bucket} cx={x(index)} cy={y(point.score)} r="3.5" className="analytics-trend-point">
-              <title>{`${point.label}: ${point.score.toFixed(1)}% from ${point.answers} answers`}</title>
+              <title>{`${point.label}: ${point.score.toFixed(1)}% from ${pluralCount(point.answers, 'answer')}`}</title>
             </circle>
           ))}
           {points.map((point, index) => index % step === 0 || index === points.length - 1 ? (
@@ -205,7 +210,7 @@ function DomainChart({ rows }: { rows: Overview['domains'] }) {
               {row.score !== null && <span style={{ width: `${Math.min(100, row.score)}%` }} />}
             </div>
             <div className="analytics-domain-meta">
-              <span>{row.attempts} answers</span><span>{row.trainees} trainees</span>
+              <span>{pluralCount(row.attempts, 'answer')}</span><span>{pluralCount(row.trainees, 'trainee')}</span>
               {row.is_highest && <span className="analytics-rank-label">Highest</span>}
               {row.is_lowest && <span className="analytics-rank-label">Lowest</span>}
             </div>
@@ -249,7 +254,7 @@ function Doughnut({ overview, onSelect }: { overview: Overview['distribution']; 
   return (
     <>
       <div className="analytics-doughnut-wrap">
-        <div className="analytics-doughnut" style={{ background: total ? `conic-gradient(${stops.join(', ')})` : '#ddd8cd' }} role="img" aria-label={`Performance distribution for ${total} trainees`}>
+        <div className="analytics-doughnut" style={{ background: total ? `conic-gradient(${stops.join(', ')})` : '#ddd8cd' }} role="img" aria-label={`Performance distribution for ${pluralCount(total, 'trainee')}`}>
           <div><strong>{total}</strong><span>Trainees</span></div>
         </div>
         <ul className="analytics-legend">
@@ -432,7 +437,7 @@ function AdminDashboard() {
               <Doughnut overview={data.distribution} onSelect={setSelectedGroup} />
               {selectedCategory && (
                 <div className="analytics-roster" role="region" aria-label={`${selectedCategory.label} trainees`}>
-                  <div className="analytics-roster-heading"><h3>{selectedCategory.label} trainees</h3><button className="analytics-close-button" type="button" onClick={() => setSelectedGroup(null)}>Close</button></div>
+                  <div className="analytics-roster-heading"><h3>{selectedCategory.label} {selectedCategory.members.length === 1 ? 'trainee' : 'trainees'}</h3><button className="analytics-close-button" type="button" onClick={() => setSelectedGroup(null)}>Close</button></div>
                   {selectedCategory.members.length ? (
                     <ul>{selectedCategory.members.map((member) => (
                       <li key={member.id}>
@@ -453,7 +458,7 @@ function AdminDashboard() {
                     <li key={trainee.id}>
                       <span className="analytics-rank">{index + 1}</span>
                       <div className="analytics-top-info">
-                        <Link to={`/admin/users/${trainee.id}`}>{trainee.name}</Link>
+                        <Link to={`/admin/users/${trainee.id}/performance`}>{trainee.name}</Link>
                         <div className="analytics-meter" role="progressbar" aria-label={`${trainee.name} performance`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={trainee.score ?? 0}>
                           <span style={{ width: `${Math.min(100, trainee.score ?? 0)}%` }} />
                         </div>
@@ -491,7 +496,7 @@ function AdminDashboard() {
                   {data.modules_requiring_attention.map((module) => (
                     <article key={module.id}>
                       <div className="analytics-module-title"><h3>{module.title}</h3><span className="analytics-status-label">{module.classification}</span></div>
-                      <p>Score: {percentage(module.score)} · {module.below_target_count ?? 0} trainees below target ({percentage(module.below_target_percent)})</p>
+                      <p>Score: {percentage(module.score)} · {module.below_target_count === null ? 'Not enough training data yet' : `${pluralCount(module.below_target_count, 'trainee')} below target (${percentage(module.below_target_percent)})`}</p>
                       <p>Incorrect answers: {percentage(module.incorrect_rate)}</p>
                       <p className="muted">{module.recommended_action}</p>
                       <Link className="analytics-action-link" to={`/admin/scenarios/modules/${module.id}`}>Review Questions</Link>
@@ -510,7 +515,7 @@ function AdminDashboard() {
               <dl className="analytics-system-list">
                 <div><dt>Database</dt><dd>{data.system.database}</dd></div>
                 <div><dt>Cache read check</dt><dd>{data.system.cache}</dd></div>
-                <div><dt>Last updated</dt><dd>{data.system.last_updated_at ? new Date(data.system.last_updated_at).toLocaleString() : 'No activity recorded'}</dd></div>
+                <div><dt>Last updated</dt><dd>{data.generated_at ? new Date(data.generated_at).toLocaleString() : 'Unavailable'}</dd></div>
               </dl>
             </section>
           </div>

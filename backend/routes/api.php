@@ -97,6 +97,10 @@ Route::prefix('v1')->group(function () {
             Route::get('summary', SummaryController::class);
             Route::get('analytics', AnalyticsController::class);
             Route::get('analytics/overview', AdminOverviewController::class);
+            Route::get('analytics/trainees-needing-support', [AdminOverviewController::class, 'traineesNeedingSupport']);
+            Route::get('analytics/trainees/{user}/performance', [AdminOverviewController::class, 'traineePerformance']);
+            Route::get('analytics/question-difficulty', [AdminOverviewController::class, 'questionDifficulty']);
+            Route::get('analytics/question-difficulty/{scenario}', [AdminOverviewController::class, 'scenarioDifficulty']);
             Route::get('audit-logs', [AuditLogController::class, 'index']);
             Route::get('modules', [AdminModuleController::class, 'index']);
             Route::post('modules', [AdminModuleController::class, 'store']);

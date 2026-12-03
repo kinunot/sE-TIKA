@@ -101,6 +101,7 @@ class AdminAnalyticsOverviewTest extends TestCase
             ->assertJsonPath('stats.attempts.value', 8)
             ->assertJsonPath('stats.average_performance.value', 50)
             ->assertJsonPath('stats.certificates_earned.value', 1)
+            ->assertJsonPath('generated_at', '2026-03-10T12:00:00+00:00')
             ->assertJsonPath('modules.0.title', 'Ethics')
             ->assertJsonPath('modules.0.published_scenarios', 2)
             ->assertJsonPath('modules.0.answers', 7)
@@ -111,6 +112,8 @@ class AdminAnalyticsOverviewTest extends TestCase
             ->assertJsonPath('modules.0.below_target_percent', 100)
             ->assertJsonPath('modules.0.classification', 'Requires attention')
             ->assertJsonPath('modules.0.enough_data', true)
+            ->assertJsonPath('domains.0.is_highest', false)
+            ->assertJsonPath('domains.0.is_lowest', false)
             ->assertJsonPath('trend.6.score', 50)
             ->assertJsonPath('trend.6.answers', 8)
             ->assertJsonPath('distribution.total_trainees', 3)
@@ -126,6 +129,58 @@ class AdminAnalyticsOverviewTest extends TestCase
         $this->assertSame($auditCount, DB::table('audit_logs')->count());
         $this->assertNotContains($admin->id, array_column($response->json('top_performers'), 'id'));
         $this->assertNotContains($admin->id, array_column($response->json('distribution.categories.0.members'), 'id'));
+    }
+
+    public function test_performance_domain_extremes_require_two_modules_and_are_never_the_same_module(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $first = User::factory()->create(['role' => 'trainee', 'is_active' => true]);
+        $second = User::factory()->create(['role' => 'trainee', 'is_active' => true]);
+        $lower = Module::create([
+            'slug' => 'analytics-lower',
+            'title' => 'Lower score',
+            'description' => 'Lower score module',
+            'sort' => 1,
+            'is_active' => true,
+        ]);
+        $higher = Module::create([
+            'slug' => 'analytics-higher',
+            'title' => 'Higher score',
+            'description' => 'Higher score module',
+            'sort' => 2,
+            'is_active' => true,
+        ]);
+        $lowerScenario = $this->makeScenario($lower, 'analytics-lower-scenario', 1, false);
+        $higherScenario = $this->makeScenario($higher, 'analytics-higher-scenario', 1, false);
+
+        foreach ([true, true, false] as $answer) {
+            $this->recordAttempt($first, $lowerScenario, $answer);
+        }
+        foreach ([false, false, false] as $answer) {
+            $this->recordAttempt($second, $lowerScenario, $answer);
+        }
+        foreach ([true, true, true] as $answer) {
+            $this->recordAttempt($first, $higherScenario, $answer);
+        }
+        foreach ([true, true, false] as $answer) {
+            $this->recordAttempt($second, $higherScenario, $answer);
+        }
+
+        $domains = $this->actingAs($admin, 'web')
+            ->getJson('/api/v1/admin/analytics/overview?range=30d')
+            ->assertOk()
+            ->json('domains');
+
+        $this->assertSame('Lower score', $domains[0]['title']);
+        $this->assertFalse($domains[0]['is_highest']);
+        $this->assertTrue($domains[0]['is_lowest']);
+        $this->assertSame('Higher score', $domains[1]['title']);
+        $this->assertTrue($domains[1]['is_highest']);
+        $this->assertFalse($domains[1]['is_lowest']);
+        $this->assertNotSame(
+            array_search(true, array_column($domains, 'is_highest'), true),
+            array_search(true, array_column($domains, 'is_lowest'), true),
+        );
     }
 
     public function test_not_enough_data_is_not_reported_as_zero_percent(): void

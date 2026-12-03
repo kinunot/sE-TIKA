@@ -91,7 +91,10 @@ export default function AdminUserDetail() {
     <div className="admin-page">
       <div className="admin-page-heading">
         <div><span className="admin-eyebrow">Administration</span><h1>Trainee detail</h1></div>
-        <Link className="secondary-btn" to="/admin/users">Back to users</Link>
+        <div className="admin-performance-actions">
+          {id && <Link className="secondary-btn" to={`/admin/users/${id}/performance`}>View performance</Link>}
+          <Link className="secondary-btn" to="/admin/users">Back to users</Link>
+        </div>
       </div>
       {error && <p className="error" role="alert">{error}</p>}
       {!detail ? <p className="muted">Loading trainee…</p> : <>

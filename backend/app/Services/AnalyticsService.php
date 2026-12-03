@@ -44,6 +44,7 @@ class AnalyticsService
 
         return [
             'range' => $range,
+            'generated_at' => $now->copy()->utc()->toIso8601String(),
             'period' => [
                 'from' => $start?->toISOString(),
                 'to' => $now->toISOString(),
@@ -125,6 +126,619 @@ class AnalyticsService
                 ->values(),
             'system' => $this->systemStatus(),
         ];
+    }
+
+    public function traineePerformanceProfile(int $userId, string $range): ?array
+    {
+        $now = Carbon::now();
+        [$start] = $this->periodBounds($range, $now);
+        $thresholds = config('etika.analytics');
+        $user = DB::table('users')
+            ->where('id', $userId)
+            ->where('role', 'trainee')
+            ->first(['id', 'name']);
+
+        if (! $user) {
+            return null;
+        }
+
+        $summary = $this->periodSummary($start, $now, $thresholds, true);
+        $traineeRows = $summary['trainees'];
+        $userSummary = $traineeRows->firstWhere('id', $userId);
+        $overallEnough = $this->hasEnoughOverallData($summary, $thresholds);
+        $overallScore = $overallEnough && $userSummary
+            && (int) $userSummary->answers >= $thresholds['minimum_answers_per_trainee']
+            ? $this->score((int) $userSummary->best_answers, (int) $userSummary->answers)
+            : null;
+        $cohortScores = $traineeRows
+            ->filter(fn ($row) => (int) $row->id !== $userId
+                && (int) $row->answers >= $thresholds['minimum_answers_per_trainee'])
+            ->map(fn ($row) => $this->score((int) $row->best_answers, (int) $row->answers));
+        $cohortAverage = $cohortScores->count() >= $thresholds['minimum_trainees']
+            ? round($cohortScores->avg(), 1)
+            : null;
+
+        $periodModules = $this->moduleTraineeRows($start, $now)->groupBy('module_id');
+        $allTimeModules = $this->moduleTraineeRows(null, $now)->groupBy('module_id');
+        $moduleRows = $this->moduleCatalog()->map(function ($module) use (
+            $periodModules,
+            $allTimeModules,
+            $userId,
+            $thresholds
+        ) {
+            $currentRows = $periodModules->get($module->id, collect());
+            $totalAnswers = (int) $currentRows->sum('answers');
+            $qualified = $currentRows->filter(
+                fn ($row) => (int) $row->answers >= $thresholds['minimum_answers_per_trainee'],
+            );
+            $moduleEnough = $totalAnswers >= $thresholds['minimum_attempts']
+                && $currentRows->count() >= $thresholds['minimum_trainees'];
+            $mine = $currentRows->firstWhere('user_id', $userId);
+            $enough = $moduleEnough && $mine
+                && (int) $mine->answers >= $thresholds['minimum_answers_per_trainee'];
+            $cohortScores = $qualified
+                ->reject(fn ($row) => (int) $row->user_id === $userId)
+                ->map(fn ($row) => $this->score((int) $row->best_answers, (int) $row->answers));
+            $completed = (int) ($allTimeModules->get($module->id, collect())
+                ->firstWhere('user_id', $userId)->completed_scenarios ?? 0);
+
+            return [
+                'id' => (int) $module->id,
+                'title' => $module->title,
+                'score' => $enough ? $this->score((int) $mine->best_answers, (int) $mine->answers) : null,
+                'answers' => (int) ($mine->answers ?? 0),
+                'enough_data' => (bool) $enough,
+                'cohort_score' => $moduleEnough && $cohortScores->count() >= $thresholds['minimum_trainees']
+                    ? round($cohortScores->avg(), 1)
+                    : null,
+                'cohort_trainees' => $cohortScores->count(),
+                'published_scenarios' => (int) $module->published_scenarios,
+                'completed_scenarios' => $completed,
+                'remaining_scenarios' => max(0, (int) $module->published_scenarios - $completed),
+            ];
+        });
+        $measuredModules = $moduleRows->filter(fn ($module) => $module['score'] !== null);
+        $strongest = $measuredModules->sortBy([
+            ['score', 'desc'],
+            ['id', 'asc'],
+        ])->first();
+        $weakest = $measuredModules->sortBy([
+            ['score', 'asc'],
+            ['id', 'desc'],
+        ])->first();
+        $knowledge = $this->knowledgeSummary($userId, $start, $now);
+
+        return [
+            'range' => $range,
+            'generated_at' => $now->copy()->utc()->toIso8601String(),
+            'trainee' => ['id' => (int) $user->id, 'name' => $user->name],
+            'overall_score' => $overallScore,
+            'answers_in_range' => (int) ($userSummary->answers ?? 0),
+            'cohort_average' => $cohortAverage,
+            'cohort_trainees' => $cohortScores->count(),
+            'total_attempts' => (int) $this->eligibleAttempts()->where('users.id', $userId)->count(),
+            'strongest_module' => $strongest['title'] ?? null,
+            'weakest_module' => $weakest['title'] ?? null,
+            'modules' => $moduleRows->values(),
+            'knowledge_checks' => $knowledge,
+            'achievements_earned' => (int) DB::table('user_achievements')->where('user_id', $userId)->count(),
+            'certificates_earned' => (int) DB::table('certificates')->where('user_id', $userId)->count(),
+        ];
+    }
+
+    public function traineesNeedingSupport(
+        string $range,
+        ?int $moduleId = null,
+        ?string $reason = null,
+        bool $notStarted = false,
+        int $page = 1,
+        int $perPage = 25
+    ): array {
+        $now = Carbon::now();
+        [$start] = $this->periodBounds($range, $now);
+        $thresholds = config('etika.analytics');
+        $summary = $this->periodSummary($start, $now, $thresholds, true);
+        $overallEnough = $this->hasEnoughOverallData($summary, $thresholds);
+        $periodByUser = $summary['trainees']->keyBy('id');
+        $allAttempts = $this->eligibleAttempts()
+            ->selectRaw('users.id, COUNT(*) as attempts, MIN(attempts.created_at) as started_at, MAX(attempts.created_at) as last_attempt_at')
+            ->groupBy('users.id')
+            ->get()
+            ->keyBy('id');
+        $rangeModules = $this->moduleTraineeRows($start, $now);
+        $allModules = $this->moduleTraineeRows(null, $now);
+        $rangeModulesByUser = $rangeModules->groupBy('user_id');
+        $allModulesByUser = $allModules->groupBy('user_id');
+        $moduleAggregates = $rangeModules->groupBy('module_id')->map(fn ($rows) => [
+            'answers' => (int) $rows->sum('answers'),
+            'trainees' => $rows->count(),
+        ]);
+        $moduleCatalog = $this->moduleCatalog();
+        $moduleById = $moduleCatalog->keyBy('id');
+        $lastKnowledgeActivity = DB::table('knowledge_results')
+            ->join('users', 'users.id', '=', 'knowledge_results.user_id')
+            ->where('users.role', 'trainee')
+            ->whereNotNull('knowledge_results.completed_at')
+            ->selectRaw('users.id as user_id, MAX(knowledge_results.completed_at) as last_activity_at')
+            ->groupBy('users.id')
+            ->get()
+            ->keyBy('user_id');
+        $totalPublishedScenarios = (int) DB::table('scenarios')
+            ->join('modules', 'modules.id', '=', 'scenarios.module_id')
+            ->where('modules.is_active', true)
+            ->where('scenarios.draft', false)
+            ->count();
+        $notStartedCount = (int) DB::table('users')
+            ->where('role', 'trainee')
+            ->whereNotIn('id', $allAttempts->keys()->all())
+            ->count();
+        $users = DB::table('users')->where('role', 'trainee')->orderBy('name')->get(['id', 'name']);
+        $notStartedOnly = $notStarted
+            ? $users->filter(fn ($user) => ! $allAttempts->has($user->id))
+            : collect();
+        $rows = [];
+
+        if ($notStarted) {
+            foreach ($notStartedOnly as $user) {
+                $rows[] = [
+                    'id' => (int) $user->id,
+                    'name' => $user->name,
+                    'overall_score' => null,
+                    'weakest_module' => null,
+                    'unsuccessful_attempts' => 0,
+                    'completion_percent' => null,
+                    'last_activity_at' => null,
+                    'reasons' => [],
+                    'not_started' => true,
+                ];
+            }
+        } else {
+            foreach ($users as $user) {
+                $attempts = $allAttempts->get($user->id);
+                if (! $attempts) {
+                    continue;
+                }
+
+                $userModules = $rangeModulesByUser->get($user->id, collect());
+                $allUserModules = $allModulesByUser->get($user->id, collect());
+                $current = $periodByUser->get($user->id);
+                $hasOverallScore = $overallEnough && $current
+                    && (int) $current->answers >= $thresholds['minimum_answers_per_trainee'];
+                $score = $hasOverallScore
+                    ? $this->score((int) $current->best_answers, (int) $current->answers)
+                    : null;
+                $moduleScores = [];
+                $lowModules = [];
+                foreach ($userModules as $moduleRow) {
+                    $aggregate = $moduleAggregates->get($moduleRow->module_id);
+                    $moduleEnough = $aggregate
+                        && $aggregate['answers'] >= $thresholds['minimum_attempts']
+                        && $aggregate['trainees'] >= $thresholds['minimum_trainees']
+                        && (int) $moduleRow->answers >= $thresholds['minimum_answers_per_trainee'];
+                    if ($moduleEnough) {
+                        $moduleScore = $this->score((int) $moduleRow->best_answers, (int) $moduleRow->answers);
+                        $moduleScores[] = ['title' => $moduleRow->module_title, 'score' => $moduleScore];
+                        if ($moduleScore < $thresholds['needs_improvement']) {
+                            $lowModules[] = (int) $moduleRow->module_id;
+                        }
+                    }
+                }
+                usort($moduleScores, fn ($left, $right) => $left['score'] <=> $right['score']);
+                $weakestModule = $moduleScores[0]['title'] ?? null;
+                $moduleForFilter = $moduleId === null
+                    ? null
+                    : $userModules->firstWhere('module_id', $moduleId);
+                if ($moduleId !== null && ! $allUserModules->contains('module_id', $moduleId)) {
+                    continue;
+                }
+
+                $unsuccessfulAttempts = $moduleId !== null
+                    ? (int) ($moduleForFilter->unsuccessful_answers ?? 0)
+                    : (int) ($current ? (int) $current->answers - (int) $current->best_answers : 0);
+                $reasons = [];
+                if ($score !== null && $score < $thresholds['needs_improvement']) {
+                    $reasons[] = ['key' => 'overall_below_threshold', 'label' => 'Overall score below guidance threshold'];
+                }
+                if (\count($lowModules) >= 2) {
+                    $reasons[] = ['key' => 'multiple_modules_below_threshold', 'label' => 'Below threshold in two or more modules'];
+                }
+                if ($unsuccessfulAttempts >= $thresholds['repeated_non_best_practice_answers']) {
+                    $reasons[] = ['key' => 'repeated_non_best_practice', 'label' => 'Repeated non-best-practice answers'];
+                }
+
+                $startedAt = Carbon::parse($attempts->started_at);
+                $completionRows = $moduleId === null ? $allUserModules : $allUserModules->where('module_id', $moduleId);
+                $completedScenarios = (int) $completionRows->sum('completed_scenarios');
+                $completionScenarioCount = $moduleId === null
+                    ? $totalPublishedScenarios
+                    : (int) ($moduleById->get($moduleId)->published_scenarios ?? 0);
+                $completionPercent = $completionScenarioCount > 0
+                    ? round($completedScenarios * 100 / $completionScenarioCount, 1)
+                    : null;
+                if ($startedAt->lessThanOrEqualTo($now->copy()->subDays($thresholds['low_completion_days']))
+                    && $completionPercent !== null
+                    && $completionPercent < $thresholds['low_completion_percent']) {
+                    $reasons[] = ['key' => 'low_completion', 'label' => 'Training completion remains below guidance'];
+                }
+
+                $knowledgeActivity = $lastKnowledgeActivity->get($user->id)?->last_activity_at;
+                $lastActivityAt = collect([$attempts->last_attempt_at, $knowledgeActivity])
+                    ->filter()
+                    ->map(fn ($value) => Carbon::parse($value))
+                    ->sortDesc()
+                    ->first();
+                if ($lastActivityAt && $lastActivityAt->lessThanOrEqualTo(
+                    $now->copy()->subDays($thresholds['inactive_days']),
+                )) {
+                    $reasons[] = ['key' => 'inactive', 'label' => 'No recent training activity'];
+                }
+
+                if ($reason !== null && ! collect($reasons)->contains('key', $reason)) {
+                    continue;
+                }
+                if ($reasons === []) {
+                    continue;
+                }
+
+                $rows[] = [
+                    'id' => (int) $user->id,
+                    'name' => $user->name,
+                    'overall_score' => $score,
+                    'weakest_module' => $weakestModule,
+                    'unsuccessful_attempts' => $unsuccessfulAttempts,
+                    'completion_percent' => $completionPercent,
+                    'last_activity_at' => $lastActivityAt?->copy()->utc()->toIso8601String(),
+                    'reasons' => $reasons,
+                    'not_started' => false,
+                ];
+            }
+        }
+
+        $total = \count($rows);
+        $lastPage = max(1, (int) ceil($total / $perPage));
+
+        return [
+            'range' => $range,
+            'filters' => ['module_id' => $moduleId, 'reason' => $reason, 'not_started' => $notStarted],
+            'thresholds' => [
+                'needs_improvement' => $thresholds['needs_improvement'],
+                'repeated_non_best_practice_answers' => $thresholds['repeated_non_best_practice_answers'],
+                'low_completion_days' => $thresholds['low_completion_days'],
+                'low_completion_percent' => $thresholds['low_completion_percent'],
+                'inactive_days' => $thresholds['inactive_days'],
+            ],
+            'not_started_count' => $notStartedCount,
+            'modules' => $moduleCatalog->map(fn ($module) => [
+                'id' => (int) $module->id,
+                'title' => $module->title,
+            ])->values(),
+            'data' => \array_slice($rows, ($page - 1) * $perPage, $perPage),
+            'total' => $total,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+        ];
+    }
+
+    public function questionDifficulty(
+        string $range,
+        ?int $moduleId = null,
+        ?string $level = null,
+        string $sort = 'other_rate_desc',
+        int $page = 1,
+        int $perPage = 25
+    ): array {
+        $now = Carbon::now();
+        [$start] = $this->periodBounds($range, $now);
+        $scenarioQuery = DB::table('scenarios')
+            ->join('modules', 'modules.id', '=', 'scenarios.module_id')
+            ->when($moduleId !== null, fn ($query) => $query->where('modules.id', $moduleId))
+            ->when($level !== null, fn ($query) => $query->where('scenarios.level', $level))
+            ->orderBy('modules.sort')
+            ->orderBy('scenarios.sort')
+            ->select([
+                'scenarios.id',
+                'scenarios.module_id',
+                'modules.title as module_title',
+                'scenarios.title',
+                'scenarios.level',
+                'scenarios.situation',
+                'scenarios.recommended_summary',
+                'scenarios.draft',
+            ]);
+        $scenarios = $scenarioQuery->get();
+        $scenarioIds = $scenarios->pluck('id')->all();
+        $summaryByScenario = $this->questionSummary($start, $now, $scenarioIds)->keyBy('scenario_id');
+        $optionCounts = $this->questionOptionCounts($start, $now, $scenarioIds)->groupBy('scenario_id');
+        $optionDefinitions = DB::table('scenario_options')
+            ->whereIn('scenario_id', $scenarioIds)
+            ->orderBy('sort')
+            ->orderBy('id')
+            ->get(['id', 'scenario_id', 'label', 'is_best_practice'])
+            ->groupBy('scenario_id');
+        $minimumAnswers = (int) config('etika.analytics.minimum_answers_per_question', 5);
+        $rows = $scenarios->map(function ($scenario) use (
+            $summaryByScenario,
+            $optionCounts,
+            $optionDefinitions,
+            $minimumAnswers
+        ) {
+            $summary = $summaryByScenario->get($scenario->id);
+            $answers = (int) ($summary->answers ?? 0);
+            $best = (int) ($summary->best_answers ?? 0);
+            $other = $answers - $best;
+            $enough = $answers >= $minimumAnswers;
+
+            return [
+                'id' => (int) $scenario->id,
+                'title' => $scenario->title,
+                'module_id' => (int) $scenario->module_id,
+                'module' => $scenario->module_title,
+                'level' => $scenario->level,
+                'draft' => (bool) $scenario->draft,
+                'answers' => $answers,
+                'best_practice_count' => $best,
+                'other_answer_count' => $other,
+                'best_practice_percent' => $enough ? round($best * 100 / $answers, 1) : null,
+                'other_answer_percent' => $enough ? round($other * 100 / $answers, 1) : null,
+                'enough_data' => $enough,
+                'snapshot_wording_differs_count' => (int) ($summary->snapshot_differences ?? 0),
+                'options' => $this->formatOptionDistribution(
+                    $optionDefinitions->get($scenario->id, collect()),
+                    $optionCounts->get($scenario->id, collect()),
+                    $answers,
+                ),
+            ];
+        });
+        $rows = match ($sort) {
+            'other_rate_asc' => $rows->sortBy(fn ($row) => $row['other_answer_percent'] ?? -1),
+            'answers_desc' => $rows->sortByDesc('answers'),
+            'title_asc' => $rows->sortBy('title'),
+            default => $rows->sortBy(fn ($row) => $row['other_answer_percent'] ?? -1, SORT_REGULAR, true),
+        };
+        $rows = $rows->values();
+        $total = $rows->count();
+
+        return [
+            'range' => $range,
+            'minimum_answers' => $minimumAnswers,
+            'modules' => DB::table('modules')->orderBy('sort')->get(['id', 'title'])->map(fn ($module) => [
+                'id' => (int) $module->id,
+                'title' => $module->title,
+            ])->values(),
+            'data' => $rows->forPage($page, $perPage)->values(),
+            'total' => $total,
+            'current_page' => $page,
+            'last_page' => max(1, (int) ceil($total / $perPage)),
+        ];
+    }
+
+    public function scenarioDifficultyDetail(int $scenarioId, string $range): ?array
+    {
+        $now = Carbon::now();
+        [$start] = $this->periodBounds($range, $now);
+        $scenario = DB::table('scenarios')
+            ->join('modules', 'modules.id', '=', 'scenarios.module_id')
+            ->where('scenarios.id', $scenarioId)
+            ->first([
+                'scenarios.id',
+                'scenarios.module_id',
+                'modules.title as module_title',
+                'scenarios.title',
+                'scenarios.situation',
+                'scenarios.recommended_summary',
+                'scenarios.level',
+            ]);
+        if (! $scenario) {
+            return null;
+        }
+
+        $summary = $this->questionSummary($start, $now, [$scenarioId])->first();
+        $answers = (int) ($summary->answers ?? 0);
+        $best = (int) ($summary->best_answers ?? 0);
+        $optionRows = DB::table('scenario_options')
+            ->where('scenario_id', $scenarioId)
+            ->orderBy('sort')
+            ->orderBy('id')
+            ->get(['id', 'label', 'is_best_practice', 'outcome_text', 'principle']);
+        $distribution = $this->formatOptionDistribution(
+            $optionRows,
+            $this->questionOptionCounts($start, $now, [$scenarioId]),
+            $answers,
+            true,
+        );
+        $optionsById = $distribution->keyBy('option_id');
+        $minimumAnswers = (int) config('etika.analytics.minimum_answers_per_question', 5);
+
+        return [
+            'id' => (int) $scenario->id,
+            'module_id' => (int) $scenario->module_id,
+            'module' => $scenario->module_title,
+            'title' => $scenario->title,
+            'situation' => $scenario->situation,
+            'recommended_summary' => $scenario->recommended_summary,
+            'level' => $scenario->level,
+            'answers' => $answers,
+            'best_practice_count' => $best,
+            'other_answer_count' => $answers - $best,
+            'best_practice_percent' => $answers >= $minimumAnswers ? round($best * 100 / $answers, 1) : null,
+            'other_answer_percent' => $answers >= $minimumAnswers ? round(($answers - $best) * 100 / $answers, 1) : null,
+            'enough_data' => $answers >= $minimumAnswers,
+            'snapshot_wording_differs_count' => (int) ($summary->snapshot_differences ?? 0),
+            'options' => $optionRows->map(function ($option) use ($optionsById) {
+                $counts = $optionsById->get($option->id);
+
+                return [
+                    'option_id' => (int) $option->id,
+                    'label' => $option->label,
+                    'is_best_practice' => (bool) $option->is_best_practice,
+                    'outcome_text' => $option->outcome_text,
+                    'principle' => $option->principle,
+                    'answers' => (int) ($counts['answers'] ?? 0),
+                    'percent' => $counts['percent'] ?? null,
+                ];
+            })->values(),
+            'editor_url' => '/admin/scenarios/'.$scenarioId.'/edit',
+        ];
+    }
+
+    private function moduleTraineeRows(?Carbon $start, Carbon $end): Collection
+    {
+        return $this->applyPeriod(
+            $this->eligibleAttempts()
+                ->join('modules', 'modules.id', '=', 'scenarios.module_id')
+                ->where('modules.is_active', true),
+            'attempts.created_at',
+            $start,
+            $end,
+        )
+            ->selectRaw(
+                'modules.id as module_id, modules.title as module_title, users.id as user_id, users.name, '
+                .'COUNT(*) as answers, '
+                .'SUM(CASE WHEN attempts.is_best_practice = 1 THEN 1 ELSE 0 END) as best_answers, '
+                .'SUM(CASE WHEN attempts.is_best_practice = 0 THEN 1 ELSE 0 END) as unsuccessful_answers, '
+                .'COUNT(DISTINCT CASE WHEN scenarios.draft = 0 THEN scenarios.id END) as completed_scenarios',
+            )
+            ->groupBy('modules.id', 'modules.title', 'users.id', 'users.name')
+            ->get();
+    }
+
+    private function moduleCatalog(): Collection
+    {
+        return DB::table('modules')
+            ->leftJoinSub(
+                DB::table('scenarios')
+                    ->selectRaw('module_id, COUNT(*) as published_scenarios')
+                    ->where('draft', false)
+                    ->groupBy('module_id'),
+                'published',
+                'published.module_id',
+                '=',
+                'modules.id',
+            )
+            ->where('modules.is_active', true)
+            ->orderBy('modules.sort')
+            ->get([
+                'modules.id',
+                'modules.title',
+                'published.published_scenarios',
+            ]);
+    }
+
+    private function knowledgeSummary(int $userId, ?Carbon $start, Carbon $end): array
+    {
+        $summary = $this->applyPeriod(
+            DB::table('knowledge_results')
+                ->where('user_id', $userId)
+                ->whereNotNull('completed_at')
+                ->where('total', '>', 0),
+            'completed_at',
+            $start,
+            $end,
+        )
+            ->selectRaw(
+                'COUNT(*) as completed, '
+                .'SUM(CASE WHEN score * 100 >= total * 80 THEN 1 ELSE 0 END) as passed, '
+                .'AVG(score * 100.0 / total) as average_percent',
+            )
+            ->first();
+
+        return [
+            'completed' => (int) ($summary->completed ?? 0),
+            'passed' => (int) ($summary->passed ?? 0),
+            'average_percent' => $summary->average_percent === null
+                ? null
+                : round((float) $summary->average_percent, 1),
+        ];
+    }
+
+    private function questionSummary(?Carbon $start, Carbon $end, array $scenarioIds): Collection
+    {
+        $driver = DB::connection()->getDriverName();
+        $wordingDiffers = $driver === 'sqlite'
+            ? 'attempts.option_label_snapshot COLLATE BINARY <> scenario_options.label COLLATE BINARY'
+            : 'BINARY attempts.option_label_snapshot <> BINARY scenario_options.label';
+
+        return $this->applyPeriod(
+            $this->eligibleAttempts()
+                ->join('scenario_options', function ($join) {
+                    $join->on('scenario_options.id', '=', 'attempts.scenario_option_id')
+                        ->on('scenario_options.scenario_id', '=', 'scenarios.id');
+                })
+                ->whereIn('scenarios.id', $scenarioIds),
+            'attempts.created_at',
+            $start,
+            $end,
+        )
+            ->selectRaw(
+                'scenarios.id as scenario_id, COUNT(*) as answers, '
+                .'SUM(CASE WHEN attempts.is_best_practice = 1 THEN 1 ELSE 0 END) as best_answers, '
+                ."SUM(CASE WHEN attempts.option_label_snapshot IS NOT NULL AND {$wordingDiffers} THEN 1 ELSE 0 END) as snapshot_differences",
+            )
+            ->groupBy('scenarios.id')
+            ->get();
+    }
+
+    private function questionOptionCounts(?Carbon $start, Carbon $end, array $scenarioIds): Collection
+    {
+        return $this->applyPeriod(
+            $this->eligibleAttempts()
+                ->join('scenario_options', function ($join) {
+                    $join->on('scenario_options.id', '=', 'attempts.scenario_option_id')
+                        ->on('scenario_options.scenario_id', '=', 'scenarios.id');
+                })
+                ->whereIn('scenarios.id', $scenarioIds),
+            'attempts.created_at',
+            $start,
+            $end,
+        )
+            ->selectRaw(
+                'scenarios.id as scenario_id, scenario_options.id as option_id, scenario_options.label, '
+                .'scenario_options.is_best_practice, scenario_options.outcome_text, scenario_options.principle, '
+                .'COUNT(*) as answers',
+            )
+            ->groupBy(
+                'scenarios.id',
+                'scenario_options.id',
+                'scenario_options.label',
+                'scenario_options.is_best_practice',
+                'scenario_options.outcome_text',
+                'scenario_options.principle',
+            )
+            ->get();
+    }
+
+    private function formatOptionDistribution(
+        Collection $definitions,
+        Collection $counts,
+        int $totalAnswers,
+        bool $includeDetails = false
+    ): Collection {
+        $minimumAnswers = (int) config('etika.analytics.minimum_answers_per_question', 5);
+        $countsByOption = $counts->keyBy('option_id');
+
+        return $definitions->map(function ($option) use (
+            $countsByOption,
+            $totalAnswers,
+            $minimumAnswers,
+            $includeDetails
+        ) {
+            $answers = (int) ($countsByOption->get($option->id)->answers ?? 0);
+            $result = [
+                'option_id' => (int) $option->id,
+                'label' => $option->label,
+                'is_best_practice' => (bool) $option->is_best_practice,
+                'answers' => $answers,
+                'percent' => $totalAnswers >= $minimumAnswers && $totalAnswers > 0
+                    ? round($answers * 100 / $totalAnswers, 1)
+                    : null,
+            ];
+            if ($includeDetails) {
+                $result['outcome_text'] = $option->outcome_text;
+                $result['principle'] = $option->principle;
+            }
+
+            return $result;
+        })->values();
     }
 
     private function periodBounds(string $range, Carbon $now): array
@@ -429,9 +1043,16 @@ class AnalyticsService
 
     private function performanceDomains(Collection $modules): array
     {
-        $measured = $modules->filter(fn (array $module) => $module['score'] !== null);
-        $highest = $measured->sortByDesc('score')->first();
-        $lowest = $measured->sortBy('score')->first();
+        $measured = $modules
+            ->filter(fn (array $module) => $module['enough_data'] && $module['score'] !== null)
+            ->sortBy([
+                ['score', 'desc'],
+                ['id', 'asc'],
+            ])
+            ->values();
+        $hasExtremes = $measured->count() >= 2;
+        $highest = $hasExtremes ? $measured->first() : null;
+        $lowest = $hasExtremes ? $measured->last() : null;
 
         return $modules->map(fn (array $module) => [
             'module_id' => $module['id'],
@@ -441,8 +1062,8 @@ class AnalyticsService
             'trainees' => $module['trainees'],
             'completion' => $module['completion'],
             'classification' => $module['classification'],
-            'is_highest' => $highest && $highest['id'] === $module['id'],
-            'is_lowest' => $lowest && $lowest['id'] === $module['id'],
+            'is_highest' => $highest !== null && $highest['id'] === $module['id'],
+            'is_lowest' => $lowest !== null && $lowest['id'] === $module['id'],
         ])->values()->all();
     }
 
