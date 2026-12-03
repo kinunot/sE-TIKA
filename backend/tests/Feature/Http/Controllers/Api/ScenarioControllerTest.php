@@ -7,6 +7,7 @@ use App\Models\Module;
 use App\Models\Scenario;
 use App\Models\ScenarioOption;
 use App\Models\User;
+use Database\Seeders\KnowledgeSeeder;
 use Database\Seeders\ModuleSeeder;
 use Database\Seeders\ScenarioSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -69,6 +70,106 @@ class ScenarioControllerTest extends TestCase
         $response->assertUnprocessable()
             ->assertJsonPath('errors.option_id.0', 'The selected option id is invalid.');
         $this->assertDatabaseCount('attempts', 0);
+    }
+
+    public function test_retired_option_with_a_visible_sort_is_not_shown_or_accepted(): void
+    {
+        $fixture = $this->makeScenarioFixture();
+        $fixture['fourth']->update(['retired_at' => now()]);
+        $replacement = ScenarioOption::create([
+            'scenario_id' => $fixture['scenario']->id,
+            'label' => 'Replacement fourth option',
+            'is_best_practice' => false,
+            'outcome_text' => 'Replacement outcome',
+            'principle' => 'Accountability',
+            'sort' => 4,
+        ]);
+
+        $this->actingAs($fixture['user'], 'web')
+            ->getJson("/api/v1/scenarios/{$fixture['scenario']->slug}")
+            ->assertOk()
+            ->assertJsonCount(4, 'options')
+            ->assertJsonMissing(['label' => $fixture['fourth']->label])
+            ->assertJsonFragment(['id' => $replacement->id, 'label' => $replacement->label]);
+
+        $this->postJson("/api/v1/scenarios/{$fixture['scenario']->slug}/answer", [
+            'option_id' => $fixture['fourth']->id,
+        ])->assertUnprocessable();
+        $this->postJson("/api/v1/scenarios/{$fixture['scenario']->slug}/answer", [
+            'option_id' => $replacement->id,
+        ])->assertOk();
+    }
+
+    public function test_records_resolve_retired_options_without_snapshots(): void
+    {
+        $fixture = $this->makeScenarioFixture();
+        Attempt::create([
+            'user_id' => $fixture['user']->id,
+            'scenario_id' => $fixture['scenario']->id,
+            'scenario_option_id' => $fixture['retired']->id,
+            'is_best_practice' => false,
+            'is_first_try' => true,
+        ]);
+
+        $this->actingAs($fixture['user'], 'web')
+            ->getJson('/api/v1/records')
+            ->assertOk()
+            ->assertJsonPath('attempts.0.option_label', $fixture['retired']->label)
+            ->assertJsonPath('attempts.0.outcome', $fixture['retired']->outcome_text)
+            ->assertJsonPath('attempts.0.first_try_best', false);
+    }
+
+    public function test_insert_missing_seeders_leave_retired_scenario_options_unchanged(): void
+    {
+        $module = Module::create([
+            'slug' => 'integrity',
+            'title' => 'Integrity',
+            'description' => 'Integrity module.',
+            'sort' => 1,
+        ]);
+        $scenario = Scenario::create([
+            'module_id' => $module->id,
+            'slug' => 'int-01',
+            'number' => 1,
+            'title' => 'Integrity scenario',
+            'summary' => 'Summary.',
+            'situation' => 'Situation.',
+            'level' => 'foundation',
+            'recommended_summary' => 'Recommendation.',
+            'sort' => 1,
+            'draft' => true,
+        ]);
+        foreach (range(1, 3) as $position) {
+            $scenario->options()->create([
+                'label' => "Active option {$position}",
+                'is_best_practice' => $position === 1,
+                'outcome_text' => "Active outcome {$position}",
+                'principle' => 'Integrity',
+                'sort' => $position,
+            ]);
+        }
+        $retired = $scenario->options()->create([
+            'label' => 'Retired content preserved',
+            'is_best_practice' => false,
+            'outcome_text' => 'Historical outcome.',
+            'principle' => 'Historical principle.',
+            'sort' => 255,
+            'retired_at' => now(),
+        ]);
+
+        app(ModuleSeeder::class)->run();
+        app(ScenarioSeeder::class)->run();
+        app(KnowledgeSeeder::class)->run();
+
+        $this->assertDatabaseHas('scenario_options', [
+            'id' => $retired->id,
+            'scenario_id' => $scenario->id,
+            'label' => 'Retired content preserved',
+            'sort' => 255,
+        ]);
+        $this->assertNotNull($retired->fresh()->retired_at);
+        $this->assertSame(4, $scenario->options()->count());
+        $this->assertSame(3, $scenario->activeOptions()->count());
     }
 
     public function test_seeder_hides_a_retired_option_without_deleting_its_attempt(): void
@@ -227,7 +328,7 @@ class ScenarioControllerTest extends TestCase
             2 => ['Correct option', true, 'Correct outcome'],
             3 => ['Third option', false, 'Third outcome'],
             4 => ['Fourth option', false, 'Fourth outcome'],
-            255 => ['Retired option', false, 'Retired outcome'],
+            255 => ['Retired option', true, 'Retired outcome'],
         ] as $position => [$label, $isBestPractice, $outcome]) {
             $options[$position] = ScenarioOption::create([
                 'scenario_id' => $scenario->id,
@@ -236,6 +337,7 @@ class ScenarioControllerTest extends TestCase
                 'outcome_text' => $outcome,
                 'principle' => $isBestPractice ? 'Integrity' : 'Accountability',
                 'sort' => $position,
+                'retired_at' => $position === 255 ? now() : null,
             ]);
         }
 

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\ScenarioOption;
 use Carbon\Carbon;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
@@ -449,8 +450,10 @@ class AnalyticsService
         $scenarioIds = $scenarios->pluck('id')->all();
         $summaryByScenario = $this->questionSummary($start, $now, $scenarioIds)->keyBy('scenario_id');
         $optionCounts = $this->questionOptionCounts($start, $now, $scenarioIds)->groupBy('scenario_id');
-        $optionDefinitions = DB::table('scenario_options')
+        $optionDefinitions = ScenarioOption::query()
+            ->active()
             ->whereIn('scenario_id', $scenarioIds)
+            ->whereBetween('sort', [1, 4])
             ->orderBy('sort')
             ->orderBy('id')
             ->get(['id', 'scenario_id', 'label', 'is_best_practice'])
@@ -467,6 +470,18 @@ class AnalyticsService
             $best = (int) ($summary->best_answers ?? 0);
             $other = $answers - $best;
             $enough = $answers >= $minimumAnswers;
+            $definitions = $optionDefinitions->get($scenario->id, collect());
+            $counts = $optionCounts->get($scenario->id, collect());
+            $options = $this->formatOptionDistribution($definitions, $counts, $answers);
+            $retiredOption = $this->retiredOptionDistribution(
+                $options,
+                $counts,
+                $answers,
+                $minimumAnswers,
+            );
+            if ($retiredOption !== null) {
+                $options->push($retiredOption);
+            }
 
             return [
                 'id' => (int) $scenario->id,
@@ -482,11 +497,7 @@ class AnalyticsService
                 'other_answer_percent' => $enough ? round($other * 100 / $answers, 1) : null,
                 'enough_data' => $enough,
                 'snapshot_wording_differs_count' => (int) ($summary->snapshot_differences ?? 0),
-                'options' => $this->formatOptionDistribution(
-                    $optionDefinitions->get($scenario->id, collect()),
-                    $optionCounts->get($scenario->id, collect()),
-                    $answers,
-                ),
+                'options' => $options,
             ];
         });
         $rows = match ($sort) {
@@ -535,19 +546,28 @@ class AnalyticsService
         $summary = $this->questionSummary($start, $now, [$scenarioId])->first();
         $answers = (int) ($summary->answers ?? 0);
         $best = (int) ($summary->best_answers ?? 0);
-        $optionRows = DB::table('scenario_options')
+        $optionRows = ScenarioOption::query()
+            ->active()
             ->where('scenario_id', $scenarioId)
+            ->whereBetween('sort', [1, 4])
             ->orderBy('sort')
             ->orderBy('id')
             ->get(['id', 'label', 'is_best_practice', 'outcome_text', 'principle']);
-        $distribution = $this->formatOptionDistribution(
-            $optionRows,
-            $this->questionOptionCounts($start, $now, [$scenarioId]),
-            $answers,
-            true,
-        );
-        $optionsById = $distribution->keyBy('option_id');
         $minimumAnswers = (int) config('etika.analytics.minimum_answers_per_question', 5);
+        $counts = $this->questionOptionCounts($start, $now, [$scenarioId]);
+        $distribution = $this->formatOptionDistribution($optionRows, $counts, $answers, true);
+        $retiredOption = $this->retiredOptionDistribution(
+            $distribution,
+            $counts,
+            $answers,
+            $minimumAnswers,
+        );
+        if ($retiredOption !== null) {
+            $distribution->push($retiredOption + [
+                'outcome_text' => null,
+                'principle' => null,
+            ]);
+        }
 
         return [
             'id' => (int) $scenario->id,
@@ -564,19 +584,7 @@ class AnalyticsService
             'other_answer_percent' => $answers >= $minimumAnswers ? round(($answers - $best) * 100 / $answers, 1) : null,
             'enough_data' => $answers >= $minimumAnswers,
             'snapshot_wording_differs_count' => (int) ($summary->snapshot_differences ?? 0),
-            'options' => $optionRows->map(function ($option) use ($optionsById) {
-                $counts = $optionsById->get($option->id);
-
-                return [
-                    'option_id' => (int) $option->id,
-                    'label' => $option->label,
-                    'is_best_practice' => (bool) $option->is_best_practice,
-                    'outcome_text' => $option->outcome_text,
-                    'principle' => $option->principle,
-                    'answers' => (int) ($counts['answers'] ?? 0),
-                    'percent' => $counts['percent'] ?? null,
-                ];
-            })->values(),
+            'options' => $distribution->values(),
             'editor_url' => '/admin/scenarios/'.$scenarioId.'/edit',
         ];
     }
@@ -692,18 +700,11 @@ class AnalyticsService
             $end,
         )
             ->selectRaw(
-                'scenarios.id as scenario_id, scenario_options.id as option_id, scenario_options.label, '
-                .'scenario_options.is_best_practice, scenario_options.outcome_text, scenario_options.principle, '
-                .'COUNT(*) as answers',
+                'scenarios.id as scenario_id, scenario_options.id as option_id, COUNT(*) as answers, '
+                .'SUM(CASE WHEN attempts.is_best_practice = 1 THEN 1 ELSE 0 END) as best_practice_answers, '
+                .'SUM(CASE WHEN attempts.is_best_practice = 0 THEN 1 ELSE 0 END) as other_answers',
             )
-            ->groupBy(
-                'scenarios.id',
-                'scenario_options.id',
-                'scenario_options.label',
-                'scenario_options.is_best_practice',
-                'scenario_options.outcome_text',
-                'scenario_options.principle',
-            )
+            ->groupBy('scenarios.id', 'scenario_options.id')
             ->get();
     }
 
@@ -722,12 +723,15 @@ class AnalyticsService
             $minimumAnswers,
             $includeDetails
         ) {
-            $answers = (int) ($countsByOption->get($option->id)->answers ?? 0);
+            $optionCounts = $countsByOption->get($option->id);
+            $answers = (int) ($optionCounts->answers ?? 0);
             $result = [
                 'option_id' => (int) $option->id,
                 'label' => $option->label,
                 'is_best_practice' => (bool) $option->is_best_practice,
                 'answers' => $answers,
+                'best_practice_answers' => (int) ($optionCounts->best_practice_answers ?? 0),
+                'other_answers' => (int) ($optionCounts->other_answers ?? 0),
                 'percent' => $totalAnswers >= $minimumAnswers && $totalAnswers > 0
                     ? round($answers * 100 / $totalAnswers, 1)
                     : null,
@@ -739,6 +743,37 @@ class AnalyticsService
 
             return $result;
         })->values();
+    }
+
+    private function retiredOptionDistribution(
+        Collection $activeOptions,
+        Collection $counts,
+        int $totalAnswers,
+        int $minimumAnswers
+    ): ?array {
+        $activeOptionIds = $activeOptions
+            ->pluck('option_id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+        $retiredRows = $counts->reject(fn ($row) => \in_array((int) $row->option_id, $activeOptionIds, true));
+        $retiredAnswers = (int) $retiredRows->sum(fn ($row) => (int) $row->answers);
+
+        if ($retiredAnswers === 0) {
+            return null;
+        }
+
+        return [
+            'option_id' => 'retired',
+            'label' => 'Retired option',
+            'is_best_practice' => false,
+            'answers' => $retiredAnswers,
+            'best_practice_answers' => (int) $retiredRows->sum(fn ($row) => (int) $row->best_practice_answers),
+            'other_answers' => (int) $retiredRows->sum(fn ($row) => (int) $row->other_answers),
+            'percent' => $totalAnswers >= $minimumAnswers && $totalAnswers > 0
+                ? round($retiredAnswers * 100 / $totalAnswers, 1)
+                : null,
+            'retired' => true,
+        ];
     }
 
     private function periodBounds(string $range, Carbon $now): array

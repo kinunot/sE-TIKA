@@ -25,7 +25,10 @@ class ScenarioController extends Controller
 
         $scenarios = Scenario::query()
             ->with('module')
-            ->withCount(['options', 'attempts'])
+            ->withCount([
+                'activeOptions as options_count' => fn ($query) => $query->whereBetween('sort', [1, 4]),
+                'attempts',
+            ])
             ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search) {
                 $query->where('title', 'like', "%{$search}%")->orWhere('slug', 'like', "%{$search}%");
             }))
@@ -42,6 +45,7 @@ class ScenarioController extends Controller
     public function optionLabels()
     {
         return ScenarioOption::query()
+            ->active()
             ->with('scenario:id,title')
             ->whereBetween('sort', [1, 4])
             ->get(['id', 'scenario_id', 'label'])
@@ -113,7 +117,7 @@ class ScenarioController extends Controller
                 ]);
             }
 
-            $after = $this->auditValues($scenario->fresh('options'));
+            $after = $this->auditValues($scenario->fresh('activeOptions'));
             $audit->record(
                 $request,
                 'scenario.created',
@@ -125,7 +129,8 @@ class ScenarioController extends Controller
             return $scenario;
         });
 
-        $scenario->load(['module', 'options'])->makeVisible('draft');
+        $this->loadEditorOptions($scenario);
+        $scenario->makeVisible('draft');
         $this->exposeOptionFields($scenario);
 
         return response()->json($scenario, 201);
@@ -133,7 +138,8 @@ class ScenarioController extends Controller
 
     public function show(Scenario $scenario)
     {
-        $scenario->load(['module', 'options'])->makeVisible('draft');
+        $this->loadEditorOptions($scenario);
+        $scenario->makeVisible('draft');
         $this->exposeOptionFields($scenario);
 
         return $scenario;
@@ -172,7 +178,7 @@ class ScenarioController extends Controller
 
         DB::transaction(function () use ($scenario, $data, $request, $audit) {
             $scenario = Scenario::whereKey($scenario->id)->lockForUpdate()->firstOrFail();
-            $before = $this->auditValues($scenario->fresh('options'));
+            $before = $this->auditValues($scenario->fresh('activeOptions'));
             $updates = collect($data)->except('options')->all();
             foreach (['title', 'summary', 'situation', 'recommended_summary'] as $field) {
                 if (isset($updates[$field])) {
@@ -182,7 +188,7 @@ class ScenarioController extends Controller
             $scenario->update($updates);
             if (isset($data['options'])) {
                 foreach ($data['options'] as $index => $option) {
-                    $scenarioOption = ScenarioOption::query()
+                    $scenarioOption = ScenarioOption::active()
                         ->where('scenario_id', $scenario->id)
                         ->where('sort', $index + 1)
                         ->first();
@@ -200,7 +206,7 @@ class ScenarioController extends Controller
                 }
             }
 
-            $scenario->refresh()->load('options');
+            $scenario->refresh()->load('activeOptions');
             if (! $scenario->draft) {
                 $this->assertPublishable($scenario);
             }
@@ -217,7 +223,9 @@ class ScenarioController extends Controller
             );
         });
 
-        $scenario = $scenario->fresh(['module', 'options'])->makeVisible('draft');
+        $scenario = $scenario->fresh(['module']);
+        $this->loadEditorOptions($scenario);
+        $scenario->makeVisible('draft');
         $this->exposeOptionFields($scenario);
 
         return $scenario;
@@ -227,7 +235,7 @@ class ScenarioController extends Controller
     {
         $result = DB::transaction(function () use ($request, $scenario, $audit) {
             $scenario = Scenario::whereKey($scenario->id)->lockForUpdate()->firstOrFail();
-            $before = $this->auditValues($scenario->fresh('options'));
+            $before = $this->auditValues($scenario->fresh('activeOptions'));
 
             if (Attempt::where('scenario_id', $scenario->id)->exists()) {
                 $scenario->update(['draft' => true]);
@@ -236,7 +244,7 @@ class ScenarioController extends Controller
                     'scenario.archived',
                     'scenario',
                     $scenario->id,
-                    $audit->diff($before, $this->auditValues($scenario->fresh('options')), ['draft']),
+                    $audit->diff($before, $this->auditValues($scenario->fresh('activeOptions')), ['draft']),
                 );
 
                 return false;
@@ -283,7 +291,7 @@ class ScenarioController extends Controller
             }
         }
 
-        $options = $scenario->options->whereBetween('sort', [1, 4])->values();
+        $options = $scenario->activeOptions()->whereBetween('sort', [1, 4])->get();
         if ($options->count() !== 4) {
             throw ValidationException::withMessages(['options' => 'A published scenario must have exactly four options.']);
         }
@@ -323,7 +331,7 @@ class ScenarioController extends Controller
             'recommended_summary' => $scenario->recommended_summary,
             'sort' => (int) $scenario->sort,
             'draft' => (bool) $scenario->draft,
-            'options' => $scenario->options->whereBetween('sort', [1, 4])->values()
+            'options' => $scenario->activeOptions()->whereBetween('sort', [1, 4])->get()
                 ->map(fn (ScenarioOption $option) => [
                     'label' => $option->label,
                     'outcome_text' => $option->outcome_text,
@@ -347,5 +355,14 @@ class ScenarioController extends Controller
             'outcome_text',
             'principle',
         ]));
+    }
+
+    private function loadEditorOptions(Scenario $scenario): void
+    {
+        $scenario->load('module');
+        $scenario->setRelation(
+            'options',
+            $scenario->activeOptions()->whereBetween('sort', [1, 4])->get(),
+        );
     }
 }

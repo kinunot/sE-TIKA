@@ -255,7 +255,7 @@ class AdminAnalyticsInsightsTest extends TestCase
             ->assertJsonPath('data.0.not_started', true);
     }
 
-    public function test_question_difficulty_aggregates_four_options_and_enforces_five_answer_minimum(): void
+    public function test_question_difficulty_aggregates_active_options_and_retired_answers(): void
     {
         $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
         $trainee = User::factory()->create(['role' => 'trainee', 'is_active' => true]);
@@ -263,13 +263,31 @@ class AdminAnalyticsInsightsTest extends TestCase
         $scenario = $this->makeScenario($module, 'difficulty-scenario', 1);
         $underMinimum = $this->makeScenario($module, 'difficulty-under-minimum', 2);
         $options = ScenarioOption::query()->where('scenario_id', $scenario->id)->orderBy('sort')->get();
+        $retired = ScenarioOption::create([
+            'scenario_id' => $scenario->id,
+            'label' => 'Retired option wording',
+            'is_best_practice' => true,
+            'outcome_text' => 'Retired outcome.',
+            'principle' => 'Retired principle',
+            'sort' => 255,
+            'retired_at' => now(),
+        ]);
+        ScenarioOption::create([
+            'scenario_id' => $underMinimum->id,
+            'label' => 'Unanswered retired option',
+            'is_best_practice' => false,
+            'outcome_text' => 'No selected answer.',
+            'principle' => null,
+            'sort' => 255,
+            'retired_at' => now(),
+        ]);
 
         $this->recordSelectedOption($trainee, $scenario, $options[0], 'Previous best wording');
         $this->recordSelectedOption($trainee, $scenario, $options[0]);
         $this->recordSelectedOption($trainee, $scenario, $options[1]);
         $this->recordSelectedOption($trainee, $scenario, $options[1]);
         $this->recordSelectedOption($trainee, $scenario, $options[2]);
-        $this->recordSelectedOption($trainee, $scenario, $options[3]);
+        $this->recordSelectedOption($trainee, $scenario, $retired, null, false);
         for ($answer = 0; $answer < 4; $answer++) {
             $this->recordAnswer($trainee, $underMinimum, $answer === 0);
         }
@@ -290,13 +308,20 @@ class AdminAnalyticsInsightsTest extends TestCase
             ->assertJsonPath('data.0.snapshot_wording_differs_count', 1)
             ->assertJsonPath('data.0.options.0.answers', 2)
             ->assertJsonPath('data.0.options.0.percent', 33.3)
-            ->assertJsonPath('data.0.options.3.answers', 1)
-            ->assertJsonPath('data.0.options.3.percent', 16.7)
+            ->assertJsonPath('data.0.options.3.answers', 0)
+            ->assertJsonPath('data.0.options.4.label', 'Retired option')
+            ->assertJsonPath('data.0.options.4.retired', true)
+            ->assertJsonPath('data.0.options.4.is_best_practice', false)
+            ->assertJsonPath('data.0.options.4.answers', 1)
+            ->assertJsonPath('data.0.options.4.best_practice_answers', 0)
+            ->assertJsonPath('data.0.options.4.other_answers', 1)
+            ->assertJsonPath('data.0.options.4.percent', 16.7)
             ->assertJsonPath('data.1.answers', 4)
             ->assertJsonPath('data.1.enough_data', false)
             ->assertJsonPath('data.1.other_answer_percent', null);
 
-        $this->assertCount(4, $list->json('data.0.options'));
+        $this->assertCount(5, $list->json('data.0.options'));
+        $this->assertCount(4, $list->json('data.1.options'));
         $detail = $this->getJson('/api/v1/admin/analytics/question-difficulty/'.$scenario->id.'?range=30d')
             ->assertOk()
             ->assertJsonPath('answers', 6)
@@ -305,11 +330,20 @@ class AdminAnalyticsInsightsTest extends TestCase
             ->assertJsonPath('options.0.option_id', $options[0]->id)
             ->assertJsonPath('options.0.answers', 2)
             ->assertJsonPath('options.0.percent', 33.3)
-            ->assertJsonPath('options.3.answers', 1)
+            ->assertJsonPath('options.3.answers', 0)
+            ->assertJsonPath('options.4.option_id', 'retired')
+            ->assertJsonPath('options.4.answers', 1)
+            ->assertJsonPath('options.4.best_practice_answers', 0)
+            ->assertJsonPath('options.4.other_answers', 1)
+            ->assertJsonPath('options.4.percent', 16.7)
             ->assertJsonPath('options.0.outcome_text', 'Outcome for option 0')
             ->assertJsonPath('editor_url', '/admin/scenarios/'.$scenario->id.'/edit');
 
-        $this->assertCount(4, $detail->json('options'));
+        $this->assertCount(5, $detail->json('options'));
+        $this->assertSame(
+            6,
+            array_sum(array_column($list->json('data.0.options'), 'answers')),
+        );
         $this->assertSame($module->id, $list->json('data.0.module_id'));
         $this->assertSame($attemptCount, Attempt::count());
         $this->assertSame($auditCount, AuditLog::count());
@@ -347,7 +381,7 @@ class AdminAnalyticsInsightsTest extends TestCase
                 'is_best_practice' => $index === 0,
                 'outcome_text' => 'Outcome for option '.$index,
                 'principle' => 'Principle '.$index,
-                'sort' => $index,
+                'sort' => $index + 1,
             ]);
         }
 
@@ -367,13 +401,14 @@ class AdminAnalyticsInsightsTest extends TestCase
         User $user,
         Scenario $scenario,
         ScenarioOption $option,
-        ?string $snapshot = null
+        ?string $snapshot = null,
+        ?bool $storedBestPractice = null,
     ): void {
         Attempt::create([
             'user_id' => $user->id,
             'scenario_id' => $scenario->id,
             'scenario_option_id' => $option->id,
-            'is_best_practice' => $option->is_best_practice,
+            'is_best_practice' => $storedBestPractice ?? $option->is_best_practice,
             'is_first_try' => true,
             'option_label_snapshot' => $snapshot ?? $option->label,
             'created_at' => now(),

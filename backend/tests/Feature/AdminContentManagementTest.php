@@ -289,6 +289,63 @@ class AdminContentManagementTest extends TestCase
         $this->assertDatabaseHas('attempts', ['scenario_id' => $scenarioId]);
     }
 
+    public function test_editor_uses_active_options_for_load_save_publish_and_duplicate_checks(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $module = $this->makeModule();
+        $scenario = $this->makeScenario($module);
+        $retired = $scenario->activeOptions()->where('sort', 4)->firstOrFail();
+        $retired->update([
+            'label' => 'Retired-only label',
+            'is_best_practice' => true,
+            'retired_at' => now(),
+        ]);
+        $replacement = $scenario->options()->create([
+            'label' => 'Replacement fourth option',
+            'is_best_practice' => false,
+            'outcome_text' => 'Replacement outcome.',
+            'principle' => 'Integrity',
+            'sort' => 4,
+        ]);
+        $hiddenExtra = $scenario->options()->create([
+            'label' => 'Hidden legacy extra',
+            'is_best_practice' => false,
+            'outcome_text' => 'Legacy outcome.',
+            'principle' => 'Integrity',
+            'sort' => 255,
+        ]);
+
+        $this->actingAs($admin, 'web');
+        $this->getJson('/api/v1/admin/scenarios/'.$scenario->id)
+            ->assertOk()
+            ->assertJsonCount(4, 'options')
+            ->assertJsonMissing(['label' => 'Retired-only label'])
+            ->assertJsonPath('options.3.id', $replacement->id);
+
+        $labels = $this->getJson('/api/v1/admin/scenario-option-labels')
+            ->assertOk()
+            ->json();
+        $this->assertNotContains('Retired-only label', collect($labels)->pluck('label')->all());
+        $this->assertNotContains('Hidden legacy extra', collect($labels)->pluck('label')->all());
+
+        $payload = $this->scenarioPayload($module->id);
+        $payload['options'][3]['label'] = 'Saved active fourth option';
+        $this->patchJson('/api/v1/admin/scenarios/'.$scenario->id, [
+            'options' => $payload['options'],
+            'draft' => false,
+        ])->assertOk()
+            ->assertJsonPath('draft', false)
+            ->assertJsonCount(4, 'options')
+            ->assertJsonPath('options.3.label', 'Saved active fourth option');
+
+        $this->assertSame('Retired-only label', $retired->fresh()->label);
+        $this->assertNotNull($retired->fresh()->retired_at);
+        $this->assertTrue($retired->fresh()->is_best_practice);
+        $this->assertSame('Saved active fourth option', $replacement->fresh()->label);
+        $this->assertSame('Hidden legacy extra', $hiddenExtra->fresh()->label);
+        $this->assertSame(4, $scenario->activeOptions()->whereBetween('sort', [1, 4])->count());
+    }
+
     public function test_api_hides_unexpected_exception_details_from_admin_forms(): void
     {
         Log::spy();

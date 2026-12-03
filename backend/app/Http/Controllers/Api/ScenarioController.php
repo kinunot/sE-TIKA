@@ -21,7 +21,7 @@ class ScenarioController extends Controller
             ($scenario->draft || ! $scenario->module->is_active) && $request->user()->role !== 'admin',
             404,
         );
-        $options = $scenario->options()
+        $options = $scenario->activeOptions()
             ->whereBetween('sort', [1, 4])
             ->get()
             ->shuffle()
@@ -58,6 +58,7 @@ class ScenarioController extends Controller
                 'required', 'integer',
                 Rule::exists('scenario_options', 'id')
                     ->where('scenario_id', $scenario->id)
+                    ->whereNull('retired_at')
                     ->whereIn('sort', [1, 2, 3, 4]),
             ],
         ]);
@@ -70,7 +71,10 @@ class ScenarioController extends Controller
                 ($scenario->draft || ! $module->is_active) && $user->role !== 'admin',
                 404,
             );
-            $option = ScenarioOption::findOrFail($data['option_id']);
+            $option = ScenarioOption::active()
+                ->where('scenario_id', $scenario->id)
+                ->whereBetween('sort', [1, 4])
+                ->findOrFail($data['option_id']);
 
             $isFirstTry = ! Attempt::where('user_id', $user->id)
                 ->where('scenario_id', $scenario->id)->exists();
@@ -89,7 +93,7 @@ class ScenarioController extends Controller
 
             $achievements->evaluate($user);
 
-            $best = $scenario->options()
+            $best = $scenario->activeOptions()
                 ->whereBetween('sort', [1, 4])
                 ->where('is_best_practice', true)
                 ->first();

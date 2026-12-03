@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property int $id
@@ -30,12 +31,17 @@ class Scenario extends Model
         return $this->belongsTo(Module::class);
     }
 
-    public function options()
+    public function options(): HasMany
     {
         return $this->hasMany(ScenarioOption::class)->orderBy('sort');
     }
 
-    public function attempts()
+    public function activeOptions(): HasMany
+    {
+        return $this->hasMany(ScenarioOption::class)->active()->orderBy('sort');
+    }
+
+    public function attempts(): HasMany
     {
         return $this->hasMany(Attempt::class);
     }

@@ -3,11 +3,14 @@ import { Link } from 'react-router-dom'
 import { api, errorMessage } from '../../lib/api'
 
 type DifficultyOption = {
-  option_id: number
+  option_id: number | 'retired'
   label: string
   is_best_practice: boolean
   answers: number
+  best_practice_answers: number
+  other_answers: number
   percent: number | null
+  retired?: boolean
 }
 type DifficultyRow = {
   id: number
@@ -48,7 +51,7 @@ type ScenarioDetail = {
   other_answer_percent: number | null
   enough_data: boolean
   snapshot_wording_differs_count: number
-  options: (DifficultyOption & { outcome_text: string; principle: string | null })[]
+  options: (DifficultyOption & { outcome_text: string | null; principle: string | null })[]
   editor_url: string
 }
 
@@ -205,7 +208,13 @@ export default function AdminQuestionDifficulty() {
                           <li key={option.option_id}>
                             <span>{option.label}</span>
                             <span>{option.answers} · {percentage(option.percent)}</span>
-                            {option.is_best_practice && <small>Best-practice answer</small>}
+                            {option.retired
+                              ? (
+                                <small className="retired-option-label">
+                                  Retired option · {option.best_practice_answers} historically scored best-practice, {option.other_answers} other
+                                </small>
+                              )
+                              : option.is_best_practice && <small>Best-practice answer</small>}
                           </li>
                         ))}
                       </ul>
@@ -244,16 +253,22 @@ export default function AdminQuestionDifficulty() {
               </dl>
               <ol className="admin-question-options">
                 {detail.options.map((option) => (
-                  <li key={option.option_id} className={option.is_best_practice ? 'best-practice' : undefined}>
+                  <li key={option.option_id} className={option.retired ? 'retired' : option.is_best_practice ? 'best-practice' : undefined}>
                     <div className="admin-question-option-heading">
                       <strong>{option.label}</strong>
+                      {option.retired && <span className="admin-chip orange">Retired option</span>}
                       {option.is_best_practice && <span className="admin-chip green">Best-practice answer</span>}
                       <span>{option.answers} answers · {percentage(option.percent)}</span>
                     </div>
+                    {option.retired && (
+                      <p className="muted">
+                        Historical scoring: {option.best_practice_answers} best-practice, {option.other_answers} other.
+                      </p>
+                    )}
                     <div className="analytics-meter" role="progressbar" aria-label={`${option.label} answer distribution`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={option.percent ?? undefined}>
                       {option.percent !== null && <span style={{ width: `${option.percent}%` }} />}
                     </div>
-                    <p>{option.outcome_text}</p>
+                    {option.outcome_text && <p>{option.outcome_text}</p>}
                     {option.principle && <p className="muted">{option.principle}</p>}
                   </li>
                 ))}

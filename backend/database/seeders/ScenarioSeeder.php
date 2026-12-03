@@ -56,7 +56,7 @@ class ScenarioSeeder extends Seeder
                             'outcome_text' => $o['outcome'],
                             'principle' => $o['principle'] ?? null,
                         ];
-                        $option = $scenario->options()->where('sort', $position)->first();
+                        $option = $scenario->activeOptions()->where('sort', $position)->first();
 
                         if ($option && $overwrite && $position === 4
                             && DB::table('attempts')->where('scenario_option_id', $option->getKey())->exists()) {
@@ -69,12 +69,15 @@ class ScenarioSeeder extends Seeder
                                 $option->update($optionValues);
                             }
                         } else {
+                            if ($scenario->options()->whereNotNull('retired_at')->exists()) {
+                                continue;
+                            }
                             $scenario->options()->create($optionValues + ['sort' => $position]);
                         }
                     }
 
                     if ($overwrite) {
-                        $scenario->options()
+                        $scenario->activeOptions()
                             ->where('sort', '>', count($s['options']))
                             ->update(['sort' => 255]);
                     }
