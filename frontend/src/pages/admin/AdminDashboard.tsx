@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../../lib/api'
+import Icon from '../../components/Icon'
 
 type Summary = {
   trainees: number; active_trainees: number; scenarios: number; attempts: number
@@ -11,6 +12,7 @@ type Summary = {
 export default function AdminDashboard() {
   const [data, setData] = useState<Summary | null>(null)
   const [analytics, setAnalytics] = useState<any>(null)
+  const [dateRange, setDateRange] = useState('30d')
 
   useEffect(() => {
     api.get('/admin/summary').then((r) => setData(r.data))
@@ -30,8 +32,23 @@ export default function AdminDashboard() {
 
   return (
     <div className="admin-page">
-      <div className="admin-page-heading">
-        <div><span className="admin-eyebrow">Administrator</span><h1>Dashboard</h1></div>
+      <div className="admin-dashboard-heading">
+        <div>
+          <span className="admin-eyebrow">ADMINISTRATOR</span>
+          <h1>Dashboard</h1>
+          <p className="admin-dashboard-subtitle">Comprehensive analytics and insights for the E-TIKA Police Training System.</p>
+        </div>
+        <label className="admin-date-range" htmlFor="dashboard-date-range">
+          <Icon name="calendar" size={18} />
+          <span className="sr-only">Dashboard date range</span>
+          <select id="dashboard-date-range" value={dateRange} onChange={(event) => setDateRange(event.target.value)}>
+            <option value="7d">Last 7 days</option>
+            <option value="30d">Last 30 days</option>
+            <option value="90d">Last 90 days</option>
+            <option value="12m">Last 12 months</option>
+            <option value="all">All time</option>
+          </select>
+        </label>
       </div>
       <div className="admin-stats">
         {cards.map(([label, value]) => <article className="admin-stat" key={String(label)}><span>{label}</span><strong>{value}</strong></article>)}

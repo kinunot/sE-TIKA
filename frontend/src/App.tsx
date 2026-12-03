@@ -30,6 +30,8 @@ import AdminScenarioEditor from './pages/admin/AdminScenarioEditor'
 import AdminAuditLog from './pages/admin/AdminAuditLog'
 import AdminFeedback from './pages/admin/AdminFeedback'
 import AdminUserDetail from './pages/admin/AdminUserDetail'
+import AdminRecords from './pages/admin/AdminRecords'
+import AdminAchievements from './pages/admin/AdminAchievements'
 
 export default function App() {
   return (
@@ -47,6 +49,8 @@ export default function App() {
           <Route path="/admin/users/:id" element={<AdminUserDetail />} />
           <Route path="/admin/feedback" element={<AdminFeedback />} />
           <Route path="/admin/feedback/:id" element={<AdminFeedback />} />
+          <Route path="/admin/records" element={<AdminRecords />} />
+          <Route path="/admin/achievements" element={<AdminAchievements />} />
           <Route path="/admin/modules" element={<Navigate to="/admin/scenarios" replace />} />
           <Route path="/admin/scenarios/modules/:moduleId" element={<AdminModuleScenarios />} />
           <Route path="/admin/scenarios/new" element={<AdminScenarioEditor />} />

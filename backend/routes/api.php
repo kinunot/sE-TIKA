@@ -2,13 +2,17 @@
 
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AchievementController;
+use App\Http\Controllers\Api\Admin\AchievementController as AdminAchievementController;
 use App\Http\Controllers\Api\Admin\AnalyticsController;
 use App\Http\Controllers\Api\Admin\AuditLogController;
 use App\Http\Controllers\Api\Admin\FeedbackController as AdminFeedbackController;
 use App\Http\Controllers\Api\Admin\KnowledgeController as AdminKnowledgeController;
 use App\Http\Controllers\Api\Admin\ModuleController as AdminModuleController;
+use App\Http\Controllers\Api\Admin\NotificationController as AdminNotificationController;
+use App\Http\Controllers\Api\Admin\RecordController as AdminRecordController;
 use App\Http\Controllers\Api\Admin\ReflectionController as AdminReflectionController;
 use App\Http\Controllers\Api\Admin\ScenarioController as AdminScenarioController;
+use App\Http\Controllers\Api\Admin\SearchController as AdminSearchController;
 use App\Http\Controllers\Api\Admin\SettingsController;
 use App\Http\Controllers\Api\Admin\SummaryController;
 use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
@@ -86,6 +90,9 @@ Route::prefix('v1')->group(function () {
         Route::post('feedback', [FeedbackController::class, 'store'])->middleware('throttle:5,1');
 
         Route::middleware('can:admin')->prefix('admin')->group(function () {
+            Route::get('search', AdminSearchController::class);
+            Route::get('notifications', [AdminNotificationController::class, 'index']);
+            Route::post('notifications/read', [AdminNotificationController::class, 'markAllRead']);
             Route::get('summary', SummaryController::class);
             Route::get('analytics', AnalyticsController::class);
             Route::get('audit-logs', [AuditLogController::class, 'index']);
@@ -97,6 +104,9 @@ Route::prefix('v1')->group(function () {
             Route::get('users/{user}', [AdminUserController::class, 'show']);
             Route::patch('users/{user}', [AdminUserController::class, 'update']);
             Route::post('users/{user}/reset-password', [AdminUserController::class, 'resetPassword']);
+            Route::get('records', [AdminRecordController::class, 'index']);
+            Route::get('records/{attempt}', [AdminRecordController::class, 'show']);
+            Route::get('achievements', [AdminAchievementController::class, 'index']);
             Route::get('feedback', [AdminFeedbackController::class, 'index']);
             Route::get('feedback/{feedback}', [AdminFeedbackController::class, 'show']);
             Route::patch('feedback/{feedback}', [AdminFeedbackController::class, 'update']);

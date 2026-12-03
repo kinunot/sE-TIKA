@@ -32,14 +32,14 @@ class AdminAuthorizationTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_individual_attempt_and_achievement_admin_views_are_not_exposed(): void
+    public function test_admin_can_access_read_only_training_records_and_achievements_views(): void
     {
         $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
 
         $this->actingAs($admin, 'web')
             ->getJson('/api/v1/admin/records')
-            ->assertNotFound();
-        $this->getJson('/api/v1/admin/achievements')->assertNotFound();
+            ->assertOk();
+        $this->getJson('/api/v1/admin/achievements')->assertOk();
     }
 
     public function test_admin_can_list_and_create_trainees(): void

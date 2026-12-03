@@ -64,6 +64,9 @@ class AdminContentManagementTest extends TestCase
             ['GET', '/api/v1/admin/users/'.$trainee->id],
             ['PATCH', '/api/v1/admin/users/'.$trainee->id],
             ['POST', '/api/v1/admin/users/'.$trainee->id.'/reset-password'],
+            ['GET', '/api/v1/admin/records'],
+            ['GET', '/api/v1/admin/records/'.$attempt->id],
+            ['GET', '/api/v1/admin/achievements'],
             ['GET', '/api/v1/admin/scenarios'],
             ['POST', '/api/v1/admin/scenarios'],
             ['GET', '/api/v1/admin/scenario-option-labels'],
@@ -155,7 +158,10 @@ class AdminContentManagementTest extends TestCase
             ->assertJsonPath('attempts.0.outcome', 'The record is clear.')
             ->assertJsonPath('attempts.0.principle', 'Accountability');
 
-        $this->actingAs($admin, 'web')->getJson('/api/v1/admin/records')->assertNotFound();
+        $this->actingAs($admin, 'web')->getJson('/api/v1/admin/records')
+            ->assertOk()
+            ->assertJsonPath('data.0.scenario_title_snapshot', 'Ethical decision')
+            ->assertJsonPath('data.0.option_label_snapshot', 'Document and report');
 
         $this->deleteJson('/api/v1/admin/scenarios/'.$scenarioId)
             ->assertOk()
@@ -496,7 +502,7 @@ class AdminContentManagementTest extends TestCase
         ]);
     }
 
-    public function test_admin_has_no_attempt_or_achievement_routes(): void
+    public function test_admin_training_records_and_achievements_are_read_only(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $attempt = Attempt::create([
@@ -508,11 +514,11 @@ class AdminContentManagementTest extends TestCase
         ]);
         $this->actingAs($admin, 'web');
 
-        $this->getJson('/api/v1/admin/records')->assertNotFound();
-        $this->getJson('/api/v1/admin/records/'.$attempt->id)->assertNotFound();
-        $this->patchJson('/api/v1/admin/records/'.$attempt->id, ['is_best_practice' => false])->assertNotFound();
-        $this->deleteJson('/api/v1/admin/records/'.$attempt->id)->assertNotFound();
-        $this->getJson('/api/v1/admin/achievements')->assertNotFound();
+        $this->getJson('/api/v1/admin/records')->assertOk();
+        $this->getJson('/api/v1/admin/records/'.$attempt->id)->assertOk();
+        $this->patchJson('/api/v1/admin/records/'.$attempt->id, ['is_best_practice' => false])->assertMethodNotAllowed();
+        $this->deleteJson('/api/v1/admin/records/'.$attempt->id)->assertMethodNotAllowed();
+        $this->getJson('/api/v1/admin/achievements')->assertOk();
         $this->patchJson('/api/v1/admin/achievements/1', ['key' => 'changed'])->assertNotFound();
         $this->deleteJson('/api/v1/admin/achievements/1')->assertNotFound();
         $this->assertDatabaseHas('attempts', ['id' => $attempt->id, 'is_best_practice' => true]);

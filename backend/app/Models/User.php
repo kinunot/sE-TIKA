@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Mail;
  * @property string $role
  * @property Carbon|null $email_verified_at
  * @property Carbon|null $last_login_at
+ * @property Carbon|null $admin_notifications_seen_at
  * @property Carbon|null $privacy_consented_at
  * @property string|null $privacy_notice_version
  * @property string|null $locale
@@ -48,6 +49,7 @@ class User extends Authenticatable
             'privacy_consented_at' => 'datetime',
             'is_active' => 'boolean',
             'must_change_password' => 'boolean',
+            'admin_notifications_seen_at' => 'datetime',
         ];
     }
 
