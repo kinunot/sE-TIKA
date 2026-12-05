@@ -9,6 +9,8 @@ type ModalProps = {
   onClose: () => void
   dirty?: boolean
   maxWidth?: number
+  initialFocus?: 'first' | 'title'
+  className?: string
 }
 
 export default function Modal({
@@ -18,6 +20,8 @@ export default function Modal({
   onClose,
   dirty = false,
   maxWidth = 560,
+  initialFocus = 'first',
+  className = '',
 }: ModalProps) {
   const titleId = useId()
   const dialogRef = useRef<HTMLElement>(null)
@@ -34,16 +38,29 @@ export default function Modal({
       ? document.activeElement
       : null
     const previousBodyOverflow = document.body.style.overflow
+    const scrollContainers = Array.from(
+      document.querySelectorAll<HTMLElement>('.main, .admin-main, .auth-page'),
+    ).map((element) => ({
+      element,
+      overflowY: element.style.overflowY,
+      scrollTop: element.scrollTop,
+    }))
+
     document.body.style.overflow = 'hidden'
+    scrollContainers.forEach(({ element }) => {
+      element.style.overflowY = 'hidden'
+    })
 
     const focusableElements = () => Array.from(
       dialogRef.current?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), .shared-modal-header h2[tabindex="-1"]',
       ) ?? [],
     ).filter((element) => element.getClientRects().length > 0)
 
+    const title = dialogRef.current?.querySelector<HTMLElement>('.shared-modal-header h2')
     const firstFocusable = focusableElements()[0]
-    if (firstFocusable) firstFocusable.focus()
+    if (initialFocus === 'title' && title) title.focus()
+    else if (firstFocusable) firstFocusable.focus()
     else dialogRef.current?.focus()
 
     const requestClose = () => {
@@ -83,10 +100,14 @@ export default function Modal({
     document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.body.style.overflow = previousBodyOverflow
+      scrollContainers.forEach(({ element, overflowY, scrollTop }) => {
+        element.style.overflowY = overflowY
+        element.scrollTop = scrollTop
+      })
       document.removeEventListener('keydown', handleKeyDown)
       if (previouslyFocused?.isConnected) previouslyFocused.focus()
     }
-  }, [])
+  }, [initialFocus])
 
   const requestClose = () => {
     if (dirty && !window.confirm('Discard your unsaved changes?')) return
@@ -102,7 +123,7 @@ export default function Modal({
     >
       <section
         ref={dialogRef}
-        className="shared-modal-dialog"
+        className={`shared-modal-dialog ${className}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -110,7 +131,7 @@ export default function Modal({
         style={{ '--modal-max-width': `${maxWidth}px` } as React.CSSProperties}
       >
         <header className="shared-modal-header">
-          <h2 id={titleId}>{title}</h2>
+          <h2 id={titleId} tabIndex={initialFocus === 'title' ? -1 : undefined}>{title}</h2>
           <button
             type="button"
             className="shared-modal-close"
