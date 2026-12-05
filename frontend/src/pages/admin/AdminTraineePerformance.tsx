@@ -81,7 +81,7 @@ export default function AdminTraineePerformance() {
         </div>
         <div className="admin-performance-actions">
           <label htmlFor="performance-range">Date range
-            <select id="performance-range" value={range} onChange={(event) => setRange(event.target.value)}>
+            <select className="admin-select" id="performance-range" value={range} onChange={(event) => setRange(event.target.value)}>
               {RANGES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
           </label>

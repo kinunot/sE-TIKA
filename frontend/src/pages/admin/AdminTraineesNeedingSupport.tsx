@@ -91,18 +91,18 @@ function SupportList() {
       </div>
       <div className="admin-analytics-filters">
         <label htmlFor="support-range">Range
-          <select id="support-range" value={range} onChange={(event) => updateFilters(() => setRange(event.target.value))}>
+          <select className="admin-select" id="support-range" value={range} onChange={(event) => updateFilters(() => setRange(event.target.value))}>
             {RANGES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
         <label htmlFor="support-module">Module
-          <select id="support-module" value={moduleId} onChange={(event) => updateFilters(() => setModuleId(event.target.value))}>
+          <select className="admin-select" id="support-module" value={moduleId} onChange={(event) => updateFilters(() => setModuleId(event.target.value))}>
             <option value="">All modules</option>
             {data?.modules.map((module) => <option key={module.id} value={module.id}>{module.title}</option>)}
           </select>
         </label>
         <label htmlFor="support-reason">Reason
-          <select id="support-reason" value={reason} onChange={(event) => updateFilters(() => setReason(event.target.value))} disabled={notStarted}>
+          <select className="admin-select" id="support-reason" value={reason} onChange={(event) => updateFilters(() => setReason(event.target.value))} disabled={notStarted}>
             <option value="">All reasons</option>
             {REASONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>

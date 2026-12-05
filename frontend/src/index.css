@@ -845,8 +845,7 @@ textarea { width: 100%; resize: vertical; }
 .admin-panel { margin-bottom:16px; }
 .admin-panel h2 { margin-bottom:16px; }
 .admin-toolbar { display:flex;gap:10px;margin-bottom:16px; }
-.admin-toolbar input,.admin-toolbar select { max-width:360px; }
-.admin-toolbar select { padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--input); }
+.admin-toolbar input,.admin-toolbar .admin-select { max-width:360px; }
 .admin-table-wrap { width:100%;overflow-x:auto; }
 .admin-table-wrap table { width:100%;border-collapse:collapse;min-width:680px; }
 .admin-table-wrap th,.admin-table-wrap td { padding:13px 12px;border-bottom:1px solid var(--border);text-align:left;font-size:14px; }
@@ -932,7 +931,6 @@ textarea { width: 100%; resize: vertical; }
 .admin-modal-form { display:grid;gap:14px; }
 .admin-modal-form label { margin-top:0; }
 .admin-modal-form input:not([type="radio"]),.admin-modal-form select,.admin-modal-form textarea { width:100%;min-width:0; }
-.admin-modal-form select { padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--input);font:inherit; }
 .admin-modal-form .admin-form-grid { gap:14px; }
 .admin-question-option { align-items:flex-end; }
 .admin-question-option > label:first-child { flex:1 1 0;min-width:0; }
@@ -969,6 +967,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible 
   .admin-option-grid { grid-template-columns:minmax(0,1fr); }
   .admin-toolbar { flex-direction:column; }
   .admin-toolbar input,.admin-toolbar select { max-width:none;width:100%; }
+  .admin-toolbar .admin-select { width:100%;max-width:none;flex-basis:auto; }
   .admin-detail-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .admin-module-grid { grid-template-columns:minmax(0,1fr); }
   .admin-module-totals { justify-content:flex-start;flex-wrap:wrap;gap:8px 16px; }
@@ -1063,11 +1062,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible 
 .admin-dashboard-heading h1 { font-size:40px; }
 .admin-dashboard-subtitle { margin:8px 0 0;color:var(--muted);font-size:15px; }
 .admin-dashboard-heading .admin-eyebrow { color:var(--green); }
-.admin-date-range { display:flex;align-items:center;gap:9px;min-width:190px;padding:8px 12px;border:1px solid var(--border);
-  border-radius:12px;background:#fff;color:var(--muted); }
-.admin-date-range select { width:100%;border:0;background:transparent;color:var(--text);font:600 13px var(--sans); }
-.admin-date-range select:focus { outline:0; }
-.admin-date-range:focus-within { outline:2px solid var(--teal-3);outline-offset:2px; }
+.admin-date-range { display:flex;align-items:center;gap:9px;min-width:190px;color:var(--muted); }
 #change-password { scroll-margin-top:24px; }
 
 @media (max-width: 1050px) {
@@ -1255,13 +1250,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible 
 .admin-analytics-tabs button { flex:0 0 auto;padding:10px 15px;border:1px solid var(--border);border-radius:999px;
   background:#fff;color:var(--text);font:600 13px var(--sans); }
 .admin-analytics-tabs button[aria-selected="true"] { border-color:var(--green);background:var(--green-bg);color:var(--green); }
-.admin-analytics-tabs button:focus-visible,.admin-analytics-filters select:focus-visible,
-.admin-analytics-filters input:focus-visible,.admin-performance-actions select:focus-visible,
+.admin-analytics-tabs button:focus-visible,.admin-analytics-filters input:focus-visible,
 .admin-question-detail button:focus-visible { outline:2px solid var(--teal-3);outline-offset:2px; }
 .admin-analytics-filters { display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:0 0 18px; }
 .admin-analytics-filters label,.admin-performance-actions label { display:grid;gap:5px;color:var(--muted);font-size:12px;font-weight:650; }
-.admin-analytics-filters select,.admin-performance-actions select { min-width:145px;padding:10px 12px;border:1px solid var(--border);
-  border-radius:10px;background:var(--input);color:var(--text);font:500 13px var(--sans); }
+.admin-analytics-filters .admin-select,.admin-performance-actions .admin-select { min-width:145px; }
 .admin-not-started-filter { display:flex!important;grid-auto-flow:column;align-items:center;gap:8px!important;min-height:40px; }
 .admin-not-started-filter input { width:18px;height:18px;margin:0;accent-color:var(--green); }
 .admin-reason-chips { display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none; }
@@ -1309,6 +1302,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible 
 .admin-question-option-heading > span:last-child { margin-left:auto;color:var(--muted);font-size:11px; }
 .admin-question-options li > p { margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.5; }
 .admin-question-recommendation { padding:12px;border-radius:10px;background:var(--input);font-size:13px;line-height:1.5; }
+.admin-select { display:block;width:100%;max-width:100%;min-width:0;height:auto;min-height:50px;padding:16px 48px 16px 16px;
+  appearance:none;border:1px solid var(--border);border-radius:14px;background-color:var(--input);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%235d6865' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;background-size:16px;color:var(--text);font:inherit; }
+.admin-select:required:invalid { color:var(--muted); }
+.admin-select option { color:var(--text);background:var(--input); }
+.admin-select:required:invalid option[value=""] { color:var(--muted); }
+.admin-select:hover:not(:disabled),.admin-page input:not([type="radio"]):not([type="checkbox"]):hover:not(:disabled),
+.admin-page textarea:hover:not(:disabled) { border-color:var(--teal-3); }
+.admin-select:focus-visible { outline:2px solid var(--teal-3);outline-offset:1px; }
+.admin-select:disabled { background-color:#f0efeb;color:var(--muted);cursor:not-allowed; }
+.admin-select[aria-invalid="true"],.admin-page input[aria-invalid="true"],.admin-page textarea[aria-invalid="true"] { border-color:var(--danger); }
+.admin-toolbar .admin-select { width:auto;flex:0 1 240px; }
+.admin-filters .admin-select { width:100%;flex:0 0 auto; }
+.admin-date-range .admin-select { width:0;min-width:0;flex:1 1 0; }
+.admin-scenario-details-grid { align-items:start;row-gap:12px; }
+.admin-scenario-details-grid > label { margin-top:0; }
 
 @media (max-width: 760px) {
   .admin-performance-summary,.admin-performance-summary.secondary { grid-template-columns:repeat(2,minmax(0,1fr)); }

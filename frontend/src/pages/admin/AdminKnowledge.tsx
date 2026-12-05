@@ -133,7 +133,7 @@ export default function AdminKnowledge() {
       >
         <form id="knowledge-question-form" className="admin-modal-form" onSubmit={(event) => void saveQuestion(event)}>
           {error && <p className="error" role="alert">{error}</p>}
-          <label>Module<select value={moduleId} onChange={(e) => { setModuleId(e.target.value); setDirty(true) }}><option value="">General / no module</option>{modules.map((module) => <option key={module.id} value={module.id}>{module.title}</option>)}</select></label>
+          <label>Module<select className="admin-select" value={moduleId} onChange={(e) => { setModuleId(e.target.value); setDirty(true) }}><option value="">General / no module</option>{modules.map((module) => <option key={module.id} value={module.id}>{module.title}</option>)}</select></label>
           <label>Question<textarea value={questionText} onChange={(e) => { setQuestionText(e.target.value); setDirty(true) }} /></label>
           <label>Explanation<textarea value={explanation} onChange={(e) => { setExplanation(e.target.value); setDirty(true) }} /></label>
           {options.map((option, index) => <div className="admin-toolbar admin-question-option" key={index}>

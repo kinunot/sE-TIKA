@@ -128,7 +128,7 @@ export default function AdminModuleScenarios() {
               onChange={(event) => { setPage(1); setSearch(event.target.value) }} />
           </label>
           <label htmlFor="scenario-level-filter">Level
-            <select id="scenario-level-filter" value={level}
+            <select className="admin-select" id="scenario-level-filter" value={level}
               onChange={(event) => { setPage(1); setLevel(event.target.value) }}>
               <option value="">All levels</option>
               <option value="foundation">Foundation</option>
@@ -137,7 +137,7 @@ export default function AdminModuleScenarios() {
             </select>
           </label>
           <label htmlFor="scenario-status-filter">Status
-            <select id="scenario-status-filter" value={status}
+            <select className="admin-select" id="scenario-status-filter" value={status}
               onChange={(event) => { setPage(1); setStatus(event.target.value) }}>
               <option value="">All statuses</option>
               <option value="published">Published</option>

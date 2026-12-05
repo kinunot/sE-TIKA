@@ -350,7 +350,7 @@ function AdminDashboard() {
         <label className="admin-date-range" htmlFor="dashboard-date-range">
           <Icon name="calendar" size={18} />
           <span className="sr-only">Dashboard date range</span>
-          <select id="dashboard-date-range" value={dateRange} onChange={(event) => selectRange(event.target.value)}>
+          <select className="admin-select" id="dashboard-date-range" value={dateRange} onChange={(event) => selectRange(event.target.value)}>
             {RANGE_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>

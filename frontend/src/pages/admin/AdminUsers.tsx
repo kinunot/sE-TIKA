@@ -89,7 +89,7 @@ export default function AdminUsers() {
             <label>Email<input type="email" value={form.email} onChange={(e) => { setForm({...form, email:e.target.value}); setDirty(true) }} required /></label>
             <label>Username (optional)<input value={form.username} onChange={(e) => { setForm({...form, username:e.target.value}); setDirty(true) }} /></label>
             <label>Password setup
-              <select value={form.password_mode} onChange={(e) => { setForm({...form, password_mode:e.target.value}); setDirty(true) }}>
+              <select className="admin-select" value={form.password_mode} onChange={(e) => { setForm({...form, password_mode:e.target.value}); setDirty(true) }}>
                 <option value="custom">Set an initial password</option>
                 <option value="temporary">Generate a temporary password</option>
               </select>
@@ -103,7 +103,7 @@ export default function AdminUsers() {
         </form>
       </Modal>}
       <section className="admin-panel">
-        <div className="admin-toolbar"><input aria-label="Search trainees" placeholder="Search trainees..." value={search} onChange={(e) => setSearch(e.target.value)} /><select aria-label="Account status" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+        <div className="admin-toolbar"><input aria-label="Search trainees" placeholder="Search trainees..." value={search} onChange={(e) => setSearch(e.target.value)} /><select className="admin-select" aria-label="Account status" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
         <div className="admin-table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Registered</th><th>Attempts</th><th>Status</th><th>Action</th></tr></thead><tbody>
           {users.map((user) => <tr key={user.id}><td><Link to={`/admin/users/${user.id}`}>{user.name}</Link></td><td>{user.email}</td><td>{new Date(user.created_at).toLocaleDateString()}</td><td>{user.attempts_count ?? 0}</td><td><span className={`admin-chip ${user.is_active ? 'green' : 'orange'}`}>{user.is_active ? 'Active' : 'Inactive'}</span></td><td><button className="secondary-btn small-btn" type="button" onClick={() => toggle(user)}>{user.is_active ? 'Deactivate' : 'Activate'}</button></td></tr>)}
         </tbody></table></div>

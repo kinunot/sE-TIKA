@@ -154,18 +154,18 @@ export default function AdminQuestionDifficulty() {
         </div>
         <div className="admin-analytics-filters">
           <label htmlFor="difficulty-range">Range
-            <select id="difficulty-range" value={range} onChange={(event) => changeRange(event.target.value)}>
+            <select className="admin-select" id="difficulty-range" value={range} onChange={(event) => changeRange(event.target.value)}>
               {RANGES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
           </label>
           <label htmlFor="difficulty-module">Module
-            <select id="difficulty-module" value={moduleId} onChange={(event) => { resetPage(); setModuleId(event.target.value) }}>
+            <select className="admin-select" id="difficulty-module" value={moduleId} onChange={(event) => { resetPage(); setModuleId(event.target.value) }}>
               <option value="">All modules</option>
               {result?.modules.map((module) => <option key={module.id} value={module.id}>{module.title}</option>)}
             </select>
           </label>
           <label htmlFor="difficulty-level">Level
-            <select id="difficulty-level" value={level} onChange={(event) => { resetPage(); setLevel(event.target.value) }}>
+            <select className="admin-select" id="difficulty-level" value={level} onChange={(event) => { resetPage(); setLevel(event.target.value) }}>
               <option value="">All levels</option>
               <option value="foundation">Foundation</option>
               <option value="intermediate">Intermediate</option>
@@ -173,7 +173,7 @@ export default function AdminQuestionDifficulty() {
             </select>
           </label>
           <label htmlFor="difficulty-sort">Sort by
-            <select id="difficulty-sort" value={sort} onChange={(event) => { resetPage(); setSort(event.target.value) }}>
+            <select className="admin-select" id="difficulty-sort" value={sort} onChange={(event) => { resetPage(); setSort(event.target.value) }}>
               <option value="other_rate_desc">Highest other-answer rate</option>
               <option value="other_rate_asc">Lowest other-answer rate</option>
               <option value="answers_desc">Most answers</option>

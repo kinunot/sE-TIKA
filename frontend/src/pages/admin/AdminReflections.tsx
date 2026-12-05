@@ -14,7 +14,7 @@ export default function AdminReflections() {
   return <div className="admin-page">
     <div className="admin-page-heading"><div><span className="admin-eyebrow">Administration</span><h1>Reflection Management</h1></div></div>
     <section className="admin-panel">
-      <div className="admin-toolbar"><select value={filter} onChange={(e) => setFilter(e.target.value)}><option value="">All reflections</option><option value="pending">Pending review</option><option value="reviewed">Reviewed</option></select></div>
+      <div className="admin-toolbar"><select className="admin-select" value={filter} onChange={(e) => setFilter(e.target.value)}><option value="">All reflections</option><option value="pending">Pending review</option><option value="reviewed">Reviewed</option></select></div>
       {rows.map((row) => <article className="admin-reflection" key={row.id}><div><strong>{row.user?.name}</strong><span>{new Date(row.created_at).toLocaleString()}</span></div><p>{row.body}</p>{row.review_notes && <p className="muted">Review notes: {row.review_notes}</p>}<button className="secondary-btn small-btn" type="button" onClick={() => review(row)}>{row.reviewed?'Update review':'Mark reviewed'}</button></article>)}
       {!rows.length && <p className="muted admin-empty">No reflections found.</p>}
     </section>

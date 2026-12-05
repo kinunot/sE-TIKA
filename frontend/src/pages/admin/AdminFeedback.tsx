@@ -108,7 +108,7 @@ export default function AdminFeedback() {
             <p className="feedback-original" aria-label="Original feedback message">{item.message}</p>
             <div className="admin-toolbar">
               <label htmlFor="feedback-status">Status</label>
-              <select id="feedback-status" value={status} onChange={(event) => setStatus(event.target.value as FeedbackItem['status'])}>
+              <select className="admin-select" id="feedback-status" value={status} onChange={(event) => setStatus(event.target.value as FeedbackItem['status'])}>
                 {statuses.map((value) => <option key={value} value={value}>{value}</option>)}
               </select>
               <button type="button" disabled={saving || status === item.status} onClick={saveStatus}>Save status</button>
@@ -136,12 +136,12 @@ export default function AdminFeedback() {
           <label className="sr-only" htmlFor="feedback-search">Search feedback</label>
           <input id="feedback-search" placeholder="Search feedback..." value={search} onChange={(event) => { setPage(1); setSearch(event.target.value) }} />
           <label className="sr-only" htmlFor="feedback-filter-status">Filter by status</label>
-          <select id="feedback-filter-status" value={statusFilter} onChange={(event) => { setPage(1); setStatusFilter(event.target.value) }}>
+          <select className="admin-select" id="feedback-filter-status" value={statusFilter} onChange={(event) => { setPage(1); setStatusFilter(event.target.value) }}>
             <option value="">All statuses</option>
             {statuses.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
           <label className="sr-only" htmlFor="feedback-filter-category">Filter by category</label>
-          <select id="feedback-filter-category" value={categoryFilter} onChange={(event) => { setPage(1); setCategoryFilter(event.target.value) }}>
+          <select className="admin-select" id="feedback-filter-category" value={categoryFilter} onChange={(event) => { setPage(1); setCategoryFilter(event.target.value) }}>
             <option value="">All categories</option>
             {categories.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>

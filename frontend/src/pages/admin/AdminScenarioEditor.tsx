@@ -188,9 +188,9 @@ export default function AdminScenarioEditor() {
       <form className="admin-form" onSubmit={(event) => { event.preventDefault(); void save(false) }}>
         <section className="admin-panel">
           <h2>Scenario details</h2>
-          <div className="admin-form-grid">
+          <div className="admin-form-grid admin-scenario-details-grid">
             <label htmlFor="scenario-module">Module
-              <select id="scenario-module" required value={draft.module_id}
+              <select className="admin-select" id="scenario-module" required value={draft.module_id}
                 onChange={(event) => setDraft({ ...draft, module_id: event.target.value })}>
                 <option value="">Select a module</option>
                 {modules.map((module) => (
@@ -205,7 +205,7 @@ export default function AdminScenarioEditor() {
                 onChange={(event) => setDraft({ ...draft, title: event.target.value })} />
             </label>
             <label htmlFor="scenario-level">Level
-              <select id="scenario-level" value={draft.level}
+              <select className="admin-select" id="scenario-level" value={draft.level}
                 onChange={(event) => setDraft({ ...draft, level: event.target.value as ScenarioDraft['level'] })}>
                 <option value="foundation">Foundation</option>
                 <option value="intermediate">Intermediate</option>
