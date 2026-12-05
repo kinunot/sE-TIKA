@@ -14,10 +14,7 @@ class ModuleController extends Controller
     {
         $done = $progress->moduleCounts($request->user());
 
-        return Module::where('is_active', true)
-            ->withCount(['scenarios' => fn ($query) => $query->where('draft', false)])
-            ->orderBy('sort')
-            ->get()
+        return $progress->activeModulesAlphabetically()
             ->map(fn ($module) => [
                 'slug' => $module->slug,
                 'title' => $module->title,

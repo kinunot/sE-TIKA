@@ -40,6 +40,20 @@ export type AnswerResult = {
   principle: string | null
   recommended: { id: number | null; label: string | null; summary: string | null }
   next: { slug: string; title: string } | null
+  module_completion: {
+    module: { slug: string; title: string }
+    completed: number
+    total: number
+    module_just_completed: boolean
+    best_practice_answers: number
+    answers: number
+    certificate_earned: boolean
+    next_module: {
+      slug: string
+      title: string
+      first_scenario: { slug: string; title: string }
+    } | null
+  }
 }
 
 export type ModuleInfo = {

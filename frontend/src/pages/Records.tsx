@@ -84,7 +84,7 @@ export default function Records() {
         <article className="card stat-card"><strong>{data.stats.knowledge_average === null ? '—' : `${data.stats.knowledge_average}%`}</strong><span>{t('records_knowledge_average')}</span></article>
       </section>
 
-      <section>
+      <section id="reflections">
         <h2 className="section-title">{t('records_scenario_attempts')}</h2>
         {data.attempts.length === 0 ? (
           <p className="card muted">{t('records_no_attempts')}</p>

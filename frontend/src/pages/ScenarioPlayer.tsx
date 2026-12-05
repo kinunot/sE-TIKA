@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, errorMessage } from '../lib/api'
@@ -26,6 +26,13 @@ function Player({ slug }: { slug: string }) {
   const [note, setNote] = useState('')
   const [noteState, setNoteState] = useState<'idle' | 'saving' | 'saved'>('idle')
   const [noteError, setNoteError] = useState('')
+  const completionHeading = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    if (result?.module_completion.module_just_completed) {
+      completionHeading.current?.focus()
+    }
+  }, [result?.attempt_id, result?.module_completion.module_just_completed])
 
   if (isLoading) return <p className="muted">{t('scenario_loading')}</p>
   if (isError || !data) return (
@@ -44,6 +51,9 @@ function Player({ slug }: { slug: string }) {
       setResult(r.data)
       qc.invalidateQueries({ queryKey: ['dashboard'] })
       qc.invalidateQueries({ queryKey: ['scenario', slug] })
+      qc.invalidateQueries({ queryKey: ['modules'] })
+      qc.invalidateQueries({ queryKey: ['achievements'] })
+      qc.invalidateQueries({ queryKey: ['module-scenarios'] })
     } catch (e) {
       setError(errorMessage(e))
     } finally {
@@ -135,14 +145,59 @@ function Player({ slug }: { slug: string }) {
             {noteError && <p className="error" role="alert">{noteError}</p>}
           </section>
 
-          <div className="next-row">
-            {result.next ? (
-              <Link className="btn" to={`/training/${result.next.slug}`}>{t('scenario_next', { title: result.next.title })} &rarr;</Link>
-            ) : (
-              <p className="muted">{t('scenario_completed')}</p>
-            )}
-            <Link className="btn secondary" to="/">{t('common_back_dashboard')}</Link>
-          </div>
+          {result.module_completion.module_just_completed ? (
+            <section className="module-completion-card panel" aria-live="polite" role="status">
+              <h2 ref={completionHeading} tabIndex={-1}>
+                Module complete: {result.module_completion.module.title}
+              </h2>
+              <p>
+                You have completed all {result.module_completion.total} scenarios in this module.
+              </p>
+              <p className="module-completion-summary">
+                Best-practice answers: {result.module_completion.best_practice_answers} of {result.module_completion.answers}
+              </p>
+              {result.module_completion.certificate_earned && (
+                <p>
+                  A certificate has been awarded for this module.{' '}
+                  <Link to={`/certificates/${result.module_completion.module.slug}`}>View your certificate</Link>
+                </p>
+              )}
+              {result.module_completion.next_module ? (
+                <div className="module-completion-actions">
+                  <Link className="btn" to={`/training/${result.module_completion.next_module.first_scenario.slug}`}>
+                    Continue to {result.module_completion.next_module.title}
+                  </Link>
+                  <Link className="btn secondary" to={`/training?module=${result.module_completion.module.slug}`}>
+                    Review this module
+                  </Link>
+                  <Link className="btn secondary" to="/knowledge">Take the Knowledge Check</Link>
+                  <Link className="btn secondary" to="/training">Back to Scenario Training</Link>
+                </div>
+              ) : (
+                <>
+                  <p>You have completed all modules.</p>
+                  <div className="module-completion-actions">
+                    <Link className="btn secondary" to={`/training?module=${result.module_completion.module.slug}`}>
+                      Review this module
+                    </Link>
+                    <Link className="btn" to="/knowledge">Take the Knowledge Check</Link>
+                    <Link className="btn secondary" to="/records#reflections">Review reflections</Link>
+                    <Link className="btn secondary" to="/achievements">View certificates</Link>
+                    <Link className="btn secondary" to="/training">Back to Scenario Training</Link>
+                  </div>
+                </>
+              )}
+            </section>
+          ) : (
+            <div className="next-row">
+              {result.next ? (
+                <Link className="btn" to={`/training/${result.next.slug}`}>{t('scenario_next', { title: result.next.title })} &rarr;</Link>
+              ) : (
+                <p className="muted">{t('scenario_completed')}</p>
+              )}
+              <Link className="btn secondary" to="/">{t('common_back_dashboard')}</Link>
+            </div>
+          )}
         </>
       )}
     </>

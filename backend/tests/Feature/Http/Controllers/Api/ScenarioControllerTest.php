@@ -58,6 +58,147 @@ class ScenarioControllerTest extends TestCase
         ]);
     }
 
+    public function test_module_completion_is_reported_only_for_the_trainees_transition(): void
+    {
+        $fixture = $this->makeScenarioFixture();
+        $module = $fixture['scenario']->module;
+        $lastScenario = $this->makeScenario($module, 'test-scenario-last', 2);
+        $draftScenario = $this->makeScenario($module, 'test-scenario-draft', 3, true);
+        $otherTrainee = User::factory()->create(['role' => 'trainee']);
+        Attempt::create([
+            'user_id' => $otherTrainee->id,
+            'scenario_id' => $lastScenario->id,
+            'scenario_option_id' => $lastScenario->options()->first()->id,
+            'is_best_practice' => true,
+            'is_first_try' => true,
+        ]);
+        Attempt::create([
+            'user_id' => $fixture['user']->id,
+            'scenario_id' => $draftScenario->id,
+            'scenario_option_id' => $draftScenario->options()->first()->id,
+            'is_best_practice' => true,
+            'is_first_try' => true,
+        ]);
+
+        $firstAnswer = $this->actingAs($fixture['user'], 'web')
+            ->postJson("/api/v1/scenarios/{$fixture['scenario']->slug}/answer", [
+                'option_id' => $fixture['first']->id,
+            ])
+            ->assertOk()
+            ->assertJsonPath('module_completion.completed', 1)
+            ->assertJsonPath('module_completion.total', 2)
+            ->assertJsonPath('module_completion.module_just_completed', false);
+        $firstAttempt = Attempt::findOrFail($firstAnswer->json('attempt_id'));
+        $firstAttempt->update(['is_best_practice' => true]);
+
+        $completion = $this->postJson("/api/v1/scenarios/{$lastScenario->slug}/answer", [
+            'option_id' => $lastScenario->options()->where('is_best_practice', false)->firstOrFail()->id,
+        ])->assertOk()
+            ->assertJsonPath('module_completion.completed', 2)
+            ->assertJsonPath('module_completion.total', 2)
+            ->assertJsonPath('module_completion.module_just_completed', true)
+            ->assertJsonPath('module_completion.best_practice_answers', 1)
+            ->assertJsonPath('module_completion.answers', 2)
+            ->assertJsonPath('module_completion.certificate_earned', true)
+            ->assertJsonPath('module_completion.next_module.slug', null);
+
+        $this->assertSame($fixture['user']->id, $firstAttempt->fresh()->user_id);
+        $this->postJson("/api/v1/scenarios/{$lastScenario->slug}/answer", [
+            'option_id' => $lastScenario->options()->where('is_best_practice', false)->firstOrFail()->id,
+        ])->assertOk()
+            ->assertJsonPath('module_completion.completed', 2)
+            ->assertJsonPath('module_completion.total', 2)
+            ->assertJsonPath('module_completion.module_just_completed', false);
+        $this->assertSame(1, $completion->json('module_completion.best_practice_answers'));
+    }
+
+    public function test_new_published_scenario_makes_a_completed_module_incomplete_again(): void
+    {
+        $fixture = $this->makeScenarioFixture();
+        $this->actingAs($fixture['user'], 'web');
+
+        $this->postJson("/api/v1/scenarios/{$fixture['scenario']->slug}/answer", [
+            'option_id' => $fixture['first']->id,
+        ])->assertOk()
+            ->assertJsonPath('module_completion.module_just_completed', true)
+            ->assertJsonPath('module_completion.total', 1);
+
+        $newScenario = $this->makeScenario($fixture['scenario']->module, 'added-after-completion', 2);
+
+        $this->postJson("/api/v1/scenarios/{$fixture['scenario']->slug}/answer", [
+            'option_id' => $fixture['first']->id,
+        ])->assertOk()
+            ->assertJsonPath('module_completion.completed', 1)
+            ->assertJsonPath('module_completion.total', 2)
+            ->assertJsonPath('module_completion.module_just_completed', false);
+
+        $this->postJson("/api/v1/scenarios/{$newScenario->slug}/answer", [
+            'option_id' => $newScenario->options()->first()->id,
+        ])->assertOk()
+            ->assertJsonPath('module_completion.completed', 2)
+            ->assertJsonPath('module_completion.total', 2)
+            ->assertJsonPath('module_completion.module_just_completed', true);
+    }
+
+    public function test_next_module_uses_alphabetical_active_incomplete_order_and_skips_archived(): void
+    {
+        $fixture = $this->makeScenarioFixture();
+        $user = $fixture['user'];
+        $alpha = $this->makeModule('alpha', 'Alpha module', 2);
+        $alphaScenario = $this->makeScenario($alpha, 'alpha-first', 1);
+        Attempt::create([
+            'user_id' => $user->id,
+            'scenario_id' => $alphaScenario->id,
+            'scenario_option_id' => $alphaScenario->options()->first()->id,
+            'is_best_practice' => false,
+            'is_first_try' => true,
+        ]);
+        $archived = $this->makeModule('training-support', 'Training Support', 3, false);
+        $archivedScenario = $this->makeScenario($archived, 'archived-module-scenario', 1);
+        $zulu = $this->makeModule('zulu', 'Zulu module', 4);
+        $zuluScenario = $this->makeScenario($zulu, 'zulu-first', 1);
+
+        $this->actingAs($user, 'web')
+            ->postJson("/api/v1/scenarios/{$fixture['scenario']->slug}/answer", [
+                'option_id' => $fixture['first']->id,
+            ])
+            ->assertOk()
+            ->assertJsonPath('module_completion.next_module.slug', $zulu->slug)
+            ->assertJsonPath('module_completion.next_module.first_scenario.slug', $zuluScenario->slug);
+
+        $this->assertDatabaseMissing('attempts', [
+            'user_id' => $user->id,
+            'scenario_id' => $archivedScenario->id,
+        ]);
+    }
+
+    public function test_guests_cannot_submit_scenario_answers(): void
+    {
+        $fixture = $this->makeScenarioFixture();
+
+        $this->postJson("/api/v1/scenarios/{$fixture['scenario']->slug}/answer", [
+            'option_id' => $fixture['correct']->id,
+        ])->assertUnauthorized();
+
+        $this->assertDatabaseCount('attempts', 0);
+    }
+
+    public function test_training_modules_are_ordered_by_title_and_exclude_archived_modules(): void
+    {
+        $fixture = $this->makeScenarioFixture();
+        $this->makeModule('alpha', 'alpha module', 2);
+        $this->makeModule('archived', 'Bravo module', 3, false);
+        $this->makeModule('zulu', 'Zulu module', 4);
+
+        $this->actingAs($fixture['user'], 'web')
+            ->getJson('/api/v1/modules')
+            ->assertOk()
+            ->assertJsonPath('0.title', 'alpha module')
+            ->assertJsonPath('1.title', 'Test module')
+            ->assertJsonPath('2.title', 'Zulu module')
+            ->assertJsonMissing(['title' => 'Bravo module']);
+    }
+
     public function test_answer_rejects_a_retired_option_without_creating_an_attempt(): void
     {
         $fixture = $this->makeScenarioFixture();
@@ -358,5 +499,43 @@ class ScenarioControllerTest extends TestCase
         $this->seed(ScenarioSeeder::class);
         Scenario::whereIn('slug', ['int-01', 'acc-01', 'ser-01', 'pro-01', 'cou-01'])
             ->update(['draft' => false]);
+    }
+
+    private function makeScenario(Module $module, string $slug, int $number, bool $draft = false): Scenario
+    {
+        $scenario = Scenario::create([
+            'module_id' => $module->id,
+            'slug' => $slug,
+            'number' => $number,
+            'title' => ucfirst(str_replace('-', ' ', $slug)),
+            'summary' => 'Scenario summary.',
+            'situation' => 'Scenario situation.',
+            'level' => 'foundation',
+            'recommended_summary' => 'Recommended action.',
+            'sort' => $number,
+            'draft' => $draft,
+        ]);
+        foreach (range(1, 4) as $position) {
+            $scenario->options()->create([
+                'label' => "Option {$position} for {$slug}",
+                'is_best_practice' => $position === 1,
+                'outcome_text' => "Outcome {$position}.",
+                'principle' => 'Integrity',
+                'sort' => $position,
+            ]);
+        }
+
+        return $scenario;
+    }
+
+    private function makeModule(string $slug, string $title, int $sort, bool $active = true): Module
+    {
+        return Module::create([
+            'slug' => $slug,
+            'title' => $title,
+            'description' => $title,
+            'sort' => $sort,
+            'is_active' => $active,
+        ]);
     }
 }

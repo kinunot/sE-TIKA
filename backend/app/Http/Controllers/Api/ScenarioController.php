@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Attempt;
 use App\Models\Scenario;
 use App\Models\ScenarioOption;
+use App\Models\UserAchievement;
 use App\Services\AchievementService;
 use App\Services\ProgressService;
 use Illuminate\Http\Request;
@@ -71,6 +72,8 @@ class ScenarioController extends Controller
                 ($scenario->draft || ! $module->is_active) && $user->role !== 'admin',
                 404,
             );
+            $completionBefore = $progress->moduleCompletionSummary($user, $module);
+
             $option = ScenarioOption::active()
                 ->where('scenario_id', $scenario->id)
                 ->whereBetween('sort', [1, 4])
@@ -93,6 +96,20 @@ class ScenarioController extends Controller
 
             $achievements->evaluate($user);
 
+            $completionAfter = $progress->moduleCompletionSummary($user, $module);
+            $moduleJustCompleted = $module->is_active
+                && ! $scenario->draft
+                && $completionBefore['total'] > 0
+                && $completionBefore['completed'] < $completionBefore['total']
+                && $completionAfter['completed'] === $completionAfter['total'];
+            $certificateEarned = UserAchievement::query()
+                ->where('user_id', $user->id)
+                ->where('key', 'cert_'.$module->slug)
+                ->exists();
+            $nextModule = $module->is_active && ! $scenario->draft
+                ? $progress->nextIncompleteModule($user, $module)
+                : null;
+
             $best = $scenario->activeOptions()
                 ->whereBetween('sort', [1, 4])
                 ->where('is_best_practice', true)
@@ -110,6 +127,16 @@ class ScenarioController extends Controller
                     'id' => $best?->id,
                     'label' => $best?->label,
                     'summary' => $scenario->recommended_summary,
+                ],
+                'module_completion' => [
+                    'module' => ['slug' => $module->slug, 'title' => $module->title],
+                    'completed' => $completionAfter['completed'],
+                    'total' => $completionAfter['total'],
+                    'module_just_completed' => $moduleJustCompleted,
+                    'best_practice_answers' => $completionAfter['best_practice_answers'],
+                    'answers' => $completionAfter['answers'],
+                    'certificate_earned' => $certificateEarned,
+                    'next_module' => $nextModule,
                 ],
                 'next' => $next ? ['slug' => $next->slug, 'title' => $next->title] : null,
             ];

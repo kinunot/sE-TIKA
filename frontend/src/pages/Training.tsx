@@ -26,7 +26,13 @@ export default function Training() {
     queryFn: async () => (await api.get<AchievementData>('/achievements')).data,
   })
 
-  const current = params.get('module') ?? modules.data?.[0]?.slug
+  const orderedModules = modules.data
+    ? [...modules.data].sort((left, right) =>
+      left.title.localeCompare(right.title, undefined, { sensitivity: 'base' }) ||
+      left.slug.localeCompare(right.slug),
+    )
+    : []
+  const current = params.get('module') ?? orderedModules[0]?.slug
 
   const scenarios = useQuery({
     queryKey: ['module-scenarios', current],
@@ -58,7 +64,7 @@ export default function Training() {
     <div className="training-page">
       <span className="eyebrow">{t('training_title')}</span>
       <h1>{t('training_heading')}</h1>
-      <p className="lede">{t('training_lede')}</p>
+      <p className="lede">Explore the active modules in alphabetical order. Completing every scenario in a module earns its certificate.</p>
 
       <section className="training-strip card" aria-label={t('training_overall')}>
         <strong>{dashboard.data.attempts_total}</strong>
@@ -66,7 +72,7 @@ export default function Training() {
       </section>
 
       <div className="module-tabs" role="tablist" aria-label={t('training_modules')}>
-        {modules.data.map((module) => (
+        {orderedModules.map((module) => (
           <button
             key={module.slug}
             type="button"
