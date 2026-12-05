@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { api, errorMessage } from '../../lib/api'
+import Modal from '../../components/Modal'
 
 type ModuleRow = {
   id: number
@@ -24,6 +25,8 @@ export default function AdminScenarios() {
   const [showArchived, setShowArchived] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [dirty, setDirty] = useState(false)
 
   const load = async () => {
     try {
@@ -56,6 +59,7 @@ export default function AdminScenarios() {
     setEditingId(null)
     setDraft({ ...emptyDraft(), sort: modules.length + 1 })
     setFormOpen(true)
+    setDirty(false)
     setError('')
   }
 
@@ -68,13 +72,25 @@ export default function AdminScenarios() {
       sort: module.sort,
     })
     setFormOpen(true)
+    setDirty(false)
+    setError('')
+  }
+
+  const closeForm = () => {
+    setFormOpen(false)
+    setEditingId(null)
+    setDraft(emptyDraft())
+    setDirty(false)
     setError('')
   }
 
   const save = async (event: FormEvent) => {
     event.preventDefault()
+    if (saving) return
     setError('')
     setMessage('')
+    setSaving(true)
+    const wasEditing = editingId !== null
     const payload = {
       title: draft.title,
       description: draft.description,
@@ -82,14 +98,14 @@ export default function AdminScenarios() {
       sort: draft.sort,
     }
     try {
-      if (editingId === null) await api.post('/admin/modules', payload)
+      if (!wasEditing) await api.post('/admin/modules', payload)
       else await api.patch(`/admin/modules/${editingId}`, payload)
-      setFormOpen(false)
-      setMessage(editingId === null ? 'Module created.' : 'Module updated.')
+      closeForm()
+      setMessage(wasEditing ? 'Module updated.' : 'Module created.')
       await load()
     } catch (saveError) {
       setError(errorMessage(saveError))
-    }
+    } finally { setSaving(false) }
   }
 
   const toggleActive = async (module: ModuleRow) => {
@@ -110,9 +126,10 @@ export default function AdminScenarios() {
     <div className="admin-page">
       <div className="admin-page-heading">
         <div><span className="admin-eyebrow">Administration</span><h1>Scenario Management</h1></div>
+        <button className="primary-btn small-btn" type="button" onClick={startCreate}>Add New Module</button>
       </div>
       {message && <p className="admin-notice" role="status">{message}</p>}
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && !formOpen && <p className="error" role="alert">{error}</p>}
 
       <div className="admin-module-toolbar">
         <label className="admin-checkbox-label">
@@ -121,34 +138,40 @@ export default function AdminScenarios() {
         </label>
       </div>
 
-      {formOpen && (
-        <form className="admin-panel admin-form" onSubmit={(event) => void save(event)}>
-          <h2>{editingId === null ? 'Add New Module' : 'Edit Module'}</h2>
+      {formOpen && <Modal
+        title={editingId === null ? 'Add New Module' : 'Edit Module'}
+        onClose={closeForm}
+        dirty={dirty}
+        footer={<>
+          <button type="button" className="secondary-btn" onClick={closeForm}>Cancel</button>
+          <button type="submit" form="module-form" disabled={saving || !draft.title.trim() || !draft.description.trim()}>
+            {saving ? 'Saving...' : 'Save module'}
+          </button>
+        </>}
+      >
+        <form id="module-form" className="admin-form admin-modal-form" onSubmit={(event) => void save(event)}>
+          {error && <p className="error" role="alert">{error}</p>}
           <div className="admin-form-grid">
             <label htmlFor="module-title">Title
               <input id="module-title" value={draft.title} maxLength={255} required
-                onChange={(event) => setDraft({ ...draft, title: event.target.value })} />
+                onChange={(event) => { setDraft({ ...draft, title: event.target.value }); setDirty(true) }} />
             </label>
             <label htmlFor="module-slug">Slug
               <input id="module-slug" value={draft.slug} pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
                 placeholder="Generated from title for new modules"
-                onChange={(event) => setDraft({ ...draft, slug: event.target.value })} />
+                onChange={(event) => { setDraft({ ...draft, slug: event.target.value }); setDirty(true) }} />
             </label>
             <label htmlFor="module-sort">Order
               <input id="module-sort" type="number" min={0} step={1} required value={draft.sort}
-                onChange={(event) => setDraft({ ...draft, sort: Number(event.target.value) })} />
+                onChange={(event) => { setDraft({ ...draft, sort: Number(event.target.value) }); setDirty(true) }} />
             </label>
           </div>
           <label htmlFor="module-description">Description
             <textarea id="module-description" required value={draft.description}
-              onChange={(event) => setDraft({ ...draft, description: event.target.value })} />
+              onChange={(event) => { setDraft({ ...draft, description: event.target.value }); setDirty(true) }} />
           </label>
-          <div className="admin-actions">
-            <button type="submit" disabled={!draft.title.trim() || !draft.description.trim()}>Save module</button>
-            <button type="button" className="secondary-btn" onClick={() => setFormOpen(false)}>Cancel</button>
-          </div>
         </form>
-      )}
+      </Modal>}
 
       <section className="admin-module-grid" aria-label="Training modules">
         {visibleModules.map((module) => (
